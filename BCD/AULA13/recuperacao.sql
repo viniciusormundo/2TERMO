@@ -1,3 +1,4 @@
+-- Active: 1788435101647@@127.0.0.1@3308@retrogame_recuperacao_vinicius
 
 DROP DATABASE retrogame_recuperacao_vinicius;
 CREATE DATABASE retrogame_recuperacao_vinicius;
