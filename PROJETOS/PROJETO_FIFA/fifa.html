@@ -125,6 +125,27 @@
             transition: width 0.2s ease, left 0.2s ease;
         }
         .tab-btn:hover::after { width: 70%; left: 15%; }
+
+        /* Modo Partida 2.0 — Campinho 2D & Minigame de Precisão */
+        #pitch-ball { transition: transform 0.65s ease; }
+        #pitch-players g { transition: transform 0.95s ease; }
+        #timing-bar {
+            position: relative;
+            height: 28px;
+            background: linear-gradient(90deg, #ef4444 0% 20%, #f59e0b 20% 38%, #10b981 38% 62%, #f59e0b 62% 80%, #ef4444 80% 100%);
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.25);
+            overflow: visible;
+        }
+        #timing-cursor {
+            position: absolute;
+            top: -4px;
+            width: 7px;
+            height: 36px;
+            background: #ffffff;
+            border-radius: 4px;
+            box-shadow: 0 0 10px #000, 0 0 8px #39ff14;
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-fc-neon selection:text-fc-bg">
@@ -658,27 +679,24 @@
                             <div>
                                 <span id="nt-confed-label" class="text-xs font-extrabold uppercase tracking-wider text-fc-gold">Seleção Oficial FIFA</span>
                                 <h2 id="nt-country-title" class="text-2xl font-extrabold text-white">Seleção Nacional</h2>
-                                <p id="nt-status-subtitle" class="text-xs text-gray-400 mt-0.5">Alcance 82 GER para defender seu país nas Eliminatórias e Copa do Mundo!</p>
+                                <p id="nt-status-subtitle" class="text-xs sm:text-sm text-gray-400 mt-0.5">Evolua seu GER até 82 no profissional para ser convocado!</p>
                             </div>
                         </div>
                         <div id="nt-action-area"></div>
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
-                        <div class="bg-fc-surface/80 border border-fc-border p-4 rounded-2xl">
-                            <span class="text-xs text-gray-400 block">Requisito para Convocação</span>
-                            <div class="font-display text-2xl font-extrabold text-fc-neon mt-1">82 GER</div>
-                            <p class="text-[11px] text-gray-400 mt-1">Atue em alto nível no profissional para ser convocado.</p>
-                        </div>
-                        <div class="bg-fc-surface/80 border border-fc-border p-4 rounded-2xl">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
+                        <div class="bg-fc-surface/80 border border-fc-border rounded-2xl p-4">
                             <span class="text-xs text-gray-400 block">Convocações / Jogos</span>
-                            <div id="nt-caps" class="font-display text-2xl font-extrabold text-white mt-1">0 Jogos</div>
-                            <p class="text-[11px] text-gray-400 mt-1">Eliminatórias Continentais e Copa do Mundo FIFA.</p>
+                            <strong id="nt-caps" class="font-display text-2xl font-extrabold text-white">0 Jogos</strong>
                         </div>
-                        <div class="bg-fc-surface/80 border border-fc-border p-4 rounded-2xl">
-                            <span class="text-xs text-gray-400 block">Gols & Assistências pela Seleção</span>
-                            <div id="nt-goals-assists" class="font-display text-2xl font-extrabold text-fc-gold mt-1">0 G / 0 A</div>
-                            <p class="text-[11px] text-gray-400 mt-1">Cada partida internacional concede +1 Pt de Habilidade.</p>
+                        <div class="bg-fc-surface/80 border border-fc-border rounded-2xl p-4">
+                            <span class="text-xs text-gray-400 block">Participações em Gols</span>
+                            <strong id="nt-goals-assists" class="font-display text-2xl font-extrabold text-fc-neon">0 G / 0 A</strong>
+                        </div>
+                        <div class="bg-fc-surface/80 border border-fc-border rounded-2xl p-4">
+                            <span class="text-xs text-gray-400 block">Requisito de Convocação</span>
+                            <strong class="font-display text-xl font-extrabold text-fc-gold">82+ GER (Pro)</strong>
                         </div>
                     </div>
                 </div>
@@ -687,69 +705,61 @@
             <!-- ==================== ABA 4: MERCADO DE TRANSFERÊNCIAS ==================== -->
             <div id="tab-transfers" class="tab-content hidden space-y-6">
                 <div class="bg-fc-card border border-fc-border rounded-2xl p-6">
-                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-5 border-b border-fc-border">
                         <div>
                             <h2 class="text-xl font-extrabold text-white flex items-center gap-2">
-                                <i class="fa-solid fa-briefcase text-fc-gold"></i> Mercado de Transferências Mundial (304 Clubes)
+                                <i class="fa-solid fa-right-left text-fc-gold"></i> Janela de Transferências Mundial
                             </h2>
-                            <p class="text-xs text-gray-400 mt-1">Receba propostas do Brasil (Séries A, B e C) e das 12 principais ligas internacionais conforme seu GER.</p>
+                            <p class="text-xs text-gray-400 mt-0.5">Consulte seu empresário para receber ofertas oficiais de clubes compatíveis com seu GER atual.</p>
                         </div>
                         <button onclick="requestTransferOffers(false)"
-                            class="px-5 py-3 rounded-xl bg-fc-gold hover:bg-amber-400 text-fc-bg font-extrabold text-xs sm:text-sm uppercase tracking-wider transition flex items-center gap-2 cursor-pointer">
-                            <i class="fa-solid fa-paper-plane"></i> Consultar Empresário
+                            class="px-5 py-3 rounded-xl bg-fc-gold hover:bg-amber-400 text-fc-bg font-extrabold text-xs uppercase tracking-wider transition cursor-pointer flex items-center gap-2">
+                            <i class="fa-solid fa-briefcase"></i> Consultar Empresário
                         </button>
                     </div>
-
-                    <div id="transfer-offers-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                    <div id="transfer-offers-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6"></div>
                 </div>
             </div>
 
             <!-- ==================== ABA 5: ENCICLOPÉDIA MUNDIAL FC 27 ==================== -->
             <div id="tab-squads" class="tab-content hidden space-y-6">
-                <div class="bg-fc-card border border-fc-border rounded-2xl p-6">
-                    <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 mb-6">
+                <div class="bg-fc-card border border-fc-border rounded-2xl p-6 space-y-5">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
                         <div>
-                            <div class="flex flex-wrap items-center gap-2 mb-1">
-                                <h2 class="text-xl font-extrabold text-white flex items-center gap-2">
-                                    <i class="fa-solid fa-database text-fc-neon"></i> Enciclopédia FC 27 (2026/2027)
-                                </h2>
-                                <span id="encyclopedia-stats-pill" class="px-3 py-1 rounded-full bg-fc-neon/15 border border-fc-neon/40 text-fc-neon font-extrabold text-xs">
-                                    13 Países • 304 Clubes • 4.864 Jogadores
-                                </span>
-                                <span class="px-2.5 py-1 rounded-full bg-fc-gold/15 border border-fc-gold/40 text-fc-gold font-extrabold text-[11px]">
-                                    <i class="fa-solid fa-check-double mr-1"></i> Série A, B e C Real 26/11/2026
-                                </span>
-                            </div>
-                            <p class="text-xs text-gray-400">Pesquise entre todos os 304 clubes e 4.864 jogadores atualizados, veja elencos completos e compare seus atributos!</p>
+                            <h2 class="text-xl font-extrabold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-book-open text-fc-cyan"></i> Enciclopédia Mundial FC 27 (2026/2027)
+                            </h2>
+                            <p class="text-xs text-gray-400">Pesquise qualquer jogador ou clube do mundo e compare seus atributos diretamente.</p>
                         </div>
-
-                        <div class="flex flex-col sm:flex-row gap-2.5 w-full lg:w-auto">
-                            <input type="text" id="search-player-input" oninput="renderDatabaseExplorer()" placeholder="Buscar craque ou clube (ex: Vini Jr, Mbappé, Yamal, Pedro, Inter de Limeira)..."
-                                class="bg-fc-surface border border-fc-border focus:border-fc-neon rounded-xl px-4 py-2.5 text-sm text-white outline-none w-full sm:w-64">
-                            <select id="filter-country-select" onchange="renderDatabaseExplorer()"
-                                class="bg-fc-surface border border-fc-border focus:border-fc-neon rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
-                                <option value="ALL">🌍 Todos os Países</option>
-                            </select>
-                            <select id="filter-league-select" onchange="renderDatabaseExplorer()"
-                                class="bg-fc-surface border border-fc-border focus:border-fc-neon rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
-                                <option value="ALL">Todas as 15 Divisões</option>
-                            </select>
-                        </div>
+                        <span id="encyclopedia-stats-pill" class="px-3 py-1.5 rounded-xl bg-fc-surface border border-fc-border text-xs font-bold text-fc-neon">
+                            13 Países • 304 Clubes
+                        </span>
                     </div>
 
-                    <!-- Global Player Search Results -->
-                    <div id="player-search-results" class="hidden mb-6 bg-fc-surface/90 border border-fc-neon/40 rounded-xl p-4">
-                        <div class="flex items-center justify-between mb-3">
-                            <h3 class="text-xs font-bold uppercase tracking-wider text-fc-neon">Resultados da Busca (Clique para Comparar)</h3>
-                            <span id="search-results-count" class="text-xs text-gray-400 font-bold"></span>
-                        </div>
-                        <div id="player-search-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-72 overflow-y-auto pr-1"></div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <input type="text" id="search-player-input" oninput="renderDatabaseExplorer()" placeholder="Buscar jogador ou clube (ex: Pedro, Neymar, Mbappé, Haaland)..."
+                            class="bg-fc-surface border border-fc-border focus:border-fc-neon rounded-xl px-4 py-2.5 text-xs text-white outline-none">
+                        <select id="filter-country-select" onchange="renderDatabaseExplorer()"
+                            class="bg-fc-surface border border-fc-border focus:border-fc-neon rounded-xl px-3.5 py-2.5 text-xs text-white font-bold outline-none">
+                            <option value="ALL">🌍 Todos os 13 Países</option>
+                        </select>
+                        <select id="filter-league-select" onchange="renderDatabaseExplorer()"
+                            class="bg-fc-surface border border-fc-border focus:border-fc-neon rounded-xl px-3.5 py-2.5 text-xs text-white font-bold outline-none">
+                            <option value="ALL">🏆 Todas as 15 Divisões</option>
+                        </select>
                     </div>
 
-                    <!-- Clubs List + Full Squad Detail -->
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                        <div id="clubs-grid" class="lg:col-span-5 grid grid-cols-1 gap-2 max-h-[660px] overflow-y-auto pr-1"></div>
-                        <div id="club-detail-panel" class="lg:col-span-7 bg-fc-surface/60 border border-fc-border rounded-2xl p-5 max-h-[660px] overflow-y-auto"></div>
+                    <div id="player-search-results" class="hidden bg-fc-bg/70 border border-fc-border rounded-2xl p-4 space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-fc-neon">Atletas Encontrados</span>
+                            <span id="search-results-count" class="text-xs text-gray-400">0 resultados</span>
+                        </div>
+                        <div id="player-search-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-60 overflow-y-auto pr-1"></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                        <div id="clubs-grid" class="lg:col-span-5 space-y-2 max-h-[520px] overflow-y-auto pr-1"></div>
+                        <div id="club-detail-panel" class="lg:col-span-7 bg-fc-surface/60 border border-fc-border rounded-2xl p-5"></div>
                     </div>
                 </div>
             </div>
@@ -757,63 +767,163 @@
         </main>
     </div>
 
-    <!-- ==================== OVERLAY DE SIMULAÇÃO DE PARTIDA AO VIVO ==================== -->
-    <div id="match-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/90 backdrop-blur-md p-3 sm:p-6">
-        <div class="bg-fc-card border border-fc-border rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
-            <!-- Scoreboard -->
-            <div class="bg-gradient-to-r from-fc-surface via-fc-bg to-fc-surface border-b border-fc-border p-4 sm:p-6">
-                <div class="flex justify-between items-center text-xs text-gray-400 mb-3">
+    <!-- ==================== OVERLAY DE SIMULAÇÃO DE PARTIDA 2.0 ==================== -->
+    <div id="match-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/90 backdrop-blur-md p-2 sm:p-4">
+        <div class="bg-fc-card border border-fc-border rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl flex flex-col max-h-[95vh]">
+            <!-- Placar & Relógio -->
+            <div class="bg-gradient-to-r from-fc-surface via-fc-bg to-fc-surface border-b border-fc-border p-3.5 sm:p-5 shrink-0">
+                <div class="flex justify-between items-center text-xs text-gray-400 mb-2">
                     <span id="sim-league-name" class="font-bold uppercase tracking-wider text-fc-neon flex items-center gap-1.5">Competição</span>
                     <div class="flex items-center gap-2">
                         <span class="w-2 h-2 rounded-full bg-red-500 animate-live"></span>
                         <span id="sim-clock" class="font-display text-xl font-extrabold text-white">0'</span>
                     </div>
-                    <div class="flex items-center gap-1.5">
-                        <button onclick="setSimSpeed(420, this)" class="speed-btn px-2.5 py-1 rounded bg-fc-neon text-fc-bg font-bold text-[11px] cursor-pointer">1x</button>
-                        <button onclick="setSimSpeed(170, this)" class="speed-btn px-2.5 py-1 rounded bg-fc-surface text-gray-300 font-bold text-[11px] cursor-pointer">2x</button>
+                    <div class="flex items-center gap-1">
+                        <button onclick="setSimSpeed(650, this)" class="speed-btn px-2 py-1 rounded bg-fc-neon text-fc-bg font-bold text-[11px] cursor-pointer">1x</button>
+                        <button onclick="setSimSpeed(300, this)" class="speed-btn px-2 py-1 rounded bg-fc-surface text-gray-300 font-bold text-[11px] cursor-pointer">2x</button>
+                        <button onclick="setSimSpeed(130, this)" class="speed-btn px-2 py-1 rounded bg-fc-surface text-gray-300 font-bold text-[11px] cursor-pointer">4x</button>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-3 items-center text-center gap-2">
                     <div class="flex flex-col items-center">
-                        <div id="sim-home-crest" class="w-12 h-12 mb-1"></div>
-                        <div id="sim-home-name" class="font-extrabold text-sm sm:text-lg text-white truncate max-w-full">Mandante</div>
-                        <div id="sim-home-ovr" class="text-[11px] text-gray-400">FOR 80</div>
+                        <div id="sim-home-crest" class="w-10 h-10 sm:w-12 sm:h-12 mb-1"></div>
+                        <div id="sim-home-name" class="font-extrabold text-xs sm:text-base text-white truncate max-w-full">Mandante</div>
+                        <div id="sim-home-ovr" class="text-[10px] text-gray-400">FOR 80</div>
                     </div>
-                    <div class="bg-fc-surface border border-fc-border rounded-2xl py-2 px-4 inline-flex items-center justify-center gap-4 mx-auto">
-                        <span id="sim-home-score" class="font-display text-3xl sm:text-4xl font-extrabold text-white">0</span>
-                        <span class="text-gray-500 font-bold">-</span>
-                        <span id="sim-away-score" class="font-display text-3xl sm:text-4xl font-extrabold text-white">0</span>
+                    <div class="bg-fc-surface border border-fc-border rounded-2xl py-1.5 px-4 inline-flex items-center justify-center gap-3 sm:gap-4 mx-auto">
+                        <span id="sim-home-score" class="font-display text-2xl sm:text-4xl font-extrabold text-white">0</span>
+                        <span class="text-gray-500 font-bold">×</span>
+                        <span id="sim-away-score" class="font-display text-2xl sm:text-4xl font-extrabold text-white">0</span>
                     </div>
                     <div class="flex flex-col items-center">
-                        <div id="sim-away-crest" class="w-12 h-12 mb-1"></div>
-                        <div id="sim-away-name" class="font-extrabold text-sm sm:text-lg text-white truncate max-w-full">Visitante</div>
-                        <div id="sim-away-ovr" class="text-[11px] text-gray-400">FOR 78</div>
+                        <div id="sim-away-crest" class="w-10 h-10 sm:w-12 sm:h-12 mb-1"></div>
+                        <div id="sim-away-name" class="font-extrabold text-xs sm:text-base text-white truncate max-w-full">Visitante</div>
+                        <div id="sim-away-ovr" class="text-[10px] text-gray-400">FOR 78</div>
                     </div>
                 </div>
 
-                <div class="mt-3 pt-3 border-t border-fc-border/60 flex justify-around text-xs">
+                <div class="mt-2.5 pt-2 border-t border-fc-border/60 flex justify-around text-xs">
                     <span>Sua Nota: <strong id="sim-player-rating" class="text-fc-neon text-sm">6.6</strong></span>
                     <span>Gols: <strong id="sim-player-goals" class="text-fc-gold text-sm">0</strong></span>
                     <span>Assistências: <strong id="sim-player-assists" class="text-fc-cyan text-sm">0</strong></span>
+                    <span>Energia: <strong id="sim-match-energy-txt" class="text-white text-sm">100%</strong></span>
                 </div>
             </div>
 
-            <!-- Interactive Key Moment -->
-            <div id="sim-decision-box" class="hidden bg-gradient-to-b from-fc-neon/15 to-fc-card border-b border-fc-neon/40 p-4 sm:p-6 animate-slide-up">
-                <div class="flex items-center gap-2 text-fc-gold text-xs font-extrabold uppercase tracking-widest mb-1">
-                    <i class="fa-solid fa-crosshairs"></i> Momento Decisivo em Campo!
+            <!-- Corpo Rolável do Modo Partida 2.0 -->
+            <div class="flex-1 overflow-y-auto p-3.5 sm:p-5 space-y-3.5 bg-fc-bg/80">
+                <!-- Momento Decisivo + Minigame de Precisão -->
+                <div id="sim-decision-box" class="hidden bg-gradient-to-b from-fc-gold/20 to-fc-card border-2 border-fc-gold rounded-2xl p-4 animate-slide-up">
+                    <div class="flex items-center gap-2 text-fc-gold text-xs font-extrabold uppercase tracking-widest mb-1">
+                        <i class="fa-solid fa-bolt"></i> Momento Decisivo em Campo!
+                    </div>
+                    <h3 id="sim-decision-title" class="text-base sm:text-lg font-extrabold text-white">Oportunidade Clara!</h3>
+                    <p id="sim-decision-desc" class="text-xs text-gray-300 mt-0.5">Escolha sua ação e acerte o tempo na barra!</p>
+                    <div id="sim-decision-options" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-3"></div>
+
+                    <div id="sim-timing-box" class="hidden mt-3 pt-3 border-t border-fc-border/70">
+                        <div class="flex justify-between text-xs font-bold mb-1.5">
+                            <span class="text-fc-neon">Pare o cursor na zona VERDE!</span>
+                            <span id="sim-timing-chance" class="text-gray-300">Chance base: 70%</span>
+                        </div>
+                        <div id="timing-bar" class="my-2">
+                            <div id="timing-cursor"></div>
+                        </div>
+                        <button type="button" id="btn-stop-timing"
+                            class="w-full mt-2 py-3 rounded-xl bg-fc-gold hover:bg-amber-400 text-fc-bg font-extrabold text-sm uppercase tracking-wider shadow-lg cursor-pointer">
+                            🎯 AGORA!
+                        </button>
+                    </div>
                 </div>
-                <h3 id="sim-decision-title" class="text-base sm:text-lg font-extrabold text-white mb-1">Oportunidade Clara!</h3>
-                <p id="sim-decision-desc" class="text-xs sm:text-sm text-gray-300 mb-3.5">Descrição...</p>
-                <div id="sim-decision-options" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+
+                <!-- Intervalo (45') -->
+                <div id="sim-halftime-box" class="hidden bg-fc-surface border border-fc-gold/60 rounded-2xl p-4 animate-slide-up">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-fc-gold mb-1">
+                        <i class="fa-solid fa-pause mr-1"></i> Intervalo (45')
+                    </div>
+                    <p id="sim-halftime-desc" class="text-xs sm:text-sm text-gray-200 mb-3"></p>
+                    <button type="button" onclick="resumeSecondHalf()"
+                        class="px-5 py-2.5 rounded-xl bg-fc-gold hover:bg-amber-400 text-fc-bg font-extrabold text-xs uppercase tracking-wider cursor-pointer">
+                        Começar 2º Tempo
+                    </button>
+                </div>
+
+                <!-- Grid Campinho 2D + Estatísticas & Táticas -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
+                    <!-- Campinho Tático SVG 2D -->
+                    <div class="lg:col-span-7 bg-fc-card border border-fc-border rounded-2xl p-2.5">
+                        <svg viewBox="0 0 105 68" class="w-full h-auto rounded-xl bg-emerald-900 shadow-inner" aria-label="Campo">
+                            <g fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="0.45">
+                                <rect x="1" y="1" width="103" height="66"/>
+                                <line x1="52.5" y1="1" x2="52.5" y2="67"/>
+                                <circle cx="52.5" cy="34" r="8"/>
+                                <circle cx="52.5" cy="34" r="0.6" fill="rgba(255,255,255,0.7)"/>
+                                <rect x="1" y="14" width="16" height="40"/>
+                                <rect x="88" y="14" width="16" height="40"/>
+                                <rect x="1" y="25" width="5" height="18"/>
+                                <rect x="99" y="25" width="5" height="18"/>
+                            </g>
+                            <g id="pitch-players"></g>
+                            <g id="pitch-ball">
+                                <circle r="1.5" fill="#ffffff" stroke="#0f172a" stroke-width="0.35"/>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Estatísticas em Tempo Real & Táticas -->
+                    <div class="lg:col-span-5 bg-fc-card border border-fc-border rounded-2xl p-3.5 flex flex-col justify-between gap-3 text-xs">
+                        <div class="space-y-2">
+                            <div class="grid grid-cols-[38px_1fr_38px] items-center gap-2 text-center">
+                                <strong id="sim-poss-h" class="text-fc-cyan">50%</strong>
+                                <div class="h-2 bg-fc-surface rounded-full overflow-hidden flex">
+                                    <div id="sim-poss-bar" class="h-full bg-fc-cyan transition-all duration-300" style="width: 50%"></div>
+                                </div>
+                                <strong id="sim-poss-a" class="text-fc-gold">50%</strong>
+                            </div>
+                            <div class="grid grid-cols-3 text-center text-gray-300">
+                                <strong id="sim-shots-h" class="text-white">0</strong>
+                                <span class="text-gray-400">Finalizações</span>
+                                <strong id="sim-shots-a" class="text-white">0</strong>
+                            </div>
+                            <div class="grid grid-cols-3 text-center text-gray-300">
+                                <strong id="sim-xg-h" class="text-white">0.0</strong>
+                                <span class="text-gray-400">Gols Esperados (xG)</span>
+                                <strong id="sim-xg-a" class="text-white">0.0</strong>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-gray-400">Energia em Campo</span>
+                                    <strong id="sim-en-pct" class="text-fc-neon">100%</strong>
+                                </div>
+                                <div class="h-2 bg-fc-surface rounded-full overflow-hidden">
+                                    <div id="sim-en-bar" class="h-full bg-fc-neon transition-all duration-300" style="width: 100%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-2 border-t border-fc-border space-y-2">
+                            <div>
+                                <span class="text-[11px] font-bold text-gray-400 block mb-1">Tática do Time</span>
+                                <div id="sim-tactics-row" class="grid grid-cols-3 gap-1.5"></div>
+                            </div>
+                            <div>
+                                <span class="text-[11px] font-bold text-gray-400 block mb-1">Sua Instrução</span>
+                                <div id="sim-instr-row" class="grid grid-cols-3 gap-1.5"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lance a Lance -->
+                <div class="bg-fc-card border border-fc-border rounded-2xl p-3">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-2">Lance a Lance</div>
+                    <div id="sim-commentary" class="space-y-1.5 max-h-40 overflow-y-auto text-xs pr-1"></div>
+                </div>
             </div>
 
-            <!-- Commentary -->
-            <div id="sim-commentary" class="flex-1 p-4 sm:p-5 overflow-y-auto space-y-2 text-xs sm:text-sm bg-fc-bg/75 min-h-[210px]"></div>
-
-            <!-- Post-Match Footer -->
-            <div id="sim-footer" class="hidden p-4 sm:p-5 bg-fc-surface border-t border-fc-border flex flex-col sm:flex-row items-center justify-between gap-3">
+            <!-- Rodapé Pós-Jogo -->
+            <div id="sim-footer" class="hidden p-4 bg-fc-surface border-t border-fc-border flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
                 <div id="sim-summary-text" class="text-xs sm:text-sm text-gray-200 font-medium text-center sm:text-left"></div>
                 <button onclick="closeMatchSimulator()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-fc-neon hover:bg-emerald-400 text-fc-bg font-extrabold text-sm uppercase tracking-wider transition cursor-pointer">
                     Continuar Carreira
@@ -2535,10 +2645,8 @@
             initCreationScreen();
         }
 
-        /* ============================================================================
-           8. UI PRINCIPAL & CONTROLE DE ABAS
-           ============================================================================ */
         function getCurrentClub() {
+            if (!state) return CLUBS_DB[0];
             return CLUBS_DB.find(c => c.id === state.player.clubId) || CLUBS_DB[0];
         }
 
@@ -2549,96 +2657,90 @@
             updateAllUI();
         }
 
-        function switchTab(tabId) {
+        function switchTab(tabName) {
             document.querySelectorAll(".tab-content").forEach(el => el.classList.add("hidden"));
-            document.getElementById(`tab-${tabId}`).classList.remove("hidden");
+            const target = document.getElementById(`tab-${tabName}`);
+            if (target) target.classList.remove("hidden");
 
             document.querySelectorAll(".tab-btn").forEach(btn => {
-                if (btn.dataset.tab === tabId) {
-                    btn.className = "tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap bg-fc-neon text-fc-bg cursor-pointer";
-                } else {
-                    btn.className = "tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap bg-fc-surface text-gray-300 hover:text-white cursor-pointer";
-                }
+                const active = btn.dataset.tab === tabName;
+                btn.className = active
+                    ? "tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap bg-fc-neon text-fc-bg cursor-pointer"
+                    : "tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap bg-fc-surface text-gray-300 hover:text-white cursor-pointer relative";
             });
 
-            if (tabId === "table") renderStandingsAndAwards();
-            if (tabId === "selecao") renderNationalTeamTab();
-            if (tabId === "transfers") renderTransfersTab();
-            if (tabId === "squads") renderDatabaseExplorer();
+            if (tabName === "table") renderStandingsAndAwards();
+            else if (tabName === "selecao") renderNationalTeamTab();
+            else if (tabName === "transfers") renderTransfersTab();
+            else if (tabName === "squads") renderDatabaseExplorer();
+        }
+
+        function upgradeAttribute(key) {
+            if (!state) return;
+            const p = state.player;
+            if (p.skillPoints <= 0) {
+                showToast("Você não possui pontos de habilidade disponíveis!", "error");
+                return;
+            }
+            if (p.attrs[key] >= 99) {
+                showToast("Este atributo já atingiu o nível máximo (99)!", "info");
+                return;
+            }
+            p.attrs[key]++;
+            p.skillPoints--;
+            p.ovr = computeOVR(p.attrs, p.pos);
+            playGameSFX("upgrade");
+            saveCareerToStorage(false);
+            updateAllUI();
         }
 
         function updateAllUI() {
             if (!state) return;
             const p = state.player;
             const club = getCurrentClub();
-            p.ovr = computeOVR(p.attrs, p.pos);
+            const opp = CLUBS_DB.find(c => c.id === state.nextMatch.opponentId) || CLUBS_DB[1];
+            const isHome = state.nextMatch.isHome;
+            const homeClub = isHome ? club : opp;
+            const awayClub = isHome ? opp : club;
 
             // Top Navbar
             document.getElementById("nav-club-crest").innerHTML = renderCrest(club, "w-11 h-11");
             document.getElementById("nav-player-flag").innerHTML = renderFlag(p.countryCode, "w-5 h-3.5");
-            document.getElementById("nav-player-name").textContent = `${p.name} (#${p.number})`;
+            document.getElementById("nav-player-name").textContent = p.name;
             document.getElementById("nav-player-ovr").textContent = `${p.ovr} GER`;
+            document.getElementById("nav-stage-badge").textContent = state.stage === "YOUTH" ? "BASE SUB-20" : "PROFISSIONAL";
             document.getElementById("nav-club-name").textContent = club.name;
-            document.getElementById("nav-division-badge").textContent = club.league;
-            document.getElementById("nav-season-info").textContent = `Temp. ${state.seasonYear}/${String(state.seasonYear + 1).slice(-2)} • ${p.age} anos`;
+            document.getElementById("nav-division-badge").textContent = state.stage === "YOUTH" ? "Copa Sub-20" : club.league;
+            document.getElementById("nav-season-info").textContent = `${state.seasonYear}/${String(state.seasonYear + 1).slice(-2)}`;
 
-            const stageBadge = document.getElementById("nav-stage-badge");
-            if (state.stage === "YOUTH") {
-                stageBadge.textContent = "BASE SUB-20";
-                stageBadge.className = "px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-bold text-[11px]";
-            } else {
-                stageBadge.textContent = "PROFISSIONAL";
-                stageBadge.className = "px-2 py-0.5 rounded bg-fc-gold/20 border border-fc-gold/50 text-fc-gold font-bold text-[11px]";
-            }
+            document.getElementById("nt-badge").classList.toggle("hidden", !(p.ovr >= 82 && state.stage === "PRO"));
+            document.getElementById("offer-badge").classList.toggle("hidden", !(state.transferOffers && state.transferOffers.length > 0));
 
             // Injury Banner
-            const injBanner = document.getElementById("injury-banner");
-            const btnPlay = document.getElementById("btn-play-match");
-            const btnSim = document.getElementById("btn-sim-quick");
-            if (state.injuryRounds > 0) {
-                injBanner.classList.remove("hidden");
-                document.getElementById("injury-banner-text").textContent = `Você está no Departamento Médico por mais ${state.injuryRounds} rodada(s).`;
-                btnPlay.disabled = true;
-                btnSim.disabled = true;
-                btnPlay.classList.add("opacity-45", "cursor-not-allowed");
-                btnSim.classList.add("opacity-45", "cursor-not-allowed");
-            } else {
-                injBanner.classList.add("hidden");
-                btnPlay.disabled = false;
-                btnSim.disabled = false;
-                btnPlay.classList.remove("opacity-45", "cursor-not-allowed");
-                btnSim.classList.remove("opacity-45", "cursor-not-allowed");
-            }
+            const injured = state.injuryRounds > 0;
+            document.getElementById("injury-banner").classList.toggle("hidden", !injured);
+            document.getElementById("btn-play-match").disabled = injured;
+            document.getElementById("btn-sim-quick").disabled = injured;
 
             // Next Match Banner
-            const opp = CLUBS_DB.find(c => c.id === state.nextMatch.opponentId) || CLUBS_DB[1];
-            const homeClub = state.nextMatch.isHome ? club : opp;
-            const awayClub = state.nextMatch.isHome ? opp : club;
-
-            if (state.stage === "YOUTH") {
-                document.getElementById("dash-round-label").textContent = "Base";
-                document.getElementById("dash-round").textContent = `${state.youthMatch}/3`;
-                document.getElementById("dash-league-badge").textContent = `Copa Sub-20 (${club.academy.name})`;
-                document.getElementById("dash-match-subtitle").textContent = "Jogo de avaliação da base! Boas notas garantem contrato de titular.";
-            } else {
-                document.getElementById("dash-round-label").textContent = "Rodada";
-                document.getElementById("dash-round").textContent = `${state.round}/${state.totalRounds}`;
-                document.getElementById("dash-league-badge").textContent = `${club.league} • ${club.country}`;
-                document.getElementById("dash-match-subtitle").textContent = `${state.nextMatch.isHome ? 'Jogo em Casa' : 'Jogo Fora'} • Papel atual: ${p.contract.role}`;
-            }
-
+            document.getElementById("dash-round-label").textContent = state.stage === "YOUTH" ? "Copinha" : "Rodada";
+            document.getElementById("dash-round").textContent = state.stage === "YOUTH" ? `${state.youthMatch}/3` : `${Math.min(state.round, state.totalRounds)}/${state.totalRounds}`;
+            document.getElementById("dash-league-badge").textContent = state.stage === "YOUTH" ? `Torneio de Base • ${club.academy.name}` : club.league;
             document.getElementById("dash-stadium-label").innerHTML = `<i class="fa-solid fa-location-dot mr-1"></i>${homeClub.stadium}`;
             document.getElementById("dash-next-match-visual").innerHTML = `
-                <div class="flex items-center gap-2">
-                    ${renderCrest(homeClub, "w-9 h-9")}
-                    <span class="font-extrabold text-base sm:text-xl text-white">${homeClub.name}</span>
+                <div class="flex items-center gap-2 font-extrabold text-white text-base sm:text-lg">
+                    ${renderCrest(homeClub, "w-8 h-8")}
+                    <span>${homeClub.name}</span>
                 </div>
-                <span class="text-fc-neon font-display font-extrabold text-sm px-2 py-0.5 rounded bg-fc-bg border border-fc-border">VS</span>
-                <div class="flex items-center gap-2">
-                    ${renderCrest(awayClub, "w-9 h-9")}
-                    <span class="font-extrabold text-base sm:text-xl text-white">${awayClub.name}</span>
+                <span class="px-2 py-0.5 rounded bg-fc-bg border border-fc-border text-xs font-bold text-gray-400">VS</span>
+                <div class="flex items-center gap-2 font-extrabold text-white text-base sm:text-lg">
+                    <span>${awayClub.name}</span>
+                    ${renderCrest(awayClub, "w-8 h-8")}
                 </div>
             `;
+            document.getElementById("dash-match-subtitle").textContent = state.stage === "YOUTH"
+                ? "Partida de avaliação na base: jogue bem para conquistar contrato titular no profissional!"
+                : `${isHome ? 'Jogo em casa' : 'Jogo fora de casa'} • Sua condição física atual: ${p.energy}%`;
 
             // Player Card & Bars
             document.getElementById("dash-player-card").innerHTML = renderPlayerCardHTML({
@@ -2654,169 +2756,127 @@
             }, club);
 
             document.getElementById("dash-energy-text").textContent = `${p.energy}%`;
-            const eBar = document.getElementById("dash-energy-bar");
-            eBar.style.width = `${p.energy}%`;
-            eBar.className = `h-full rounded-full transition-all duration-300 ${p.energy > 55 ? 'bg-fc-neon' : p.energy > 30 ? 'bg-fc-gold' : 'bg-red-500'}`;
+            const enBar = document.getElementById("dash-energy-bar");
+            enBar.style.width = `${p.energy}%`;
+            enBar.className = `h-full rounded-full transition-all duration-300 ${p.energy > 55 ? 'bg-fc-neon' : p.energy > 30 ? 'bg-fc-gold' : 'bg-red-500'}`;
 
             document.getElementById("dash-morale-text").textContent = `${p.morale}%`;
             document.getElementById("dash-morale-bar").style.width = `${p.morale}%`;
 
             document.getElementById("dash-role").textContent = p.contract.role;
-            document.getElementById("dash-kit-country").innerHTML = `${renderFlag(p.countryCode, "w-4 h-3")} <span>#${p.number} (${p.foot})</span>`;
+            document.getElementById("dash-kit-country").innerHTML = `${renderFlag(p.countryCode, "w-4 h-3")} <span>${p.country} • #${p.number} (${p.age}a)</span>`;
             document.getElementById("dash-wage").textContent = `€ ${p.contract.wage.toLocaleString('pt-BR')}`;
             document.getElementById("dash-bonus").textContent = `€ ${p.contract.bonus.toLocaleString('pt-BR')}`;
 
-            // Attributes & Training
+            // Attributes & Skill Points
             document.getElementById("dash-skill-points").textContent = `${p.skillPoints} Pt${p.skillPoints === 1 ? '' : 's'} Habilidade`;
-            const attrContainer = document.getElementById("attributes-list");
-            attrContainer.innerHTML = getAttributeLabels(p.pos).map(item => {
+            const labels = getAttributeLabels(p.pos);
+            document.getElementById("attributes-list").innerHTML = labels.map(item => {
                 const val = p.attrs[item.key];
-                const canUpgrade = p.skillPoints > 0 && val < 99;
+                const barColor = val >= 85 ? "bg-fc-neon" : val >= 75 ? "bg-fc-cyan" : "bg-fc-gold";
                 return `
                     <div>
                         <div class="flex justify-between items-center text-xs mb-1">
                             <span class="font-bold text-gray-300">${item.label}</span>
                             <div class="flex items-center gap-2">
-                                <span class="font-display font-extrabold text-white text-sm">${val}</span>
-                                <button onclick="upgradeAttribute('${item.key}')" ${canUpgrade ? '' : 'disabled'}
-                                    class="w-6 h-6 rounded-lg font-extrabold text-xs flex items-center justify-center transition ${canUpgrade ? 'bg-fc-neon text-fc-bg hover:bg-emerald-400 cursor-pointer' : 'bg-fc-surface text-gray-600 cursor-not-allowed'}">
+                                <strong class="font-display text-sm text-white">${val}</strong>
+                                <button type="button" onclick="upgradeAttribute('${item.key}')" ${p.skillPoints <= 0 || val >= 99 ? 'disabled' : ''}
+                                    class="w-6 h-6 rounded-lg font-extrabold text-xs flex items-center justify-center transition ${p.skillPoints > 0 && val < 99 ? 'bg-fc-neon hover:bg-emerald-400 text-fc-bg cursor-pointer' : 'bg-fc-surface text-gray-600 cursor-not-allowed'}">
                                     +
                                 </button>
                             </div>
                         </div>
                         <div class="w-full h-2 bg-fc-surface rounded-full overflow-hidden">
-                            <div class="h-full bg-gradient-to-r from-fc-cyan to-fc-neon rounded-full transition-all duration-300" style="width: ${val}%"></div>
+                            <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${val}%"></div>
                         </div>
                     </div>
                 `;
             }).join('');
 
+            // Training Buttons State
+            const disableTrain = state.trainedThisWeek || injured;
             ["btn-train-light", "btn-train-hard", "btn-rest-week"].forEach(id => {
-                const b = document.getElementById(id);
-                if (state.trainedThisWeek || state.injuryRounds > 0) {
-                    b.disabled = true;
-                    b.classList.add("opacity-45", "cursor-not-allowed");
-                } else {
-                    b.disabled = false;
-                    b.classList.remove("opacity-45", "cursor-not-allowed");
+                const el = document.getElementById(id);
+                if (el) {
+                    el.disabled = disableTrain;
+                    el.classList.toggle("opacity-45", disableTrain);
                 }
             });
 
-            // Stats & Trophy Room
-            const ss = p.seasonStats;
-            const cs = p.careerStats;
-            document.getElementById("stat-season-apps").textContent = ss.apps;
-            document.getElementById("stat-season-rating").textContent = ss.apps > 0 ? (ss.ratingSum / ss.apps).toFixed(1) : "0.0";
-            document.getElementById("stat-season-goals").textContent = ss.goals;
-            document.getElementById("stat-season-assists").textContent = ss.assists;
+            // Season & Career Stats
+            const avgRating = p.seasonStats.apps > 0 ? (p.seasonStats.ratingSum / p.seasonStats.apps).toFixed(1) : "0.0";
+            document.getElementById("stat-season-apps").textContent = p.seasonStats.apps;
+            document.getElementById("stat-season-rating").textContent = avgRating;
+            document.getElementById("stat-season-goals").textContent = p.seasonStats.goals;
+            document.getElementById("stat-season-assists").textContent = p.seasonStats.assists;
 
-            document.getElementById("stat-career-apps").textContent = cs.apps;
-            document.getElementById("stat-career-goals").textContent = cs.goals;
-            document.getElementById("stat-career-assists").textContent = cs.assists;
-            document.getElementById("stat-career-trophies").textContent = cs.trophies;
-            document.getElementById("stat-career-ballondor").textContent = cs.ballonDor;
+            document.getElementById("stat-career-apps").textContent = p.careerStats.apps;
+            document.getElementById("stat-career-goals").textContent = p.careerStats.goals;
+            document.getElementById("stat-career-assists").textContent = p.careerStats.assists;
+            document.getElementById("stat-career-trophies").textContent = p.careerStats.trophies;
+            document.getElementById("stat-career-ballondor").textContent = p.careerStats.ballonDor;
 
             document.getElementById("club-history-tags").innerHTML = p.clubHistory.map(h =>
-                `<span class="px-2 py-0.5 rounded bg-fc-surface border border-fc-border text-[10px] text-gray-300 font-semibold">${h}</span>`
+                `<span class="px-2 py-0.5 rounded-md bg-fc-surface border border-fc-border text-[10px] font-semibold text-gray-300">${h}</span>`
             ).join('');
 
             // News Feed
-            document.getElementById("news-feed").innerHTML = state.news.slice(0, 12).map(n => `
+            document.getElementById("news-feed").innerHTML = state.news.map(n => `
                 <div class="p-2.5 rounded-xl bg-fc-surface/75 border border-fc-border/60">
-                    <div class="flex items-center justify-between text-[10px] mb-0.5">
+                    <div class="flex justify-between items-center text-[10px] mb-0.5">
                         <span class="font-extrabold text-fc-neon">${n.tag}</span>
-                        <span class="text-gray-500">${n.time}</span>
+                        <span class="text-gray-400">${n.time}</span>
                     </div>
-                    <p class="text-gray-200 leading-snug">${n.text}</p>
+                    <p class="text-gray-200 leading-relaxed">${n.text}</p>
                 </div>
             `).join('');
-
-            // Badges
-            document.getElementById("nt-badge").classList.toggle("hidden", p.ovr < 82);
-            document.getElementById("offer-badge").classList.toggle("hidden", state.transferOffers.length === 0);
         }
 
-        function upgradeAttribute(key) {
-            if (!state || state.player.skillPoints <= 0) return;
-            if (state.player.attrs[key] >= 99) return;
-            state.player.attrs[key]++;
-            state.player.skillPoints--;
-            state.player.ovr = computeOVR(state.player.attrs, state.player.pos);
-            saveCareerToStorage(false);
-            updateAllUI();
-        }
-
-        function performWeeklyTraining(type) {
-            if (state.trainedThisWeek || state.injuryRounds > 0) return;
-            const p = state.player;
-            state.trainedThisWeek = true;
-
-            if (type === "light") {
-                p.skillPoints += 1;
-                p.energy = Math.max(15, p.energy - 10);
-                showToast("Treino técnico concluído! +1 Ponto de Habilidade.", "success");
-            } else {
-                const injuryRisk = p.energy < 40 ? 0.35 : 0.08;
-                if (Math.random() < injuryRisk) {
-                    state.injuryRounds = 1;
-                    p.energy = Math.min(100, p.energy + 15);
-                    addNews("LESÃO", `${p.name} sofreu estiramento muscular durante treino físico intenso e desfalca a equipe por 1 rodada.`);
-                    showToast("Você se lesionou no treino pesado! (1 rodada fora)", "error");
-                } else {
-                    p.skillPoints += 3;
-                    p.energy = Math.max(10, p.energy - 24);
-                    showToast("Treino físico intenso concluído! +3 Pontos de Habilidade.", "success");
-                }
-            }
-            saveCareerToStorage(false);
-            updateAllUI();
-        }
-
-        function performWeeklyRest() {
-            if (state.trainedThisWeek || state.injuryRounds > 0) return;
-            const p = state.player;
-            state.trainedThisWeek = true;
-            p.energy = Math.min(100, p.energy + 35);
-            p.morale = Math.min(100, p.morale + 5);
-            showToast("Sessão de crioterapia concluída! +35% Energia.", "info");
-            saveCareerToStorage(false);
-            updateAllUI();
-        }
-
-        function recoverFromInjuryRound() {
-            if (state.injuryRounds <= 0) return;
-            state.injuryRounds--;
-            state.player.energy = Math.min(100, state.player.energy + 35);
-            if (state.stage === "PRO") {
-                simulateAllLeaguesRound(null, 0, 0);
-                state.round++;
-                if (state.round > state.totalRounds) {
-                    finishSeason();
-                    return;
-                }
-            }
-            state.trainedThisWeek = false;
-            state.nextMatch = pickNextOpponent(getCurrentClub());
-            saveCareerToStorage(false);
-            updateAllUI();
-            showToast("Você recebeu alta médica e voltou aos treinos!", "success");
-        }
-
-        function addNews(tag, text) {
-            if (!state) return;
-            const label = state.stage === "YOUTH" ? `Base ${state.youthMatch}/3` : `Rodada ${state.round}`;
-            state.news.unshift({ time: label, tag, text });
-            if (state.news.length > 25) state.news.pop();
+        function appendCommentary(html) {
+            const box = document.getElementById("sim-commentary");
+            if (!box) return;
+            const div = document.createElement("div");
+            div.className = "p-2.5 rounded-xl bg-fc-surface/65 border border-fc-border/50 text-gray-200 animate-slide-up";
+            div.innerHTML = html;
+            box.prepend(div);
         }
 
         /* ============================================================================
-           9. SIMULADOR DE PARTIDA AO VIVO (MINUTO A MINUTO + MOMENTOS POR POSIÇÃO)
+           9. SIMULADOR DE PARTIDA 2.0 (CAMPINHO 2D, TÁTICAS, xG & MINIGAME DE PRECISÃO)
            ============================================================================ */
         let simState = null;
         let simTimer = null;
+        let simTimingRaf = null;
+
+        const PITCH_FORMATION = [
+            [6, 34], [24, 58], [22, 43], [22, 25], [24, 10],
+            [38, 42], [38, 26], [51, 34], [64, 56], [64, 12], [75, 34]
+        ];
+
+        const MATCH_TACTICS = {
+            ret: { label: "🛡️ Retranca", atk: -0.06, def: 0.06, en: 0.72 },
+            eq:  { label: "⚖️ Equilibrado", atk: 0, def: 0, en: 1.0 },
+            pre: { label: "🔥 Pressão", atk: 0.07, def: -0.06, en: 1.45 }
+        };
+
+        const MATCH_INSTRUCTIONS = {
+            poup: { label: "💤 Poupar", inv: 0.65, en: 0.55 },
+            norm: { label: "▶️ Normal", inv: 1.0, en: 1.0 },
+            bola: { label: "🙋 Pedir Bola", inv: 1.65, en: 1.35 }
+        };
+
+        const POSITION_MOMENTS = {
+            ATA:   [{ t: "🎯 Finalizar", k: "fin", r: "g" }, { t: "🪄 Passe decisivo", k: "pas", r: "a" }, { t: "⚡ Driblar e bater", k: "dri", r: "g" }],
+            PONTA: [{ t: "⚡ Cortar e bater", k: "dri", r: "g" }, { t: "🪄 Cruzamento na área", k: "pas", r: "a" }, { t: "🎯 Chute cruzado", k: "fin", r: "g" }],
+            MEI:   [{ t: "🪄 Passe-chave", k: "pas", r: "a" }, { t: "🎯 Chute de fora", k: "fin", r: "g" }, { t: "⚡ Drible curto", k: "dri", r: "g" }],
+            VOL:   [{ t: "🛡️ Desarme limpo", k: "def", r: "d" }, { t: "📐 Lançamento longo", k: "pas", r: "a" }, { t: "🚀 Chegada surpresa", k: "fin", r: "g" }],
+            ZAG:   [{ t: "🛡️ Bote certeiro", k: "def", r: "d" }, { t: "📐 Antecipar passe", k: "pas", r: "d" }, { t: "🚀 Cabeceio ofensivo", k: "fin", r: "g" }],
+            GOL:   [{ t: "🧤 Saltar no canto", k: "dri", r: "d" }, { t: "⚡ Sair fechando", k: "rit", r: "d" }, { t: "🎯 Reposição rápida", k: "pas", r: "a" }]
+        };
 
         function openMatchSimulator() {
             if (!state || state.injuryRounds > 0) return;
+            playGameSFX("whistle");
             const p = state.player;
             const club = getCurrentClub();
             const opp = CLUBS_DB.find(c => c.id === state.nextMatch.opponentId) || CLUBS_DB[1];
@@ -2826,41 +2886,48 @@
 
             simState = {
                 minute: 0,
-                speed: 420,
+                speed: 650,
                 paused: false,
+                halftimeDone: false,
+                done: false,
                 homeClub,
                 awayClub,
                 isPlayerHome: isHome,
                 homeScore: 0,
                 awayScore: 0,
+                possH: 0,
+                possA: 0,
+                shotsH: 0,
+                shotsA: 0,
+                xgH: 0,
+                xgA: 0,
                 playerRating: 6.6,
                 playerGoals: 0,
                 playerAssists: 0,
-                keyMoments: [22, 54, 81],
-                triggeredMoments: []
+                matchEnergy: p.energy,
+                tactic: "eq",
+                instruction: "norm",
+                pitchNodes: []
             };
 
             document.getElementById("sim-league-name").innerHTML = `${renderFlag(club.countryCode, "w-4 h-3")} <span>${state.stage === 'YOUTH' ? 'Copa Sub-20' : club.league}</span>`;
-            document.getElementById("sim-home-crest").innerHTML = renderCrest(homeClub, "w-12 h-12");
-            document.getElementById("sim-away-crest").innerHTML = renderCrest(awayClub, "w-12 h-12");
+            document.getElementById("sim-home-crest").innerHTML = renderCrest(homeClub, "w-10 h-10 sm:w-12 sm:h-12");
+            document.getElementById("sim-away-crest").innerHTML = renderCrest(awayClub, "w-10 h-10 sm:w-12 sm:h-12");
             document.getElementById("sim-home-name").textContent = homeClub.name;
             document.getElementById("sim-away-name").textContent = awayClub.name;
             document.getElementById("sim-home-ovr").textContent = `FOR ${homeClub.rating}`;
             document.getElementById("sim-away-ovr").textContent = `FOR ${awayClub.rating}`;
-            document.getElementById("sim-home-score").textContent = "0";
-            document.getElementById("sim-away-score").textContent = "0";
-            document.getElementById("sim-clock").textContent = "0'";
-            document.getElementById("sim-player-rating").textContent = "6.6";
-            document.getElementById("sim-player-goals").textContent = "0";
-            document.getElementById("sim-player-assists").textContent = "0";
 
             document.getElementById("sim-decision-box").classList.add("hidden");
+            document.getElementById("sim-halftime-box").classList.add("hidden");
             document.getElementById("sim-footer").classList.add("hidden");
-            document.getElementById("sim-commentary").innerHTML = `
-                <div class="p-2.5 rounded-xl bg-fc-surface/80 border border-fc-border text-fc-neon font-bold">
-                    0' — Bola rolando em ${homeClub.stadium}! ${p.name} (#${p.number}) começa em campo pelo ${club.name}.
-                </div>
-            `;
+            document.getElementById("sim-commentary").innerHTML = "";
+
+            renderMatchControls();
+            buildPitchPlayers();
+            movePitchEntities(52.5, 34);
+            updateMatchHUD();
+            appendCommentary(`<strong class="text-fc-neon">0' — Bola rolando em ${homeClub.stadium}!</strong> ${p.shirtName} (${p.pos}) começa em campo pelo ${club.name}.`);
 
             document.getElementById("match-modal").classList.remove("hidden");
             document.getElementById("match-modal").classList.add("flex");
@@ -2868,14 +2935,120 @@
             startSimLoop();
         }
 
+        function renderMatchControls() {
+            if (!simState) return;
+            const tacRow = document.getElementById("sim-tactics-row");
+            const insRow = document.getElementById("sim-instr-row");
+
+            tacRow.innerHTML = Object.entries(MATCH_TACTICS).map(([k, v]) => `
+                <button type="button" onclick="setMatchTactic('${k}')"
+                    class="py-1.5 px-2 rounded-lg font-bold text-[11px] border transition cursor-pointer ${simState.tactic === k ? 'bg-fc-neon text-fc-bg border-fc-neon' : 'bg-fc-surface text-gray-300 border-fc-border hover:text-white'}">
+                    ${v.label}
+                </button>
+            `).join('');
+
+            insRow.innerHTML = Object.entries(MATCH_INSTRUCTIONS).map(([k, v]) => `
+                <button type="button" onclick="setMatchInstruction('${k}')"
+                    class="py-1.5 px-2 rounded-lg font-bold text-[11px] border transition cursor-pointer ${simState.instruction === k ? 'bg-fc-cyan text-fc-bg border-fc-cyan' : 'bg-fc-surface text-gray-300 border-fc-border hover:text-white'}">
+                    ${v.label}
+                </button>
+            `).join('');
+        }
+
+        function setMatchTactic(key) {
+            if (!simState || simState.done) return;
+            simState.tactic = key;
+            renderMatchControls();
+            appendCommentary(`<span class="text-fc-cyan font-bold">${simState.minute}'</span> — Tática alterada para <strong>${MATCH_TACTICS[key].label}</strong>.`);
+        }
+
+        function setMatchInstruction(key) {
+            if (!simState || simState.done) return;
+            simState.instruction = key;
+            renderMatchControls();
+        }
+
+        function buildPitchPlayers() {
+            const group = document.getElementById("pitch-players");
+            group.innerHTML = "";
+            simState.pitchNodes = [];
+
+            const playerSlotByPos = { GOL: 0, ZAG: 2, VOL: 5, MEI: 7, PONTA: 8, ATA: 10 };
+            const mySlot = playerSlotByPos[state.player.pos] ?? 10;
+
+            [[simState.homeClub, 0], [simState.awayClub, 1]].forEach(([clubObj, side]) => {
+                const isUserTeam = (side === 0 && simState.isPlayerHome) || (side === 1 && !simState.isPlayerHome);
+                const primaryCol = clubObj.colors?.[0] || (side === 0 ? "#dc2626" : "#2563eb");
+                const strokeCol = clubObj.colors?.[1] || "#ffffff";
+
+                for (let i = 0; i < 11; i++) {
+                    const isMe = isUserTeam && i === mySlot;
+                    const rawName = isMe ? state.player.shirtName : (clubObj.players[i]?.name || `J${i + 1}`);
+                    const shortLabel = isMe ? `★ ${rawName}` : rawName.split(" ").pop().slice(0, 9);
+
+                    const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+                    g.innerHTML = `
+                        <circle r="${isMe ? 2.3 : 1.9}" fill="${primaryCol}" stroke="${isMe ? '#39ff14' : strokeCol}" stroke-width="${isMe ? 0.95 : 0.5}"/>
+                        <text y="4.8" text-anchor="middle" font-size="2.2" fill="#ffffff" stroke="#000000" stroke-width="0.45" paint-order="stroke" font-weight="700">${shortLabel}</text>
+                    `;
+                    group.appendChild(g);
+                    simState.pitchNodes.push({ el: g, side, idx: i });
+                }
+            });
+        }
+
+        function movePitchEntities(bx, by) {
+            const ballEl = document.getElementById("pitch-ball");
+            if (ballEl) ballEl.style.transform = `translate(${bx}px, ${by}px)`;
+            if (!simState || !simState.pitchNodes) return;
+
+            const shiftX = (bx - 52.5) * 0.28;
+            simState.pitchNodes.forEach(node => {
+                let [x, y] = PITCH_FORMATION[node.idx];
+                if (node.side === 1) x = 105 - x;
+                const factor = node.idx === 0 ? 0.14 : 1;
+                x = Math.max(4, Math.min(101, x + shiftX * factor + (Math.random() * 2.2 - 1.1)));
+                y = Math.max(4, Math.min(64, y + (by - 34) * 0.16 * factor + (Math.random() * 2.2 - 1.1)));
+                node.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+            });
+        }
+
+        function updateMatchHUD() {
+            if (!simState) return;
+            document.getElementById("sim-clock").textContent = `${simState.minute}'`;
+            document.getElementById("sim-home-score").textContent = simState.homeScore;
+            document.getElementById("sim-away-score").textContent = simState.awayScore;
+            document.getElementById("sim-player-rating").textContent = simState.playerRating.toFixed(1);
+            document.getElementById("sim-player-goals").textContent = simState.playerGoals;
+            document.getElementById("sim-player-assists").textContent = simState.playerAssists;
+
+            const totalPoss = (simState.possH + simState.possA) || 1;
+            const pctH = Math.round((simState.possH / totalPoss) * 100);
+            document.getElementById("sim-poss-h").textContent = `${pctH}%`;
+            document.getElementById("sim-poss-a").textContent = `${100 - pctH}%`;
+            document.getElementById("sim-poss-bar").style.width = `${pctH}%`;
+
+            document.getElementById("sim-shots-h").textContent = simState.shotsH;
+            document.getElementById("sim-shots-a").textContent = simState.shotsA;
+            document.getElementById("sim-xg-h").textContent = simState.xgH.toFixed(1);
+            document.getElementById("sim-xg-a").textContent = simState.xgA.toFixed(1);
+
+            const enRound = Math.round(simState.matchEnergy);
+            document.getElementById("sim-match-energy-txt").textContent = `${enRound}%`;
+            document.getElementById("sim-en-pct").textContent = `${enRound}%`;
+            const enBar = document.getElementById("sim-en-bar");
+            enBar.style.width = `${enRound}%`;
+            enBar.className = `h-full transition-all duration-300 ${enRound > 55 ? 'bg-fc-neon' : enRound > 30 ? 'bg-fc-gold' : 'bg-red-500'}`;
+        }
+
         function setSimSpeed(ms, btn) {
             if (!simState) return;
             simState.speed = ms;
             document.querySelectorAll(".speed-btn").forEach(b => {
-                b.className = "speed-btn px-2.5 py-1 rounded bg-fc-surface text-gray-300 font-bold text-[11px] cursor-pointer";
+                b.className = "speed-btn px-2 py-1 rounded bg-fc-surface text-gray-300 font-bold text-[11px] cursor-pointer";
             });
-            btn.className = "speed-btn px-2.5 py-1 rounded bg-fc-neon text-fc-bg font-bold text-[11px] cursor-pointer";
-            if (!simState.paused) {
+            btn.className = "speed-btn px-2 py-1 rounded bg-fc-neon text-fc-bg font-bold text-[11px] cursor-pointer";
+            if (!simState.paused && !simState.done) {
                 clearInterval(simTimer);
                 startSimLoop();
             }
@@ -2884,265 +3057,276 @@
         function startSimLoop() {
             clearInterval(simTimer);
             simTimer = setInterval(() => {
-                if (!simState || simState.paused) return;
-                simState.minute += 3;
-                if (simState.minute > 90) simState.minute = 90;
-                document.getElementById("sim-clock").textContent = `${simState.minute}'`;
+                if (!simState || simState.paused || simState.done) return;
 
-                const nextMoment = simState.keyMoments.find(m => simState.minute >= m && !simState.triggeredMoments.includes(m));
-                if (nextMoment) {
-                    simState.triggeredMoments.push(nextMoment);
-                    triggerInteractiveKeyMoment();
+                simState.minute += 2;
+                if (simState.minute > 90) simState.minute = 90;
+
+                const tc = MATCH_TACTICS[simState.tactic];
+                const ins = MATCH_INSTRUCTIONS[simState.instruction];
+                simState.matchEnergy = Math.max(8, simState.matchEnergy - 0.55 * tc.en * ins.en);
+
+                const myTeamBias = simState.isPlayerHome ? (tc.atk + 0.02) : (-tc.atk - 0.02);
+                const probHome = 0.5 + (simState.homeClub.rating - simState.awayClub.rating) * 0.006 + myTeamBias;
+                const isHomeBall = Math.random() < probHome;
+                if (isHomeBall) simState.possH++; else simState.possA++;
+
+                const isUserTeamAttack = (isHomeBall && simState.isPlayerHome) || (!isHomeBall && !simState.isPlayerHome);
+
+                // Circulação de bola no meio-campo
+                if (Math.random() > 0.34 + (isUserTeamAttack ? tc.atk : -tc.def)) {
+                    const bx = isHomeBall ? (32 + Math.random() * 42) : (73 - Math.random() * 42);
+                    const by = 10 + Math.random() * 48;
+                    movePitchEntities(bx, by);
+                    updateMatchHUD();
+                    checkMatchMilestones();
                     return;
                 }
 
-                if (Math.random() < 0.24) {
-                    simulateAmbientEvent();
+                // Lance de perigo / Finalização
+                const xg = 0.06 + Math.random() * 0.25;
+                const pos = state.player.pos;
+
+                if (isHomeBall) {
+                    simState.shotsH++;
+                    simState.xgH += xg;
+                    movePitchEntities(92, 24 + Math.random() * 20);
+                } else {
+                    simState.shotsA++;
+                    simState.xgA += xg;
+                    movePitchEntities(13, 24 + Math.random() * 20);
                 }
 
-                if (simState.minute >= 90) {
-                    clearInterval(simTimer);
-                    finishLiveMatch();
+                if (isUserTeamAttack) {
+                    if (pos !== "GOL" && pos !== "ZAG" && Math.random() < 0.42 * ins.inv) {
+                        triggerInteractiveKeyMoment(false);
+                        return;
+                    }
+                    const striker = simState.homeClub.players[10]?.name || "Atacante";
+                    const oppStriker = simState.awayClub.players[10]?.name || "Atacante";
+                    if (Math.random() < xg * 1.15) {
+                        if (simState.isPlayerHome) simState.homeScore++; else simState.awayScore++;
+                        simState.playerRating = Math.min(10, simState.playerRating + 0.15);
+                        const scorer = simState.isPlayerHome ? striker : oppStriker;
+                        appendCommentary(`<strong class="text-fc-neon">${simState.minute}' — ⚽ GOOOL DO ${getCurrentClub().name.toUpperCase()}!</strong> ${scorer} completa para o fundo das redes!`);
+                    } else {
+                        appendCommentary(`<span class="text-gray-400 font-bold">${simState.minute}'</span> — Boa chegada do ${getCurrentClub().abbr}, mas o goleiro adversário faz a defesa!`);
+                    }
+                } else {
+                    if ((pos === "GOL" || pos === "ZAG" || pos === "VOL") && Math.random() < 0.46 * ins.inv) {
+                        triggerInteractiveKeyMoment(true);
+                        return;
+                    }
+                    const oppClub = simState.isPlayerHome ? simState.awayClub : simState.homeClub;
+                    const oppScorer = oppClub.players[10]?.name || "Atacante";
+                    if (Math.random() < (xg * 1.1 - tc.def * 0.35)) {
+                        if (simState.isPlayerHome) simState.awayScore++; else simState.homeScore++;
+                        simState.playerRating = Math.max(4.8, simState.playerRating - 0.2);
+                        appendCommentary(`<strong class="text-fc-gold">${simState.minute}' — ⚽ Gol do ${oppClub.name}.</strong> ${oppScorer} finaliza no canto e marca.`);
+                    } else {
+                        appendCommentary(`<span class="text-gray-400 font-bold">${simState.minute}'</span> — Perigo criado pelo ${oppClub.abbr}, mas a defesa afasta!`);
+                    }
                 }
+
+                updateMatchHUD();
+                checkMatchMilestones();
             }, simState.speed);
         }
 
-        function appendCommentary(html) {
-            const box = document.getElementById("sim-commentary");
-            const div = document.createElement("div");
-            div.className = "p-2.5 rounded-xl bg-fc-surface/65 border border-fc-border/50 text-gray-200 animate-slide-up";
-            div.innerHTML = html;
-            box.prepend(div);
-        }
+        function checkMatchMilestones() {
+            if (!simState) return;
+            if (simState.minute >= 44 && !simState.halftimeDone) {
+                simState.halftimeDone = true;
+                simState.paused = true;
+                simState.matchEnergy = Math.min(100, simState.matchEnergy + 16);
+                updateMatchHUD();
 
-        function simulateAmbientEvent() {
-            const { homeClub, awayClub, minute } = simState;
-            const homeStrength = homeClub.rating + 2;
-            const awayStrength = awayClub.rating;
-            const total = homeStrength + awayStrength;
-            const isHomeAttack = Math.random() < (homeStrength / total);
-            const atkClub = isHomeAttack ? homeClub : awayClub;
-            const defClub = isHomeAttack ? awayClub : homeClub;
-            const striker = atkClub.players[10]?.name || atkClub.players[9]?.name || "Atacante";
-            const gk = defClub.players[0]?.name || "Goleiro";
+                const { homeClub, awayClub, homeScore, awayScore, xgH, xgA } = simState;
+                document.getElementById("sim-halftime-desc").textContent =
+                    `${homeClub.abbr} ${homeScore} × ${awayScore} ${awayClub.abbr} • Posse ${document.getElementById("sim-poss-h").textContent} • xG ${xgH.toFixed(1)}–${xgA.toFixed(1)}. Você recuperou +16% de energia!`;
+                document.getElementById("sim-halftime-box").classList.remove("hidden");
+                appendCommentary(`<strong class="text-fc-gold">45' — Fim do 1º tempo.</strong>`);
+                return;
+            }
 
-            if (Math.random() < 0.22) {
-                if (isHomeAttack) simState.homeScore++;
-                else simState.awayScore++;
-                document.getElementById("sim-home-score").textContent = simState.homeScore;
-                document.getElementById("sim-away-score").textContent = simState.awayScore;
-                appendCommentary(`<strong class="text-fc-gold">${minute}' — GOOOL DO ${atkClub.name.toUpperCase()}!</strong> ${striker} recebe livre na área e vence ${gk}!`);
-            } else {
-                appendCommentary(`<span class="text-gray-400 font-bold">${minute}'</span> — ${striker} (${atkClub.abbr}) arrisca de média distância, mas ${gk} espalma para escanteio!`);
+            if (simState.minute >= 90) {
+                clearInterval(simTimer);
+                finishLiveMatch();
             }
         }
 
-        function getPositionKeyMoment(pos, club, opp) {
+        function resumeSecondHalf() {
+            if (!simState) return;
+            document.getElementById("sim-halftime-box").classList.add("hidden");
+            simState.paused = false;
+            appendCommentary(`<strong class="text-fc-neon">46' — Bola rolando no 2º tempo!</strong>`);
+        }
+
+        function getTimingBaseChance(attrKey) {
             const p = state.player;
-            const teammate = club.players[10]?.name || club.players[8]?.name || "companheiro";
-            const oppStriker = opp.players[10]?.name || "atacante adversário";
-            const energyFactor = p.energy < 40 ? -12 : 0;
-
-            if (pos === "GOL") {
-                return {
-                    title: `Pênalti / Cara a Cara contra ${oppStriker}!`,
-                    desc: `${oppStriker} (${opp.abbr}) invade a área livre e prepara o chute decisivo! Qual sua escolha?`,
-                    options: [
-                        {
-                            label: "🧤 Esperar e Saltar no Canto",
-                            stat: "REF",
-                            chance: Math.min(92, Math.max(25, p.attrs.dri - 10 + energyFactor)),
-                            onSuccess: () => {
-                                simState.playerRating = Math.min(10, simState.playerRating + 1.1);
-                                return `DEFESA MONSTRUOSA DE ${p.shirtName}! Você voa no ângulo e evita o gol do ${opp.abbr}!`;
-                            },
-                            onFail: () => {
-                                if (simState.isPlayerHome) simState.awayScore++; else simState.homeScore++;
-                                simState.playerRating = Math.max(5.0, simState.playerRating - 0.3);
-                                return `${oppStriker} desloca você e marca para o ${opp.abbr}.`;
-                            }
-                        },
-                        {
-                            label: "⚡ Sair Fechando o Ângulo",
-                            stat: "ELA",
-                            chance: Math.min(92, Math.max(25, p.attrs.rit - 8 + energyFactor)),
-                            onSuccess: () => {
-                                simState.playerRating = Math.min(10, simState.playerRating + 0.9);
-                                return `Saída corajosa nos pés de ${oppStriker}! Você abafa a finalização e fica com a bola!`;
-                            },
-                            onFail: () => {
-                                if (simState.isPlayerHome) simState.awayScore++; else simState.homeScore++;
-                                return `${oppStriker} dá uma cavadinha por cima e marca para o ${opp.abbr}.`;
-                            }
-                        },
-                        {
-                            label: "🎯 Reposição Rápida no Contra-Ataque",
-                            stat: "REP",
-                            chance: Math.min(90, Math.max(25, p.attrs.pas - 8 + energyFactor)),
-                            onSuccess: () => {
-                                simState.playerAssists++;
-                                if (simState.isPlayerHome) simState.homeScore++; else simState.awayScore++;
-                                simState.playerRating = Math.min(10, simState.playerRating + 1.3);
-                                return `LANÇAMENTO GENIAL DE ${p.shirtName}! ${teammate} sai na cara do gol e marca! Assistência do goleiro!`;
-                            },
-                            onFail: () => `Você tenta a ligação direta rápida, mas a zaga do ${opp.abbr} intercepta no meio-campo.`
-                        }
-                    ]
-                };
-            }
-
-            if (pos === "ZAG" || pos === "VOL") {
-                return {
-                    title: `Contra-Ataque Perigoso do ${opp.name}!`,
-                    desc: `${oppStriker} puxa contra-ataque em velocidade contra a defesa do ${club.abbr}. Como você intervém?`,
-                    options: [
-                        {
-                            label: "🛡️ Bote Certeiro na Bola",
-                            stat: "DEF",
-                            chance: Math.min(92, Math.max(25, p.attrs.def - 8 + energyFactor)),
-                            onSuccess: () => {
-                                simState.playerRating = Math.min(10, simState.playerRating + 0.9);
-                                return `DESARME LIMPO DE ${p.shirtName}! Você trava ${oppStriker} na hora exata e levanta a torcida!`;
-                            },
-                            onFail: () => {
-                                if (simState.isPlayerHome) simState.awayScore++; else simState.homeScore++;
-                                simState.playerRating = Math.max(5.0, simState.playerRating - 0.4);
-                                return `${oppStriker} limpa a marcação e bate cruzado: gol do ${opp.abbr}.`;
-                            }
-                        },
-                        {
-                            label: "📐 Lançamento em Profundidade",
-                            stat: "PAS",
-                            chance: Math.min(90, Math.max(25, p.attrs.pas - 8 + energyFactor)),
-                            onSuccess: () => {
-                                simState.playerAssists++;
-                                if (simState.isPlayerHome) simState.homeScore++; else simState.awayScore++;
-                                simState.playerRating = Math.min(10, simState.playerRating + 1.2);
-                                return `QUE PASSE DE ${p.shirtName}! Você rouba a bola e deixa ${teammate} na cara do gol para marcar!`;
-                            },
-                            onFail: () => `Você recupera a posse, mas força o passe longo e a bola sai pela linha lateral.`
-                        },
-                        {
-                            label: "🚀 Subir ao Ataque de Surpresa",
-                            stat: "CHU",
-                            chance: Math.min(85, Math.max(22, p.attrs.fin - 6 + energyFactor)),
-                            onSuccess: () => {
-                                simState.playerGoals++;
-                                if (simState.isPlayerHome) simState.homeScore++; else simState.awayScore++;
-                                simState.playerRating = Math.min(10, simState.playerRating + 1.4);
-                                return `GOLAÇO DE ELEMENTO SURPRESA! ${p.shirtName} aparece na entrada da área e solta uma bomba no ângulo!`;
-                            },
-                            onFail: () => `Você arrisca o chute de longe, mas a bola passa por cima do travessão.`
-                        }
-                    ]
-                };
-            }
-
-            return {
-                title: `Chance Clara de Gol para o ${club.name}!`,
-                desc: `${teammate} aciona ${p.shirtName} na entrada da área do ${opp.abbr}. O que você decide fazer?`,
-                options: [
-                    {
-                        label: "🎯 Finalizar Colocado / Forte",
-                        stat: "CHU",
-                        chance: Math.min(92, Math.max(25, p.attrs.fin - 8 + energyFactor)),
-                        onSuccess: () => {
-                            simState.playerGoals++;
-                            if (simState.isPlayerHome) simState.homeScore++; else simState.awayScore++;
-                            simState.playerRating = Math.min(10, simState.playerRating + 1.2);
-                            return `GOOOOL DE ${p.shirtName.toUpperCase()}! Finalização mortal sem chances para o goleiro do ${opp.abbr}!`;
-                        },
-                        onFail: () => `Chute perigoso de ${p.shirtName}, mas o goleiro do ${opp.abbr} faz grande defesa!`
-                    },
-                    {
-                        label: `🪄 Passe Decisivo para ${teammate}`,
-                        stat: "PAS",
-                        chance: Math.min(92, Math.max(25, p.attrs.pas - 8 + energyFactor)),
-                        onSuccess: () => {
-                            simState.playerAssists++;
-                            if (simState.isPlayerHome) simState.homeScore++; else simState.awayScore++;
-                            simState.playerRating = Math.min(10, simState.playerRating + 1.1);
-                            return `ASSISTÊNCIA DE CRAQUE DE ${p.shirtName}! Passe açucarado deixando ${teammate} livre para empurrar para a rede!`;
-                        },
-                        onFail: () => `Você tenta o passe enfiado para ${teammate}, mas o zagueiro do ${opp.abbr} corta na última hora.`
-                    },
-                    {
-                        label: "⚡ Driblar o Zagueiro e Bater",
-                        stat: "DRI",
-                        chance: Math.min(90, Math.max(25, p.attrs.dri - 9 + energyFactor)),
-                        onSuccess: () => {
-                            simState.playerGoals++;
-                            if (simState.isPlayerHome) simState.homeScore++; else simState.awayScore++;
-                            simState.playerRating = Math.min(10, simState.playerRating + 1.4);
-                            return `FILA DE ZAGUEIROS! ${p.shirtName} entorta o marcador e manda no fundo das redes! Golaço!`;
-                        },
-                        onFail: () => `Você tenta o drible curto na área, mas a defesa do ${opp.abbr} consegue desarmar.`
-                    }
-                ]
-            };
+            const fat = simState.matchEnergy < 35 ? 0.86 : simState.matchEnergy < 60 ? 0.94 : 1.0;
+            const val = p.attrs[attrKey] || 70;
+            return Math.round(Math.min(88, Math.max(22, (val - 12) * fat)));
         }
 
-        function triggerInteractiveKeyMoment() {
+        function triggerInteractiveKeyMoment(isDefensive) {
             simState.paused = true;
             const club = getCurrentClub();
             const opp = simState.isPlayerHome ? simState.awayClub : simState.homeClub;
-            const moment = getPositionKeyMoment(state.player.pos, club, opp);
+            const options = POSITION_MOMENTS[state.player.pos] || POSITION_MOMENTS.ATA;
 
-            document.getElementById("sim-decision-title").textContent = `${simState.minute}' — ${moment.title}`;
-            document.getElementById("sim-decision-desc").textContent = moment.desc;
+            document.getElementById("sim-decision-title").textContent = isDefensive
+                ? `${simState.minute}' — Ataque perigoso do ${opp.name}!`
+                : `${simState.minute}' — Chance clara para o ${club.name}!`;
+            document.getElementById("sim-decision-desc").textContent =
+                "Escolha sua jogada e pare o cursor na zona VERDE para ganhar +18% de precisão!";
 
+            document.getElementById("sim-timing-box").classList.add("hidden");
             const optsEl = document.getElementById("sim-decision-options");
-            optsEl.innerHTML = moment.options.map((opt, idx) => `
-                <button type="button" onclick="resolveKeyMoment(${idx})"
-                    class="p-3 rounded-xl bg-fc-surface hover:bg-fc-neon/20 border border-fc-border hover:border-fc-neon text-left transition cursor-pointer">
-                    <div class="font-extrabold text-white text-xs sm:text-sm">${opt.label}</div>
-                    <div class="text-[11px] text-fc-neon font-bold mt-1">Atributo ${opt.stat} • Chance: ${opt.chance}%</div>
-                </button>
-            `).join('');
+            optsEl.innerHTML = options.map((opt, idx) => {
+                const base = getTimingBaseChance(opt.k);
+                return `
+                    <button type="button" onclick="startTimingMinigame(${idx}, ${isDefensive})"
+                        class="p-3 rounded-xl bg-fc-surface hover:bg-fc-neon/20 border border-fc-border hover:border-fc-neon text-left transition cursor-pointer">
+                        <div class="font-extrabold text-white text-xs sm:text-sm">${opt.t}</div>
+                        <div class="text-[11px] text-fc-neon font-bold mt-1">${opt.k.toUpperCase()} • Chance base ${base}%</div>
+                    </button>
+                `;
+            }).join('');
 
-            simState.currentOptions = moment.options;
+            simState.currentOptions = options;
             document.getElementById("sim-decision-box").classList.remove("hidden");
         }
 
-        function resolveKeyMoment(idx) {
+        function startTimingMinigame(optIdx, isDefensive) {
             if (!simState || !simState.currentOptions) return;
-            const opt = simState.currentOptions[idx];
-            const success = (Math.random() * 100) < opt.chance;
-            const msg = success ? opt.onSuccess() : opt.onFail();
+            const opt = simState.currentOptions[optIdx];
+            const base = getTimingBaseChance(opt.k);
 
-            document.getElementById("sim-home-score").textContent = simState.homeScore;
-            document.getElementById("sim-away-score").textContent = simState.awayScore;
-            document.getElementById("sim-player-rating").textContent = simState.playerRating.toFixed(1);
-            document.getElementById("sim-player-goals").textContent = simState.playerGoals;
-            document.getElementById("sim-player-assists").textContent = simState.playerAssists;
+            document.getElementById("sim-decision-options").innerHTML = "";
+            document.getElementById("sim-timing-chance").textContent = `Jogada: ${opt.t} • Chance base: ${base}%`;
+            document.getElementById("sim-timing-box").classList.remove("hidden");
+
+            cancelAnimationFrame(simTimingRaf);
+            const bar = document.getElementById("timing-bar");
+            const cur = document.getElementById("timing-cursor");
+            let x = 0;
+            let dir = 1;
+
+            const loop = () => {
+                const maxW = Math.max(120, bar.clientWidth - 7);
+                x += dir * (maxW / 38);
+                if (x <= 0) { x = 0; dir = 1; }
+                else if (x >= maxW) { x = maxW; dir = -1; }
+                cur.style.left = `${x}px`;
+                simTimingRaf = requestAnimationFrame(loop);
+            };
+            loop();
+
+            document.getElementById("btn-stop-timing").onclick = () => {
+                cancelAnimationFrame(simTimingRaf);
+                const maxW = Math.max(120, bar.clientWidth - 7);
+                const frac = x / maxW;
+                const offset = Math.abs(frac - 0.5);
+
+                let bonus = -12;
+                let timingLabel = "fora de tempo";
+                if (offset < 0.12) {
+                    bonus = 18;
+                    timingLabel = "PERFEITO";
+                } else if (offset < 0.30) {
+                    bonus = 4;
+                    timingLabel = "bom";
+                }
+
+                const finalChance = Math.min(96, Math.max(10, base + bonus));
+                const success = (Math.random() * 100) < finalChance;
+                resolveKeyMoment(opt, isDefensive, success, timingLabel);
+            };
+        }
+
+        function resolveKeyMoment(opt, isDefensive, success, timingLabel) {
+            const p = state.player;
+            const club = getCurrentClub();
+            const opp = simState.isPlayerHome ? simState.awayClub : simState.homeClub;
+            const teammate = club.players[10]?.name || club.players[8]?.name || "companheiro";
+            let msg = "";
+
+            if (success) {
+                if (opt.r === "g") {
+                    simState.playerGoals++;
+                    if (simState.isPlayerHome) simState.homeScore++; else simState.awayScore++;
+                    simState.playerRating = Math.min(10, simState.playerRating + 1.3);
+                    msg = `⚽ GOOOL DE ${p.shirtName}! Finalização letal contra o ${opp.abbr} (tempo ${timingLabel}).`;
+                } else if (opt.r === "a") {
+                    simState.playerAssists++;
+                    if (simState.isPlayerHome) simState.homeScore++; else simState.awayScore++;
+                    simState.playerRating = Math.min(10, simState.playerRating + 1.1);
+                    msg = `🪄 ASSISTÊNCIA DE ${p.shirtName}! Passe perfeito para ${teammate} marcar (tempo ${timingLabel}).`;
+                } else {
+                    simState.playerRating = Math.min(10, simState.playerRating + 0.9);
+                    msg = `🛡️ GRANDE INTERVENÇÃO DE ${p.shirtName}! Ataque do ${opp.abbr} neutralizado (tempo ${timingLabel}).`;
+                }
+            } else {
+                simState.playerRating = Math.max(4.8, simState.playerRating - 0.2);
+                if (isDefensive) {
+                    if (simState.isPlayerHome) simState.awayScore++; else simState.homeScore++;
+                    msg = `${opp.name} aproveita o espaço e marca o gol (tempo ${timingLabel}).`;
+                } else {
+                    msg = `A jogada de ${p.shirtName} não entrou desta vez (tempo ${timingLabel}).`;
+                }
+            }
 
             appendCommentary(`<strong class="${success ? 'text-fc-neon' : 'text-amber-300'}">${simState.minute}' — ${msg}</strong>`);
 
+            if (success && (opt.r === "g" || opt.r === "a")) {
+                playGameSFX("goal");
+                const modalBox = document.querySelector("#match-modal > div");
+                if (modalBox) {
+                    modalBox.classList.remove("goal-celebration");
+                    void modalBox.offsetWidth;
+                    modalBox.classList.add("goal-celebration");
+                }
+            } else {
+                playGameSFX("click");
+            }
+
             document.getElementById("sim-decision-box").classList.add("hidden");
             simState.paused = false;
+            updateMatchHUD();
+            checkMatchMilestones();
         }
 
         function finishLiveMatch() {
+            simState.done = true;
             const rating = parseFloat(simState.playerRating.toFixed(1));
             const goals = simState.playerGoals;
             const assists = simState.playerAssists;
-            const { homeClub, awayClub, homeScore, awayScore, isPlayerHome } = simState;
+            const { homeClub, awayClub, homeScore, awayScore, isPlayerHome, xgH, xgA } = simState;
 
-            appendCommentary(`<div class="font-extrabold text-white">90' — FIM DE JOGO! ${homeClub.name} ${homeScore} x ${awayScore} ${awayClub.name} | Sua Nota: ${rating.toFixed(1)}</div>`);
+            state.player.energy = Math.max(12, Math.round(simState.matchEnergy));
+
+            appendCommentary(`<div class="font-extrabold text-white">90' — FIM DE JOGO! ${homeClub.name} ${homeScore} × ${awayScore} ${awayClub.name} | Sua Nota: ${rating.toFixed(1)}</div>`);
 
             applyMatchProgression(homeScore, awayScore, isPlayerHome, rating, goals, assists);
 
+            const extraPts = rating >= 8.0 ? 2 : rating >= 7.0 ? 1 : 0;
+            if (extraPts > 0) state.player.skillPoints += extraPts;
+
             document.getElementById("sim-summary-text").innerHTML = `
-                Placar Final: <strong>${homeClub.abbr} ${homeScore} x ${awayScore} ${awayClub.abbr}</strong> •
-                Nota <strong class="text-fc-neon">${rating.toFixed(1)}</strong> (${goals}G, ${assists}A) • +1 Pt Habilidade!
+                Placar: <strong>${homeClub.abbr} ${homeScore} × ${awayScore} ${awayClub.abbr}</strong> •
+                Nota <strong class="text-fc-neon">${rating.toFixed(1)}</strong>${rating >= 8.0 ? ' ⭐ Craque do Jogo' : ''} (${goals}G, ${assists}A) •
+                xG ${xgH.toFixed(1)}–${xgA.toFixed(1)} • <strong class="text-fc-gold">+${1 + extraPts} Pt(s) Habilidade!</strong>
             `;
             document.getElementById("sim-footer").classList.remove("hidden");
         }
 
         function closeMatchSimulator() {
             clearInterval(simTimer);
+            cancelAnimationFrame(simTimingRaf);
             document.getElementById("match-modal").classList.add("hidden");
             document.getElementById("match-modal").classList.remove("flex");
+            saveCareerToStorage(false);
             updateAllUI();
         }
 
@@ -3177,7 +3361,7 @@
 
             applyMatchProgression(homeScore, awayScore, isHome, rating, pGoals, pAssists);
             updateAllUI();
-            showToast(`Simulado: ${isHome ? club.abbr : opp.abbr} ${homeScore}x${awayScore} ${isHome ? opp.abbr : club.abbr} | Nota ${rating.toFixed(1)} (${pGoals}G, ${pAssists}A)`, "info");
+            showToast(`Simulado: ${isHome ? club.abbr : opp.abbr} ${homeScore}×${awayScore} ${isHome ? opp.abbr : club.abbr} | Nota ${rating.toFixed(1)} (${pGoals}G, ${pAssists}A)`, "info");
         }
 
         function applyMatchProgression(homeScore, awayScore, isPlayerHome, rating, goals, assists) {
@@ -3194,7 +3378,7 @@
             p.careerStats.goals += goals;
             p.careerStats.assists += assists;
 
-            p.energy = Math.max(12, p.energy - 16);
+            p.energy = Math.max(12, p.energy - 14);
             p.skillPoints += 1;
             state.trainedThisWeek = false;
 
@@ -3207,7 +3391,7 @@
                 state.youthRatings.push(rating);
                 state.youthGoals += goals;
                 state.youthAssists += assists;
-                addNews("BASE SUB-20", `Jogo ${state.youthMatch}/3: ${club.name} ${myGoals}x${oppGoals} ${opp.name} — Nota ${rating.toFixed(1)} (${goals}G, ${assists}A).`);
+                addNews("BASE SUB-20", `Jogo ${state.youthMatch}/3: ${club.name} ${myGoals}×${oppGoals} ${opp.name} — Nota ${rating.toFixed(1)} (${goals}G, ${assists}A).`);
 
                 if (state.youthMatch >= 3) {
                     promotePlayerToPro();
@@ -3220,7 +3404,7 @@
             }
 
             simulateAllLeaguesRound(club.id, myGoals, oppGoals);
-            addNews(club.league.toUpperCase(), `Rodada ${state.round}: ${club.name} ${myGoals}x${oppGoals} ${opp.name} | ${p.shirtName}: Nota ${rating.toFixed(1)} (${goals}G, ${assists}A).`);
+            addNews(club.league.toUpperCase(), `Rodada ${state.round}: ${club.name} ${myGoals}×${oppGoals} ${opp.name} | ${p.shirtName}: Nota ${rating.toFixed(1)} (${goals}G, ${assists}A).`);
 
             if (state.round % 5 === 0 && Math.random() < 0.75) {
                 requestTransferOffers(true);
@@ -3333,6 +3517,69 @@
         function getSortedStandings(leagueName) {
             const list = state.standings[leagueName] || [];
             return [...list].sort((a, b) => b.pts - a.pts || (b.gf - b.ga) - (a.gf - a.ga) || b.gf - a.gf);
+        }
+
+        function performWeeklyTraining(type) {
+            if (state.trainedThisWeek || state.injuryRounds > 0) return;
+            const p = state.player;
+            state.trainedThisWeek = true;
+
+            if (type === "light") {
+                p.skillPoints += 1;
+                p.energy = Math.max(15, p.energy - 10);
+                showToast("Treino técnico concluído! +1 Ponto de Habilidade.", "success");
+            } else {
+                const injuryRisk = p.energy < 40 ? 0.35 : 0.08;
+                if (Math.random() < injuryRisk) {
+                    state.injuryRounds = 1;
+                    p.energy = Math.min(100, p.energy + 15);
+                    addNews("LESÃO", `${p.name} sofreu estiramento muscular durante treino físico intenso e desfalca a equipe por 1 rodada.`);
+                    showToast("Você se lesionou no treino pesado! (1 rodada fora)", "error");
+                } else {
+                    p.skillPoints += 3;
+                    p.energy = Math.max(10, p.energy - 24);
+                    showToast("Treino físico intenso concluído! +3 Pontos de Habilidade.", "success");
+                }
+            }
+            saveCareerToStorage(false);
+            updateAllUI();
+        }
+
+        function performWeeklyRest() {
+            if (state.trainedThisWeek || state.injuryRounds > 0) return;
+            const p = state.player;
+            state.trainedThisWeek = true;
+            p.energy = Math.min(100, p.energy + 35);
+            p.morale = Math.min(100, p.morale + 5);
+            showToast("Sessão de crioterapia concluída! +35% Energia.", "info");
+            saveCareerToStorage(false);
+            updateAllUI();
+        }
+
+        function recoverFromInjuryRound() {
+            if (state.injuryRounds <= 0) return;
+            state.injuryRounds--;
+            state.player.energy = Math.min(100, state.player.energy + 35);
+            if (state.stage === "PRO") {
+                simulateAllLeaguesRound(null, 0, 0);
+                state.round++;
+                if (state.round > state.totalRounds) {
+                    finishSeason();
+                    return;
+                }
+            }
+            state.trainedThisWeek = false;
+            state.nextMatch = pickNextOpponent(getCurrentClub());
+            saveCareerToStorage(false);
+            updateAllUI();
+            showToast("Você recebeu alta médica e voltou aos treinos!", "success");
+        }
+
+        function addNews(tag, text) {
+            if (!state) return;
+            const label = state.stage === "YOUTH" ? `Base ${state.youthMatch}/3` : `Rodada ${state.round}`;
+            state.news.unshift({ time: label, tag, text });
+            if (state.news.length > 25) state.news.pop();
         }
 
         /* ============================================================================
@@ -4002,35 +4249,6 @@
                 }
             });
         }
-
-        const _origUpgradeAttribute = upgradeAttribute;
-        upgradeAttribute = function (key) {
-            _origUpgradeAttribute(key);
-            playGameSFX("upgrade");
-        };
-
-        const _origOpenMatchSimulator = openMatchSimulator;
-        openMatchSimulator = function () {
-            _origOpenMatchSimulator();
-            playGameSFX("whistle");
-        };
-
-        const _origResolveKeyMoment = resolveKeyMoment;
-        resolveKeyMoment = function (idx) {
-            const prevGoals = simState ? simState.playerGoals : 0;
-            _origResolveKeyMoment(idx);
-            if (simState && simState.playerGoals > prevGoals) {
-                playGameSFX("goal");
-                const modalBox = document.querySelector("#match-modal > div");
-                if (modalBox) {
-                    modalBox.classList.remove("goal-celebration");
-                    void modalBox.offsetWidth;
-                    modalBox.classList.add("goal-celebration");
-                }
-            } else {
-                playGameSFX("click");
-            }
-        };
 
         function showToast(msg, type = "info") {
             const container = document.getElementById("toast-container");

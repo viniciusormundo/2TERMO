@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <title>Exercícios - Bootstrap Grid</title>
+</head>
+<body>
+
+    <!-- Exercício 1 -->
+    <h1>Exercício 1 - Monte as 12 colunas</h1>
+    <section class="row">
+        <article class="col-6 border border-white bg-primary">6</article>
+        <aside class="col-6 border border-white bg-primary">6</aside>
+    </section>
+
+    <section class="row">
+        <article class="col-4 border border-white bg-secondary">4</article>
+        <article class="col-4 border border-white bg-secondary">4</article>
+        <aside class="col-4 border border-white bg-secondary">4</aside>
+    </section>
+
+    <section class="row">
+        <article class="col-3 border border-white bg-primary">3</article>
+        <article class="col-3 border border-white bg-primary">3</article>
+        <article class="col-3 border border-white bg-primary">3</article>
+        <aside class="col-3 border border-white bg-primary">3</aside>
+    </section>
+
+    <section class="row">
+        <article class="col-8 border border-white bg-secondary">8</article>
+        <aside class="col-4 border border-white bg-primary">4</aside>
+    </section>
+
+    <section class="row">
+        <article class="col-9 border border-white bg-primary">9</article>
+        <aside class="col-3 border border-white bg-secondary">3</aside>
+    </section>
+
+    <!-- Exercício 2 -->
+    <h1>Exercício 2 - Quatro setores responsivos</h1>
+    <section class="row">
+        <article class="col-12 col-md-6 col-lg-3 border border-white bg-primary">Produção</article>
+        <article class="col-12 col-md-6 col-lg-3 border border-white bg-primary">Qualidade</article>
+        <article class="col-12 col-md-6 col-lg-3 border border-white bg-primary">Manutenção</article>
+        <article class="col-12 col-md-6 col-lg-3 border border-white bg-primary">Logística</article>
+    </section>
+
+    <!-- Exercício 3 -->
+    <h1>Exercício 3 - Gutters</h1>
+    <section class="row g-0">
+        <article class="col-6"><div class="bg-secondary">g-0</div></article>
+        <article class="col-6"><div class="bg-secondary">g-0</div></article>
+    </section>
+
+    <section class="row g-2">
+        <article class="col-6"><div class="bg-primary">g-2</div></article>
+        <article class="col-6"><div class="bg-primary">g-2</div></article>
+    </section>
+
+    <section class="row g-4">
+        <article class="col-6"><div class="bg-secondary">g-4</div></article>
+        <article class="col-6"><div class="bg-secondary">g-4</div></article>
+    </section>
+
+    <section class="row g-5">
+        <article class="col-6"><div class="bg-primary">g-5</div></article>
+        <article class="col-6"><div class="bg-primary">g-5</div></article>
+    </section>
+
+    <section class="row gx-5 gy-2">
+        <article class="col-6"><div class="bg-secondary">gx-5 / gy-2</div></article>
+        <article class="col-6"><div class="bg-secondary">gx-5 / gy-2</div></article>
+        <article class="col-6"><div class="bg-secondary">gx-5 / gy-2</div></article>
+        <article class="col-6"><div class="bg-secondary">gx-5 / gy-2</div></article>
+    </section>
+
+    <!-- Exercício 4 -->
+    <h1>Exercício 4 - Layout 8 + 4</h1>
+    <section class="row">
+        <article class="col-12 col-lg-8 border border-white bg-primary">Painel Principal</article>
+        <aside class="col-12 col-lg-4 border border-white bg-secondary">Indicadores</aside>
+    </section>
+    
+    <h2>5. Teste de breakpoints</h2>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Largura do ecrã</th>
+            <th>Classe</th>
+            <th>O que muda no layout</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>&lt; 768px (Telemóvel)</td>
+            <td><code>col-12</code></td>
+            <td>Todos os blocos ficam empilhados (1 coluna por linha) nos exercícios 2 e 4.</td>
+        </tr>
+        <tr>
+            <td>&ge; 768px (Tablet)</td>
+            <td><code>col-md-6</code></td>
+            <td>Os 4 setores do Exercício 2 passam a ficar em 2 colunas por linha.</td>
+        </tr>
+        <tr>
+            <td>&ge; 992px (Desktop)</td>
+            <td><code>col-lg-3</code></td>
+            <td>Os 4 setores do Exercício 2 alinham-se em 4 colunas na mesma linha.</td>
+        </tr>
+        <tr>
+            <td>&ge; 992px (Desktop)</td>
+            <td><code>col-lg-8</code> e <code>col-lg-4</code></td>
+            <td>No Exercício 4, o Painel Principal (8) e os Indicadores (4) ficam lado a lado.</td>
+        </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
