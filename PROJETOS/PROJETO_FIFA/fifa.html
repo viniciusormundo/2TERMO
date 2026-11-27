@@ -254,23 +254,23 @@
                     <div id="creation-step-1" class="space-y-5 animate-slide-up">
                         <div>
                             <h2 class="text-lg font-extrabold text-white flex items-center gap-2">
-                                <i class="fa-solid fa-id-card text-fc-neon"></i> Etapa 1: Identidade do Atleta
+                                <i class="fa-solid fa-id-card text-fc-neon"></i> Etapa 1: Identidade & Camisa
                             </h2>
-                            <p class="text-xs text-gray-400">Defina seu nome completo, nome estampado na camisa, número (1 a 99), pé preferido e idade inicial na base.</p>
+                            <p class="text-xs text-gray-400">Personalize o nome, idade, número da camisa e perna dominante do seu atleta.</p>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">Nome Completo *</label>
-                                <input type="text" id="input-fullname" value="Lucas Silva" maxlength="28" placeholder="Ex: Lucas Gabriel Silva"
-                                    oninput="syncShirtName(); updateCreationPreview()"
-                                    class="w-full bg-fc-surface border border-fc-border focus:border-fc-neon rounded-xl px-4 py-3 text-white font-semibold outline-none transition">
+                                <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">Nome Completo</label>
+                                <input type="text" id="input-fullname" value="Vinicius Ormundo" oninput="syncShirtName(); updateCreationPreview();"
+                                    placeholder="Ex: Vinicius Ormundo"
+                                    class="w-full bg-fc-surface border border-fc-border focus:border-fc-neon rounded-xl px-4 py-3 text-sm text-white font-semibold outline-none">
                             </div>
                             <div>
-                                <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">Nome na Camisa *</label>
-                                <input type="text" id="input-shirtname" value="L. SILVA" maxlength="16" placeholder="Ex: L. SILVA"
-                                    oninput="updateCreationPreview()"
-                                    class="w-full bg-fc-surface border border-fc-border focus:border-fc-neon rounded-xl px-4 py-3 text-white font-extrabold uppercase outline-none transition">
+                                <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">Nome na Camisa</label>
+                                <input type="text" id="input-shirtname" value="V. ORMUNDO" maxlength="16" oninput="updateCreationPreview()"
+                                    placeholder="Ex: V. ORMUNDO"
+                                    class="w-full bg-fc-surface border border-fc-border focus:border-fc-neon rounded-xl px-4 py-3 text-sm text-white font-display font-bold uppercase outline-none">
                             </div>
                         </div>
 
@@ -278,32 +278,27 @@
                             <div>
                                 <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">Idade Inicial</label>
                                 <select id="input-age" onchange="updateCreationPreview()"
-                                    class="w-full bg-fc-surface border border-fc-border focus:border-fc-neon rounded-xl px-3.5 py-3 text-white font-semibold outline-none transition">
-                                    <option value="16">16 Anos (Sub-17)</option>
-                                    <option value="17" selected>17 Anos (Sub-20)</option>
-                                    <option value="18">18 Anos (Promessa)</option>
+                                    class="w-full bg-fc-surface border border-fc-border focus:border-fc-neon rounded-xl px-4 py-3 text-sm text-white font-bold outline-none cursor-pointer">
+                                    <option value="16">16 anos (Prodígio)</option>
+                                    <option value="17" selected>17 anos (Sub-20)</option>
+                                    <option value="18">18 anos (Promessa)</option>
+                                    <option value="19">19 anos (Jovem Talento)</option>
                                 </select>
                             </div>
                             <div>
-                                <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">Número (1-99)</label>
-                                <input type="number" id="input-number" value="10" min="1" max="99"
-                                    oninput="updateCreationPreview()"
-                                    class="w-full bg-fc-surface border border-fc-border focus:border-fc-neon rounded-xl px-3.5 py-3 text-white font-display text-lg font-bold outline-none transition">
+                                <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">Número da Camisa</label>
+                                <input type="number" id="input-number" value="10" min="1" max="99" oninput="updateCreationPreview()"
+                                    class="w-full bg-fc-surface border border-fc-border focus:border-fc-neon rounded-xl px-4 py-3 text-sm text-white font-display font-extrabold outline-none">
                             </div>
                             <div>
-                                <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">Pé Preferido</label>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">Perna Dominante</label>
                                 <select id="input-foot" onchange="updateCreationPreview()"
-                                    class="w-full bg-fc-surface border border-fc-border focus:border-fc-neon rounded-xl px-3.5 py-3 text-white font-semibold outline-none transition">
-                                    <option value="Destro">Destro (Direito)</option>
-                                    <option value="Canhoto">Canhoto (Esquerdo)</option>
+                                    class="w-full bg-fc-surface border border-fc-border focus:border-fc-neon rounded-xl px-4 py-3 text-sm text-white font-bold outline-none cursor-pointer">
+                                    <option value="Destro" selected>Destro</option>
+                                    <option value="Canhoto">Canhoto</option>
                                     <option value="Ambidestro">Ambidestro</option>
                                 </select>
                             </div>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">Nível de Dificuldade da IA & Minigames</label>
-                            <div id="difficulty-selector-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
                         </div>
 
                         <div class="pt-3 flex justify-end">
@@ -433,13 +428,6 @@
                             </div>
                             <div class="text-xs text-gray-400 flex items-center gap-1.5 mt-0.5 flex-wrap">
                                 <span id="nav-club-name" class="font-semibold text-gray-200">Clube</span> • <span id="nav-division-badge" class="text-fc-gold font-bold">Liga</span> • <span id="nav-season-info">2026/27</span>
-                                <select id="nav-difficulty-select" onchange="changeDifficultyInGame(this.value)" title="Ajustar Dificuldade"
-                                    class="ml-1 bg-fc-surface border border-fc-border rounded-lg px-2 py-0.5 text-[11px] font-bold text-fc-cyan outline-none cursor-pointer">
-                                    <option value="AMADOR">IA: Amador</option>
-                                    <option value="PROFISSIONAL">IA: Profissional</option>
-                                    <option value="INTERNACIONAL">IA: Internacional</option>
-                                    <option value="LENDARIO">IA: Lendário</option>
-                                </select>
                             </div>
                         </div>
                     </div>
@@ -2269,12 +2257,12 @@
         let state = null;
         let creationDraft = {
             step: 1,
-            fullName: "Lucas Silva",
-            shirtName: "L. SILVA",
+            fullName: "Vinicius Ormundo",
+            shirtName: "V. ORMUNDO",
             age: 17,
             number: 10,
             foot: "Destro",
-            difficulty: "PROFISSIONAL",
+            difficulty: "INTERNACIONAL",
             countryCode: "BR",
             scope: "COUNTRY",
             brDivFilter: "ALL",
@@ -2405,20 +2393,6 @@
                 headerBadge.textContent = `13 Países • 15 Divisões • ${CLUBS_DB.length} Clubes • ${TOTAL_PLAYERS_DB.toLocaleString('pt-BR')} Atletas`;
             }
 
-            const diffGrid = document.getElementById("difficulty-selector-grid");
-            if (diffGrid) {
-                diffGrid.innerHTML = Object.entries(DIFFICULTY_LEVELS).map(([key, d]) => {
-                    const active = creationDraft.difficulty === key;
-                    return `
-                        <button type="button" onclick="selectCreationDifficulty('${key}')"
-                            class="p-2.5 rounded-xl border text-left transition cursor-pointer ${active ? 'bg-fc-cyan/20 border-fc-cyan text-white shadow' : 'bg-fc-surface border-fc-border text-gray-300 hover:border-gray-500'}">
-                            <div class="font-extrabold text-xs">${d.icon} ${d.label}</div>
-                            <div class="text-[10px] text-gray-400 mt-0.5 leading-tight">${d.desc}</div>
-                        </button>
-                    `;
-                }).join('');
-            }
-
             const countryGrid = document.getElementById("country-selector-grid");
             countryGrid.innerHTML = COUNTRIES_META.map(c => {
                 const active = c.code === creationDraft.countryCode;
@@ -2470,25 +2444,13 @@
             const shirtEl = document.getElementById("input-shirtname");
             if (!shirtEl) return;
             if (!full) {
-                shirtEl.value = "L. SILVA";
+                shirtEl.value = "V. ORMUNDO";
                 return;
             }
             const parts = full.split(/\s+/);
             shirtEl.value = parts.length > 1
                 ? `${parts[0][0]}. ${parts[parts.length - 1]}`.toUpperCase()
                 : parts[0].toUpperCase();
-        }
-
-        function selectCreationDifficulty(diffKey) {
-            creationDraft.difficulty = diffKey;
-            initCreationScreen();
-        }
-
-        function changeDifficultyInGame(diffKey) {
-            if (!state) return;
-            state.difficulty = diffKey;
-            saveCareerToStorage(false);
-            showToast(`Dificuldade alterada para ${DIFFICULTY_LEVELS[diffKey].label}!`, "info");
         }
 
         function selectCreationCountry(code) {
@@ -2623,7 +2585,7 @@
         }
 
         function updateCreationPreview() {
-            const shirtName = (document.getElementById("input-shirtname")?.value || "L. SILVA").trim().toUpperCase() || "L. SILVA";
+            const shirtName = (document.getElementById("input-shirtname")?.value || "V. ORMUNDO").trim().toUpperCase() || "V. ORMUNDO";
             const age = parseInt(document.getElementById("input-age")?.value || "17");
             const num = Math.min(99, Math.max(1, parseInt(document.getElementById("input-number")?.value || "10")));
             const foot = document.getElementById("input-foot")?.value || "Destro";
@@ -2699,8 +2661,8 @@
         }
 
         function startNewCareer() {
-            const fullName = document.getElementById("input-fullname").value.trim() || "Lucas Silva";
-            const shirtName = (document.getElementById("input-shirtname").value.trim() || "L. SILVA").toUpperCase();
+            const fullName = document.getElementById("input-fullname").value.trim() || "Vinicius Ormundo";
+            const shirtName = (document.getElementById("input-shirtname").value.trim() || "V. ORMUNDO").toUpperCase();
             const age = parseInt(document.getElementById("input-age").value) || 17;
             const number = Math.min(99, Math.max(1, parseInt(document.getElementById("input-number").value) || 10));
             const foot = document.getElementById("input-foot").value;
@@ -2713,7 +2675,7 @@
 
             state = {
                 seasonYear: 2026,
-                difficulty: creationDraft.difficulty || "PROFISSIONAL",
+                difficulty: "INTERNACIONAL",
                 stage: "YOUTH",
                 youthMatch: 1,
                 youthRatings: [],
@@ -2891,8 +2853,6 @@
             document.getElementById("nav-club-name").textContent = club.name;
             document.getElementById("nav-division-badge").textContent = state.stage === "YOUTH" ? "Copa Sub-20" : club.league;
             document.getElementById("nav-season-info").textContent = `${state.seasonYear}/${String(state.seasonYear + 1).slice(-2)}`;
-            const diffSel = document.getElementById("nav-difficulty-select");
-            if (diffSel) diffSel.value = state.difficulty || "PROFISSIONAL";
 
             const pressBtn = document.getElementById("btn-press-conf");
             if (pressBtn) {
@@ -3441,7 +3401,7 @@
             const opt = simState.currentOptions[optIdx];
             const base = getTimingBaseChance(opt.k);
             const mgArea = document.getElementById("sim-minigame-area");
-            const diffCfg = DIFFICULTY_LEVELS[state.difficulty || "PROFISSIONAL"] || DIFFICULTY_LEVELS.PROFISSIONAL;
+            const diffCfg = DIFFICULTY_LEVELS[state.difficulty || "INTERNACIONAL"] || DIFFICULTY_LEVELS.INTERNACIONAL;
             const spd = diffCfg.mgSpeed;
 
             document.getElementById("sim-decision-options").innerHTML = "";
@@ -3991,43 +3951,6 @@
             else { r1.e++; r2.e++; r1.pts += 1; r2.pts += 1; }
         }
 
-        function performWeeklyRest() {
-            if (state.trainedThisWeek || state.injuryRounds > 0) return;
-            const p = state.player;
-            state.trainedThisWeek = true;
-            p.energy = Math.min(100, p.energy + 35);
-            p.morale = Math.min(100, p.morale + 5);
-            showToast("Sessão de crioterapia concluída! +35% Energia.", "info");
-            saveCareerToStorage(false);
-            updateAllUI();
-        }
-
-        function recoverFromInjuryRound() {
-            if (state.injuryRounds <= 0) return;
-            state.injuryRounds--;
-            state.player.energy = Math.min(100, state.player.energy + 35);
-            if (state.stage === "PRO") {
-                simulateAllLeaguesRound(null, 0, 0);
-                state.round++;
-                if (state.round > state.totalRounds) {
-                    finishSeason();
-                    return;
-                }
-            }
-            state.trainedThisWeek = false;
-            state.nextMatch = pickNextOpponent(getCurrentClub());
-            saveCareerToStorage(false);
-            updateAllUI();
-            showToast("Você recebeu alta médica e voltou aos treinos!", "success");
-        }
-
-        function addNews(tag, text) {
-            if (!state) return;
-            const label = state.stage === "YOUTH" ? `Base ${state.youthMatch}/3` : `Rodada ${state.round}`;
-            state.news.unshift({ time: label, tag, text });
-            if (state.news.length > 25) state.news.pop();
-        }
-
         /* ============================================================================
            12. SELEÇÃO NACIONAL, COPA AMÉRICA / EUROCOPA & COPA CONTINENTAL DE CLUBES
            ============================================================================ */
@@ -4093,7 +4016,7 @@
             const regionRivals = CLUBS_DB.filter(c => getCountryMeta(c.countryCode).region === meta.region && c.id !== club.id && c.rating >= 77);
             const opp = regionRivals[st % Math.max(1, regionRivals.length)] || CLUBS_DB[2];
 
-            const diffBoost = (DIFFICULTY_LEVELS[state.difficulty || "PROFISSIONAL"]?.aiBoost || 0);
+            const diffBoost = (DIFFICULTY_LEVELS[state.difficulty || "INTERNACIONAL"]?.aiBoost || 4);
             const winProb = Math.min(0.85, Math.max(0.25, 0.52 + (club.rating + (p.ovr - 78) * 0.4 - (opp.rating + diffBoost * 0.4)) * 0.025));
             const won = Math.random() < winProb;
             const myG = won ? 2 + Math.floor(Math.random() * 2) : Math.floor(Math.random() * 2);
@@ -4505,68 +4428,6 @@
                     </div>
                 `;
             }).join('');
-        }
-
-        /* ============================================================================
-           12. SELEÇÃO NACIONAL (CONVOCAÇÃO & PARTIDAS INTERNACIONAIS)
-           ============================================================================ */
-        function renderNationalTeamTab() {
-            const p = state.player;
-            const meta = getCountryMeta(p.countryCode);
-            const calledUp = p.ovr >= 82 && state.stage === "PRO";
-
-            document.getElementById("nt-flag-box").innerHTML = renderFlag(meta.code, "w-16 h-11");
-            document.getElementById("nt-confed-label").textContent = meta.confed;
-            document.getElementById("nt-country-title").textContent = `Seleção Nacional — ${meta.name}`;
-            document.getElementById("nt-caps").textContent = `${p.nationalTeam.caps} Jogos`;
-            document.getElementById("nt-goals-assists").textContent = `${p.nationalTeam.goals} G / ${p.nationalTeam.assists} A`;
-
-            const actionArea = document.getElementById("nt-action-area");
-            if (calledUp) {
-                document.getElementById("nt-status-subtitle").textContent = `Você está convocado para defender a Seleção de ${meta.name}!`;
-                actionArea.innerHTML = `
-                    <button onclick="playInternationalMatch()"
-                        class="px-5 py-3 rounded-xl bg-fc-neon hover:bg-emerald-400 text-fc-bg font-extrabold text-xs sm:text-sm uppercase tracking-wider transition shadow-lg cursor-pointer flex items-center gap-2">
-                        <i class="fa-solid fa-earth-americas"></i> Disputar Amistoso / Eliminatórias
-                    </button>
-                `;
-            } else {
-                document.getElementById("nt-status-subtitle").textContent = `Seu GER atual é ${p.ovr}. Alcance 82 GER no profissional para ser convocado!`;
-                actionArea.innerHTML = `
-                    <span class="px-4 py-2.5 rounded-xl bg-fc-surface border border-fc-border text-xs font-bold text-gray-400">
-                        <i class="fa-solid fa-lock mr-1.5"></i> Faltam ${Math.max(0, 82 - p.ovr)} pts de GER
-                    </span>
-                `;
-            }
-        }
-
-        function playInternationalMatch() {
-            const p = state.player;
-            if (p.energy < 25) {
-                showToast("Você precisa de pelo menos 25% de energia para atuar pela Seleção!", "error");
-                return;
-            }
-            const rivals = COUNTRIES_META.filter(c => c.code !== p.countryCode);
-            const oppCountry = rivals[Math.floor(Math.random() * rivals.length)];
-            const myG = Math.floor(Math.random() * 4);
-            const oppG = Math.floor(Math.random() * 3);
-            const pG = myG > 0 && Math.random() < 0.5 ? 1 : 0;
-            const pA = myG > 0 && Math.random() < 0.45 ? 1 : 0;
-
-            p.nationalTeam.caps++;
-            p.nationalTeam.goals += pG;
-            p.nationalTeam.assists += pA;
-            p.careerStats.apps++;
-            p.careerStats.goals += pG;
-            p.careerStats.assists += pA;
-            p.skillPoints += 1;
-            p.energy = Math.max(15, p.energy - 14);
-
-            addNews("SELEÇÃO NACIONAL", `${p.country} ${myG}x${oppG} ${oppCountry.name} — ${p.shirtName} atuou como titular (${pG}G, ${pA}A) e ganhou +1 Pt de Habilidade!`);
-            saveCareerToStorage(false);
-            renderNationalTeamTab();
-            updateAllUI();
-            showToast(`${p.country} ${myG}x${oppG} ${oppCountry.name}! (${pG}G, ${pA}A) • +1 Pt Habilidade`, "success");
         }
 
         /* ============================================================================
