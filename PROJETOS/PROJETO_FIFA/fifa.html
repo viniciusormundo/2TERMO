@@ -1037,6 +1037,44 @@
 
     <script>
         /* ============================================================================
+           0. ESTADO GLOBAL, CONSTANTES DE SAVE & CÁLCULO DE GER (OVR)
+           ============================================================================ */
+        const STORAGE_KEY = "fc27_player_career_save_2627_v1";
+        let state = null;
+        let selectedStandingsDivision = "Brasileirão Série A";
+        let selectedEncyclopediaClubId = 1;
+
+        const creationDraft = {
+            step: 1,
+            countryCode: "BR",
+            scope: "COUNTRY",
+            brDivFilter: "ALL",
+            academyClubId: 1,
+            pos: "ATA",
+            archetype: "Matador da Área"
+        };
+
+        function computeOVR(attrs, pos) {
+            const weightsByPos = {
+                ATA:   { rit: 0.16, fin: 0.34, pas: 0.10, dri: 0.22, def: 0.03, fis: 0.15 },
+                PONTA: { rit: 0.25, fin: 0.20, pas: 0.18, dri: 0.27, def: 0.03, fis: 0.07 },
+                MEI:   { rit: 0.14, fin: 0.18, pas: 0.32, dri: 0.24, def: 0.05, fis: 0.07 },
+                VOL:   { rit: 0.12, fin: 0.08, pas: 0.26, dri: 0.14, def: 0.24, fis: 0.16 },
+                ZAG:   { rit: 0.12, fin: 0.03, pas: 0.10, dri: 0.07, def: 0.42, fis: 0.26 },
+                GOL:   { rit: 0.16, fin: 0.16, pas: 0.12, dri: 0.26, def: 0.22, fis: 0.08 }
+            };
+            const w = weightsByPos[pos] || weightsByPos.ATA;
+            const raw =
+                (attrs.rit * w.rit) +
+                (attrs.fin * w.fin) +
+                (attrs.pas * w.pas) +
+                (attrs.dri * w.dri) +
+                (attrs.def * w.def) +
+                (attrs.fis * w.fis);
+            return Math.min(99, Math.max(55, Math.round(raw + 2)));
+        }
+
+        /* ============================================================================
            1. METADADOS DOS 13 PAÍSES & BANDEIRAS VETORIAIS EM SVG
            ============================================================================ */
         const COUNTRIES_META = [
@@ -1376,15 +1414,15 @@
             // =========================================================================
             makeClub("Flamengo", "Brasil", "Brasileirão Série A", 85, "FLA", "#dc2626", "#111827", "#ffffff", "classic", "hstripes", 3, "Maracanã", "Ninho do Urubu", "+3 Finalização, +2 Drible", { fin: 3, dri: 2 }, [
                 "Agustín Rossi|GOL|82|31", "Wesley|LAT|80|23", "Léo Ortiz|ZAG|83|30", "Léo Pereira|ZAG|82|30",
-                "Alex Sandro|LAT|80|35", "Erick Pulgar|VOL|81|32", "Gerson|VOL|84|29", "Giorgian De Arrascaeta|MEI|85|32",
+                "Alex Sandro|LAT|80|35", "Marcos Antônio|VOL|81|26", "Gerson|VOL|84|29", "Giorgian De Arrascaeta|MEI|85|32",
                 "Luiz Araújo|PONTA|81|30", "Bruno Henrique|PONTA|80|35", "Pedro|ATA|85|29",
                 "Matheus Cunha|GOL|77|25", "Danilo|ZAG|81|35", "Nicolás De La Cruz|MEI|83|29", "Gonzalo Plata|PONTA|80|26", "Juninho|ATA|79|29"
             ]),
             makeClub("Palmeiras", "Brasil", "Brasileirão Série A", 85, "SEP", "#15803d", "#ffffff", "#facc15", "circle", "solid", 3, "Allianz Parque", "Academia de Futebol", "+3 Passe, +2 Físico", { pas: 3, fis: 2 }, [
                 "Weverton|GOL|82|38", "Marcos Rocha|LAT|78|37", "Gustavo Gómez|ZAG|84|33", "Murilo|ZAG|82|29",
                 "Joaquín Piquerez|LAT|82|28", "Aníbal Moreno|VOL|82|27", "Richard Ríos|VOL|82|26", "Raphael Veiga|MEI|84|31",
-                "Facundo Torres|PONTA|82|26", "Paulinho|PONTA|83|26", "Vitor Roque|ATA|83|21",
-                "Marcelo Lomba|GOL|76|39", "Vitor Reis|ZAG|79|20", "Maurício|MEI|81|25", "Felipe Anderson|PONTA|81|33", "Flaco López|ATA|80|25"
+                "Facundo Torres|PONTA|82|26", "Paulinho|PONTA|83|26", "Kauã Elias|ATA|83|20",
+                "Marcelo Lomba|GOL|76|39", "Vitor Reis|ZAG|79|20", "Maurício|MEI|81|25", "Felipe Anderson|PONTA|81|33", "Vitor Roque|ATA|83|21"
             ]),
             makeClub("Cruzeiro", "Brasil", "Brasileirão Série A", 82, "CEC", "#1d4ed8", "#ffffff", "#ffffff", "circle", "stars5", 2, "Mineirão", "Toca da Raposa II", "+3 Passe, +2 Finalização", { pas: 3, fin: 2 }, [
                 "Cássio|GOL|80|39", "William|LAT|80|31", "Fabrício Bruno|ZAG|82|30", "João Marcelo|ZAG|79|26",
@@ -1395,26 +1433,26 @@
             makeClub("Fluminense", "Brasil", "Brasileirão Série A", 81, "FFC", "#7f1d1d", "#15803d", "#ffffff", "classic", "vstripes", 1, "Maracanã", "CT Vale das Laranjeiras", "+3 Drible, +2 Passe", { dri: 3, pas: 2 }, [
                 "Fábio|GOL|80|45", "Samuel Xavier|LAT|77|36", "Thiago Silva|ZAG|84|42", "Ignácio|ZAG|79|29",
                 "Fuentes|LAT|78|29", "Bernal|VOL|79|23", "Hércules|VOL|80|25", "PH Ganso|MEI|81|36",
-                "Jhon Arias|PONTA|84|29", "Keno|PONTA|78|37", "Germán Cano|ATA|81|38",
-                "Vitor Eudes|GOL|74|27", "Freytes|ZAG|77|26", "Martinelli|VOL|79|25", "Lima|MEI|78|30", "Everaldo|ATA|78|35"
+                "Jhon Arias|PONTA|84|29", "Keno|PONTA|78|37", "João Pedro|ATA|84|25",
+                "Vitor Eudes|GOL|74|27", "Freytes|ZAG|77|26", "Martinelli|VOL|79|25", "Lima|MEI|78|30", "Germán Cano|ATA|81|38"
             ]),
             makeClub("Athletico-PR", "Brasil", "Brasileirão Série A", 79, "CAP", "#dc2626", "#111827", "#ffffff", "classic", "sash", 1, "Ligga Arena", "CT do Caju", "+3 Ritmo, +2 Físico", { rit: 3, fis: 2 }, [
                 "Mycael|GOL|78|22", "Madson|LAT|75|34", "Kaique Rocha|ZAG|77|25", "Mateo Gamarra|ZAG|78|26",
-                "Esquivel|LAT|79|25", "Felipinho|VOL|77|24", "Zapelli|MEI|79|24", "Nikão|MEI|77|34",
+                "Esquivel|LAT|79|25", "Felipinho|VOL|77|24", "Zapelli|MEI|79|24", "Vitor Bueno|MEI|79|32",
                 "Cuello|PONTA|79|26", "Julimar|PONTA|77|25", "Mastriani|ATA|79|33",
                 "Léo Linck|GOL|75|25", "Belezi|ZAG|75|23", "João Cruz|MEI|76|20", "Di Yorio|ATA|77|29", "Alan Kardec|ATA|76|37"
             ]),
             makeClub("Bahia", "Brasil", "Brasileirão Série A", 80, "ECB", "#1d4ed8", "#dc2626", "#ffffff", "circle", "halves", 2, "Arena Fonte Nova", "CT Evaristo de Macedo", "+3 Passe, +2 Drible", { pas: 3, dri: 2 }, [
-                "Marcos Felipe|GOL|78|30", "Santiago Arias|LAT|79|34", "Gabriel Xavier|ZAG|78|25", "Ramos Mingo|ZAG|78|24",
+                "Carlos Miguel|GOL|80|28", "Santiago Arias|LAT|79|34", "Gabriel Xavier|ZAG|78|25", "Ramos Mingo|ZAG|78|24",
                 "Luciano Juba|LAT|79|27", "Caio Alexandre|VOL|80|27", "Jean Lucas|VOL|80|28", "Éverton Ribeiro|MEI|81|37",
                 "Cauly|MEI|81|31", "Erick Pulga|PONTA|79|25", "Lucho Rodríguez|ATA|80|23",
-                "Danilo Fernandes|GOL|75|38", "Kanu|ZAG|77|29", "Acevedo|VOL|78|27", "Ademir|PONTA|78|31", "Willian José|ATA|79|34"
+                "Marcos Felipe|GOL|78|30", "Kanu|ZAG|77|29", "Acevedo|VOL|78|27", "Ademir|PONTA|78|31", "Willian José|ATA|79|34"
             ]),
             makeClub("Atlético-MG", "Brasil", "Brasileirão Série A", 82, "CAM", "#111827", "#ffffff", "#facc15", "classic", "vstripes", 2, "Arena MRV", "Cidade do Galo", "+3 Finalização, +2 Físico", { fin: 3, fis: 2 }, [
                 "Everson|GOL|81|36", "Natanael|LAT|78|24", "Lyanco|ZAG|80|29", "Junior Alonso|ZAG|81|33",
                 "Guilherme Arana|LAT|82|29", "Alan Franco|VOL|80|28", "Fausto Vera|VOL|79|26", "Gustavo Scarpa|MEI|82|32",
                 "Rubens|MEI|78|25", "Hulk|ATA|84|40", "Deyverson|ATA|79|35",
-                "Gabriel Delfim|GOL|74|24", "Igor Rabello|ZAG|77|31", "Otávio|VOL|78|32", "Bernard|MEI|79|34", "Junior Santos|ATA|81|31"
+                "Gabriel Delfim|GOL|74|24", "Igor Rabello|ZAG|77|31", "Otávio|VOL|78|32", "Bernard|MEI|79|34", "Mateo Cassierra|ATA|80|29"
             ]),
             makeClub("Red Bull Bragantino", "Brasil", "Brasileirão Série A", 79, "RBB", "#ffffff", "#dc2626", "#1e3a8a", "classic", "halves", 0, "Nabi Abi Chedid", "CPD Atibaia", "+3 Ritmo, +2 Drible", { rit: 3, dri: 2 }, [
                 "Cleiton|GOL|79|29", "Andrés Hurtado|LAT|77|24", "Pedro Henrique|ZAG|78|31", "Eduardo|ZAG|77|27",
@@ -1437,8 +1475,8 @@
             makeClub("São Paulo", "Brasil", "Brasileirão Série A", 82, "SPFC", "#ffffff", "#dc2626", "#111827", "spfc", "spfc_bands", 3, "MorumBIS", "CFA Laudo Natel (Cotia)", "+3 Passe, +2 Drible", { pas: 3, dri: 2 }, [
                 "Rafael|GOL|80|37", "Igor Vinícius|LAT|77|29", "Arboleda|ZAG|81|34", "Alan Franco|ZAG|80|29",
                 "Enzo Díaz|LAT|78|30", "Pablo Maia|VOL|80|24", "Alisson|VOL|80|33", "Oscar|MEI|83|35",
-                "Lucas Moura|PONTA|83|34", "Ferreirinha|PONTA|79|28", "Jonathan Calleri|ATA|82|33",
-                "Jandrei|GOL|75|33", "Sabino|ZAG|77|29", "Luiz Gustavo|VOL|79|39", "Luciano|MEI|80|33", "André Silva|ATA|79|29"
+                "Lucas Moura|PONTA|83|34", "Breno Lopes|PONTA|79|30", "Jonathan Calleri|ATA|82|33",
+                "Jandrei|GOL|75|33", "Sabino|ZAG|77|29", "Luiz Gustavo|VOL|79|39", "Luciano|MEI|80|33", "Ferreirinha|PONTA|79|28"
             ]),
             makeClub("Coritiba", "Brasil", "Brasileirão Série A", 76, "CFC", "#15803d", "#ffffff", "#ffffff", "circle", "hstripes", 1, "Couto Pereira", "CT da Graciosa", "+3 Ritmo, +2 Passe", { rit: 3, pas: 2 }, [
                 "Pedro Morisco|GOL|77|22", "Natanael|LAT|76|24", "Bruno Melo|ZAG|76|33", "Maicon|ZAG|76|38",
@@ -1455,8 +1493,8 @@
             makeClub("Botafogo", "Brasil", "Brasileirão Série A", 83, "BFR", "#111827", "#ffffff", "#ffffff", "classic", "star1", 2, "Nilton Santos", "CT Lonier", "+3 Ritmo, +2 Finalização", { rit: 3, fin: 2 }, [
                 "John|GOL|82|30", "Vitinho|LAT|80|27", "Bastos|ZAG|81|35", "Alexander Barboza|ZAG|81|31",
                 "Alex Telles|LAT|81|33", "Gregore|VOL|81|32", "Marlon Freitas|VOL|81|31", "Savarino|MEI|82|29",
-                "Artur|PONTA|80|28", "Matheus Martins|PONTA|79|23", "Igor Jesus|ATA|82|25",
-                "Léo Linck|GOL|76|25", "Jair Cunha|ZAG|79|21", "Danilo Barbosa|VOL|78|30", "Santiago Rodríguez|MEI|80|26", "Rwan Cruz|ATA|78|25"
+                "Júnior Santos|PONTA|81|31", "Matheus Martins|PONTA|79|23", "Igor Jesus|ATA|82|25",
+                "Léo Linck|GOL|76|25", "Jair Cunha|ZAG|79|21", "Danilo Barbosa|VOL|78|30", "Santiago Rodríguez|MEI|80|26", "Artur|PONTA|80|28"
             ]),
             makeClub("Corinthians", "Brasil", "Brasileirão Série A", 82, "SCCP", "#111827", "#ffffff", "#dc2626", "circle", "solid", 2, "Neo Química Arena", "CT Joaquim Grava (Terrão)", "+3 Drible, +2 Finalização", { dri: 3, fin: 2 }, [
                 "Hugo Souza|GOL|81|27", "Matheuzinho|LAT|78|26", "André Ramalho|ZAG|80|34", "Cacá|ZAG|78|27",
@@ -1520,7 +1558,7 @@
                 "João Ricardo|GOL|79|37", "Tinga|LAT|76|33", "Brítez|ZAG|78|34", "Titi|ZAG|76|38",
                 "Bruno Pacheco|LAT|77|34", "Zé Welison|VOL|77|31", "Pol Fernández|VOL|78|34", "Pochettino|MEI|79|30",
                 "Marinho|PONTA|77|36", "Moisés|PONTA|79|30", "Lucero|ATA|80|34",
-                "Brenno|GOL|76|27", "Kuscevic|ZAG|77|30", "Rossetto|VOL|76|30", "Yago Pikachu|PONTA|77|34", "Breno Lopes|ATA|77|30"
+                "Brenno|GOL|76|27", "Kuscevic|ZAG|77|30", "Rossetto|VOL|76|30", "Yago Pikachu|PONTA|77|34", "Luiz Adriano|ATA|77|39"
             ]),
             makeClub("Criciúma", "Brasil", "Brasileirão Série B", 73, "CEC", "#eab308", "#111827", "#ffffff", "classic", "hstripes", 0, "Heriberto Hülse", "CT Antenor Angeloni", "+3 Físico, +2 Passe", { fis: 3, pas: 2 }, [
                 "Caíque|GOL|74|29", "Léo Alaba|LAT|73|27", "Rodrigo|ZAG|74|39", "Luciano Castán|ZAG|73|37",
@@ -1877,7 +1915,7 @@
             makeClub("River Plate", "Argentina", "Liga Profesional Argentina", 82, "RIV", "#ffffff", "#dc2626", "#111827", "classic", "sash", 3, "Mâs Monumental", "River Camp", "+3 Passe, +2 Drible", { pas: 3, dri: 2 }, [
                 "Franco Armani|GOL|80|39", "Gonzalo Montiel|LAT|81|29", "Germán Pezzella|ZAG|81|35", "Lucas Martínez Quarta|ZAG|81|30",
                 "Marcos Acuña|LAT|81|34", "Enzo Pérez|VOL|78|40", "Rodrigo Villagra|VOL|79|25", "Manuel Lanzini|MEI|79|33",
-                "Franco Mastantuono|MEI|79|19", "Facundo Colidio|ATA|80|26", "Miguel Borja|ATA|81|33",
+                "Igor Paixão|PONTA|82|26", "Facundo Colidio|ATA|80|26", "Miguel Borja|ATA|81|33",
                 "Jeremías Ledesma|GOL|80|33", "Paulo Díaz|ZAG|81|31", "Matías Kranevitter|VOL|77|33", "Maxi Meza|PONTA|79|33", "Sebastián Driussi|ATA|80|30"
             ]),
             makeClub("Boca Juniors", "Argentina", "Liga Profesional Argentina", 82, "BOC", "#1e3a8a", "#facc15", "#ffffff", "classic", "hstripes", 3, "La Bombonera", "Boca Predio", "+3 Físico, +2 Finalização", { fis: 3, fin: 2 }, [
@@ -2251,41 +2289,139 @@
         const TOTAL_PLAYERS_DB = CLUBS_DB.reduce((acc, c) => acc + c.players.length, 0);
 
         /* ============================================================================
-           5. ESTADO GLOBAL & PERSISTÊNCIA (LOCALSTORAGE)
+           13. MERCADO DE TRANSFERÊNCIAS MUNDIAL & BOLETIM DO MERCADO 2026/2027
            ============================================================================ */
-        const STORAGE_KEY = "fc27_player_career_v26_27_final";
-        let state = null;
-        let creationDraft = {
-            step: 1,
-            fullName: "Vinicius Ormundo",
-            shirtName: "V. ORMUNDO",
-            age: 17,
-            number: 10,
-            foot: "Destro",
-            difficulty: "INTERNACIONAL",
-            countryCode: "BR",
-            scope: "COUNTRY",
-            brDivFilter: "ALL",
-            academyClubId: 1,
-            pos: "ATA",
-            archetype: "Matador da Área"
-        };
+        const MARKET_TRANSFERS_FEED = [
+            { player: "João Pedro", pos: "ATA", ovr: 84, from: "Al-Hilal", to: "Fluminense", fee: "€ 22.0M", tag: "BOMBA DA JANELA" },
+            { player: "Igor Paixão", pos: "PONTA", ovr: 82, from: "Feyenoord", to: "River Plate", fee: "€ 16.5M", tag: "REFORÇO CONTINENTAL" },
+            { player: "Carlos Miguel", pos: "GOL", ovr: 80, from: "Nottingham Forest", to: "Bahia", fee: "€ 11.0M", tag: "PAREDÃO NO TRICOLOR" },
+            { player: "Kauã Elias", pos: "ATA", ovr: 83, from: "Shakhtar Donetsk", to: "Palmeiras", fee: "€ 18.5M", tag: "PROMESSA NO VERDÃO" },
+            { player: "Marcos Antônio", pos: "VOL", ovr: 81, from: "Lazio", to: "Flamengo", fee: "€ 12.0M", tag: "MAESTRO RUBRO-NEGRO" },
+            { player: "Breno Lopes", pos: "PONTA", ovr: 79, from: "Fortaleza", to: "São Paulo", fee: "€ 6.5M", tag: "VELOCIDADE NO MORUMBIS" },
+            { player: "Júnior Santos", pos: "PONTA", ovr: 81, from: "Atlético-MG", to: "Botafogo", fee: "€ 9.5M", tag: "O RAIO VOLTOU" },
+            { player: "Vitor Bueno", pos: "MEI", ovr: 79, from: "Cerezo Osaka", to: "Athletico-PR", fee: "€ 5.2M", tag: "RETORNO AO FURACÃO" },
+            { player: "Mateo Cassierra", pos: "ATA", ovr: 80, from: "Zenit", to: "Atlético-MG", fee: "€ 10.5M", tag: "ARTILHEIRO COLOMBIANO" },
+            { player: "Luiz Adriano", pos: "ATA", ovr: 77, from: "Vitória", to: "Fortaleza", fee: "Livre", tag: "EXPERIÊNCIA NO LEÃO" }
+        ];
 
-        let selectedStandingsDivision = "Brasileirão Série A";
-        let selectedEncyclopediaClubId = 1;
+        function requestTransferOffers(silent = false) {
+            const p = state.player;
+            const myClub = getCurrentClub();
+            if (state.stage === "YOUTH") {
+                if (!silent) showToast("Conclua os 3 jogos da base antes de negociar transferências!", "info");
+                return;
+            }
 
-        function computeOVR(attrs, pos) {
-            const w = {
-                ATA:   { rit: 0.16, fin: 0.34, pas: 0.12, dri: 0.22, def: 0.02, fis: 0.14 },
-                PONTA: { rit: 0.26, fin: 0.22, pas: 0.16, dri: 0.26, def: 0.02, fis: 0.08 },
-                MEI:   { rit: 0.12, fin: 0.20, pas: 0.32, dri: 0.26, def: 0.04, fis: 0.06 },
-                VOL:   { rit: 0.10, fin: 0.08, pas: 0.26, dri: 0.14, def: 0.24, fis: 0.18 },
-                ZAG:   { rit: 0.12, fin: 0.02, pas: 0.12, dri: 0.06, def: 0.42, fis: 0.26 },
-                GOL:   { rit: 0.16, fin: 0.16, pas: 0.14, dri: 0.24, def: 0.24, fis: 0.06 }
-            }[pos] || { rit: 0.17, fin: 0.17, pas: 0.17, dri: 0.17, def: 0.16, fis: 0.16 };
+            const eligible = CLUBS_DB.filter(c => c.id !== myClub.id && Math.abs(c.rating - p.ovr) <= 8);
+            const pool = eligible.length >= 3 ? eligible : CLUBS_DB.filter(c => c.id !== myClub.id);
+            const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, 3);
 
-            const raw = attrs.rit * w.rit + attrs.fin * w.fin + attrs.pas * w.pas + attrs.dri * w.dri + attrs.def * w.def + attrs.fis * w.fis;
-            return Math.min(99, Math.max(55, Math.round(raw)));
+            state.transferOffers = shuffled.map(c => {
+                let role = "Rotação";
+                if (p.ovr >= c.rating + 1) role = "Estrela / Titular";
+                else if (p.ovr < c.rating - 2) role = "Promessa";
+                const wage = Math.round((c.rating * 480) + (p.ovr * 240));
+                const bonus = Math.round(wage * 0.18);
+                return { clubId: c.id, role, wage, bonus };
+            });
+
+            saveCareerToStorage(false);
+            if (!silent) {
+                renderTransfersTab();
+                showToast("Novas propostas de transferência recebidas!", "success");
+            }
+        }
+
+        function renderTransfersTab() {
+            const grid = document.getElementById("transfer-offers-grid");
+            let offersHtml = "";
+            if (!state.transferOffers || state.transferOffers.length === 0) {
+                offersHtml = `
+                    <div class="col-span-full bg-fc-surface/70 border border-fc-border rounded-2xl p-6 text-center space-y-2">
+                        <i class="fa-solid fa-handshake text-3xl text-gray-500"></i>
+                        <p class="text-sm font-bold text-gray-300">Nenhuma proposta aberta para você no momento.</p>
+                        <p class="text-xs text-gray-400">Clique em "Consultar Empresário" acima para sondar clubes interessados no seu futebol.</p>
+                    </div>
+                `;
+            } else {
+                offersHtml = state.transferOffers.map((off, idx) => {
+                    const c = CLUBS_DB.find(x => x.id === off.clubId);
+                    if (!c) return "";
+                    return `
+                        <div class="bg-fc-surface/90 border border-fc-border hover:border-fc-gold rounded-2xl p-5 flex flex-col justify-between gap-4 transition">
+                            <div>
+                                <div class="flex items-center gap-3 mb-3">
+                                    ${renderCrest(c, "w-12 h-12")}
+                                    <div>
+                                        <div class="flex items-center gap-1.5">
+                                            ${renderFlag(c.countryCode, "w-4 h-3")}
+                                            <span class="text-[11px] font-bold text-fc-gold uppercase">${c.league}</span>
+                                        </div>
+                                        <h3 class="font-extrabold text-white text-base">${c.name}</h3>
+                                        <span class="text-xs text-gray-400">Força do Elenco: ${c.rating}</span>
+                                    </div>
+                                </div>
+                                <div class="bg-fc-bg/70 rounded-xl p-3 space-y-1.5 text-xs">
+                                    <div class="flex justify-between"><span class="text-gray-400">Papel Oferecido:</span><strong class="text-fc-neon">${off.role}</strong></div>
+                                    <div class="flex justify-between"><span class="text-gray-400">Salário Semanal:</span><strong class="text-white">€ ${off.wage.toLocaleString('pt-BR')}</strong></div>
+                                    <div class="flex justify-between"><span class="text-gray-400">Bônus por Gol/Assist:</span><strong class="text-fc-gold">€ ${off.bonus.toLocaleString('pt-BR')}</strong></div>
+                                </div>
+                            </div>
+                            <button onclick="acceptTransferOffer(${idx})"
+                                class="w-full py-2.5 rounded-xl bg-fc-gold hover:bg-amber-400 text-fc-bg font-extrabold text-xs uppercase tracking-wider transition cursor-pointer">
+                                Assinar Contrato
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const marketFeedHtml = `
+                <div class="col-span-full mt-4 pt-6 border-t border-fc-border space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <h3 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-fire text-fc-neon"></i> Principais Transferências da Janela 2026/2027
+                            </h3>
+                            <p class="text-xs text-gray-400">Movimentações oficiais registradas no banco de dados desta temporada.</p>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-fc-neon/15 border border-fc-neon/40 text-fc-neon font-extrabold text-[11px] uppercase">
+                            Janela Atualizada
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        ${MARKET_TRANSFERS_FEED.map(tr => {
+                            const toClub = CLUBS_DB.find(c => c.name === tr.to) || CLUBS_DB[0];
+                            return `
+                                <div class="bg-fc-surface/75 border border-fc-border rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                                    <div class="flex items-center gap-3 min-w-0">
+                                        ${renderCrest(toClub, "w-11 h-11")}
+                                        <div class="min-w-0">
+                                            <div class="flex items-center gap-1.5 flex-wrap">
+                                                <span class="font-extrabold text-white text-sm truncate">${tr.player}</span>
+                                                <span class="px-1.5 py-0.5 rounded bg-fc-bg text-fc-cyan font-display font-bold text-[10px]">${tr.pos} • ${tr.ovr}</span>
+                                            </div>
+                                            <div class="text-xs text-gray-300 mt-0.5 truncate">
+                                                <span class="text-gray-400">${tr.from}</span>
+                                                <i class="fa-solid fa-arrow-right text-[10px] text-fc-neon mx-1.5"></i>
+                                                <strong class="text-white">${tr.to}</strong>
+                                            </div>
+                                            <span class="inline-block text-[10px] font-bold text-fc-gold uppercase mt-0.5">${tr.tag}</span>
+                                        </div>
+                                    </div>
+                                    <div class="text-right shrink-0">
+                                        <span class="px-2.5 py-1 rounded-lg bg-fc-bg border border-fc-border font-display font-extrabold text-xs text-fc-neon block">
+                                            ${tr.fee}
+                                        </span>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+
+            grid.innerHTML = offersHtml + marketFeedHtml;
         }
 
         function getAttributeLabels(pos) {
@@ -3004,36 +3140,54 @@
         };
 
         const POSITION_MOMENTS = {
-            ATA:   [
-                { t: "🎯 Finalizar no Gol", k: "fin", r: "g", mg: "shoot" },
-                { t: "🪄 Passe Decisivo", k: "pas", r: "a", mg: "pass" },
-                { t: "⚡ Driblar Zagueiro", k: "dri", r: "g", mg: "dribble" },
-                { t: "🚀 Cobrança de Falta", k: "fin", r: "g", mg: "freekick" }
+            ATA: [
+                { t: "🎯 Chute no Ângulo", k: "fin", r: "g", cat: "shoot" },
+                { t: "⚡ Drible no Zagueiro", k: "dri", r: "g", cat: "dribble" },
+                { t: "🪄 Passe Decisivo", k: "pas", r: "a", cat: "pass" }
             ],
             PONTA: [
-                { t: "⚡ Cortar & Driblar", k: "dri", r: "g", mg: "dribble" },
-                { t: "🪄 Cruzamento na Área", k: "pas", r: "a", mg: "pass" },
-                { t: "🎯 Chute Cruzado", k: "fin", r: "g", mg: "shoot" }
+                { t: "⚡ Drible na Linha de Fundo", k: "dri", r: "g", cat: "dribble" },
+                { t: "🪄 Cruzamento / Enfiada", k: "pas", r: "a", cat: "pass" },
+                { t: "🎯 Finalização Cortando", k: "fin", r: "g", cat: "shoot" }
             ],
-            MEI:   [
-                { t: "🪄 Enfiada de Bola", k: "pas", r: "a", mg: "pass" },
-                { t: "🚀 Falta Colocada", k: "fin", r: "g", mg: "freekick" },
-                { t: "⚡ Drible Curto", k: "dri", r: "g", mg: "dribble" }
+            MEI: [
+                { t: "🪄 Passe Cirúrgico", k: "pas", r: "a", cat: "pass" },
+                { t: "🎯 Chute de Fora / Falta", k: "fin", r: "g", cat: "shoot" },
+                { t: "⚡ Drible Curto no Meio", k: "dri", r: "g", cat: "dribble" }
             ],
-            VOL:   [
-                { t: "🛡️ Desarme Limpo", k: "def", r: "d", mg: "dribble" },
-                { t: "📐 Lançamento Longo", k: "pas", r: "a", mg: "pass" },
-                { t: "🚀 Chegada Surpresa", k: "fin", r: "g", mg: "shoot" }
+            VOL: [
+                { t: "🛡️ Desarme / Duelo Físico", k: "def", r: "d", cat: "dribble" },
+                { t: "📐 Lançamento / Virada", k: "pas", r: "a", cat: "pass" },
+                { t: "🚀 Chegada Surpresa", k: "fin", r: "g", cat: "shoot" }
             ],
-            ZAG:   [
-                { t: "🛡️ Bote Certeiro", k: "def", r: "d", mg: "dribble" },
-                { t: "📐 Saída Qualificada", k: "pas", r: "d", mg: "pass" },
-                { t: "🚀 Cabeceio na Área", k: "fin", r: "g", mg: "shoot" }
+            ZAG: [
+                { t: "🛡️ Bote Certeiro", k: "def", r: "d", cat: "dribble" },
+                { t: "📐 Saída de Bola Limpa", k: "pas", r: "d", cat: "pass" },
+                { t: "🚀 Cabeceio no Escanteio", k: "fin", r: "g", cat: "shoot" }
             ],
-            GOL:   [
-                { t: "🧤 Defesa no Canto", k: "dri", r: "d", mg: "penalty_gk" },
-                { t: "⚡ Fechar o Ângulo", k: "rit", r: "d", mg: "dribble" },
-                { t: "🎯 Reposição Rápida", k: "pas", r: "a", mg: "pass" }
+            GOL: [
+                { t: "🧤 Reflexo no Canto", k: "dri", r: "d", cat: "dribble" },
+                { t: "🎯 Reposição Longa", k: "pas", r: "a", cat: "pass" },
+                { t: "⚡ Saída nos Pés", k: "rit", r: "d", cat: "dribble" }
+            ]
+        };
+
+        const MINIGAME_POOLS = {
+            shoot: [
+                { id: "shoot_corner", badge: "🥅 Finalização 1/4 • Mira no Ângulo" },
+                { id: "shoot_power",  badge: "🔥 Finalização 2/4 • Bomba de Fora da Área" },
+                { id: "shoot_volley", badge: "🤸 Finalização 3/4 • Voleio / Cabeceio" },
+                { id: "shoot_curve",  badge: "🌀 Finalização 4/4 • Falta / Cavadinha" }
+            ],
+            pass: [
+                { id: "pass_offside", badge: "📐 Passe 1/3 • Enfiada na Linha" },
+                { id: "pass_cross",   badge: "🎯 Passe 2/3 • Cruzamento na Área" },
+                { id: "pass_tiki",    badge: "🔺 Passe 3/3 • Triangulação Rápida" }
+            ],
+            dribble: [
+                { id: "drib_ring",    badge: "⚡ Drible 1/3 • Reflexo no 1x1" },
+                { id: "drib_slalom",  badge: "🐍 Drible 2/3 • Slalom nos Zagueiros" },
+                { id: "drib_feint",   badge: "🎭 Drible 3/3 • Finta de Corpo (Lado Oposto)" }
             ]
         };
 
@@ -3164,8 +3318,37 @@
 
             [[simState.homeClub, 0], [simState.awayClub, 1]].forEach(([clubObj, side]) => {
                 const isUserTeam = (side === 0 && simState.isPlayerHome) || (side === 1 && !simState.isPlayerHome);
-                const primaryCol = clubObj.colors?.[0] || (side === 0 ? "#dc2626" : "#2563eb");
-                const strokeCol = clubObj.colors?.[1] || "#ffffff";
+                let primaryCol = clubObj.colors?.[0] || (side === 0 ? "#dc2626" : "#2563eb");
+                let strokeCol = clubObj.colors?.[1] || "#ffffff";
+
+                // Detecta choque de cores entre mandante (side 0) e visitante (side 1)
+                if (side === 1) {
+                    const homePrimary = (simState.homeClub.colors?.[0] || "#dc2626").toLowerCase();
+                    const awayPrimary = primaryCol.toLowerCase();
+                    const redGroup = ["#dc2626", "#b91c1c", "#7f1d1d", "#e30a17", "#ce1126", "#aa151b"];
+                    const blueGroup = ["#1d4ed8", "#1e3a8a", "#0284c7", "#38bdf8"];
+                    const greenGroup = ["#15803d", "#16a34a", "#006c35"];
+                    const darkGroup = ["#111827", "#334155", "#5c3a21"];
+                    const yellowGroup = ["#facc15", "#eab308", "#f59e0b"];
+
+                    const sameColorFamily =
+                        homePrimary === awayPrimary ||
+                        [redGroup, blueGroup, greenGroup, darkGroup, yellowGroup].some(
+                            grp => grp.includes(homePrimary) && grp.includes(awayPrimary)
+                        );
+
+                    // Se houver conflito de cor, o time visitante joga com o uniforme reserva (cor secundária)
+                    if (sameColorFamily) {
+                        const altCol = clubObj.colors?.[1];
+                        if (altCol && altCol.toLowerCase() !== homePrimary) {
+                            primaryCol = altCol;
+                            strokeCol = awayPrimary;
+                        } else {
+                            primaryCol = homePrimary === "#ffffff" ? "#1e293b" : "#ffffff";
+                            strokeCol = awayPrimary;
+                        }
+                    }
+                }
 
                 for (let i = 0; i < 11; i++) {
                     const isMe = isUserTeam && i === mySlot;
@@ -3360,34 +3543,33 @@
             simState.paused = true;
             const club = getCurrentClub();
             const opp = simState.isPlayerHome ? simState.awayClub : simState.homeClub;
-            const options = POSITION_MOMENTS[state.player.pos] || POSITION_MOMENTS.ATA;
+            const baseOptions = POSITION_MOMENTS[state.player.pos] || POSITION_MOMENTS.ATA;
+
+            const options = baseOptions.map(opt => {
+                const pool = MINIGAME_POOLS[opt.cat] || MINIGAME_POOLS.shoot;
+                const chosenMg = pool[Math.floor(Math.random() * pool.length)];
+                return { ...opt, mgId: chosenMg.id, mgBadge: chosenMg.badge };
+            });
 
             document.getElementById("sim-decision-title").textContent = isDefensive
                 ? `${simState.minute}' — Ataque perigoso do ${opp.name} sobre você!`
                 : `${simState.minute}' — A bola chegou em você (${state.player.shirtName})!`;
             document.getElementById("sim-decision-desc").textContent =
-                "Cada opção ativa um minigame de futebol exclusivo. Escolha sua jogada:";
+                "10 Minigames Interativos (4 Finalizações • 3 Passes • 3 Dribles). Escolha sua jogada:";
 
             const mgArea = document.getElementById("sim-minigame-area");
             mgArea.classList.add("hidden");
             mgArea.innerHTML = "";
 
             const optsEl = document.getElementById("sim-decision-options");
-            const mgBadge = {
-                shoot: "🥅 Minigame: Mira no Gol",
-                pass: "📐 Minigame: Janela de Passe",
-                dribble: "⚡ Minigame: Reflexo / Drible",
-                freekick: "🌀 Minigame: Falta com Curva",
-                penalty_gk: "🧤 Minigame: Defesa de Pênalti"
-            };
             optsEl.innerHTML = options.slice(0, 3).map((opt, idx) => {
                 const base = getTimingBaseChance(opt.k);
                 return `
                     <button type="button" onclick="startFootballMinigame(${idx}, ${isDefensive})"
                         class="p-3 rounded-xl bg-fc-surface hover:bg-fc-neon/20 border border-fc-border hover:border-fc-neon text-left transition cursor-pointer">
                         <div class="font-extrabold text-white text-xs sm:text-sm">${opt.t}</div>
-                        <div class="text-[10px] text-fc-gold font-bold mt-1">${mgBadge[opt.mg] || "🎯 Precisão"}</div>
-                        <div class="text-[10px] text-fc-neon font-semibold mt-0.5">${opt.k.toUpperCase()} • Base ${base}%</div>
+                        <div class="text-[10px] text-fc-gold font-bold mt-1">${opt.mgBadge}</div>
+                        <div class="text-[10px] text-fc-neon font-semibold mt-0.5">${opt.k.toUpperCase()} • Chance Base ${base}%</div>
                     </button>
                 `;
             }).join('');
@@ -3408,13 +3590,141 @@
             mgArea.classList.remove("hidden");
             cancelAnimationFrame(simTimingRaf);
 
+            const mgId = opt.mgId || "shoot_corner";
+
             // =========================================================================
-            // MINIGAME 4: COBRANÇA DE FALTA COM EFEITO (CURVA NA BARREIRA)
+            // [FINALIZAÇÃO 1/4] MIRA NO ÂNGULO DESVIANDO DO GOLEIRO
             // =========================================================================
-            if (opt.mg === "freekick") {
+            if (mgId === "shoot_corner") {
                 mgArea.innerHTML = `
                     <div class="flex justify-between text-xs font-bold mb-2">
-                        <span class="text-fc-gold">🌀 Pare o medidor de curva na zona DOURADA para encobrir a barreira!</span>
+                        <span class="text-fc-neon">🥅 [Finalização 1/4] Mire nos cantos longe do Goleiro (🧤)!</span>
+                        <span class="text-gray-300">Base: ${base}%</span>
+                    </div>
+                    <div id="mg-goal-box" class="goal-frame-box">
+                        <div class="goal-net-pattern"></div>
+                        <div id="mg-gk" style="position:absolute; bottom:6px; left:50%; transform:translateX(-50%); font-size:32px;">🧤</div>
+                        <div id="mg-aim" style="position:absolute; top:26px; left:20%; transform:translate(-50%,-50%); font-size:24px; filter:drop-shadow(0 0 8px #39ff14);">⚽</div>
+                    </div>
+                    <button type="button" id="btn-mg-action" class="w-full mt-2.5 py-3 rounded-xl bg-fc-gold hover:bg-amber-400 text-fc-bg font-extrabold text-sm uppercase tracking-wider shadow-lg cursor-pointer">
+                        👟 CHUTAR NO ÂNGULO!
+                    </button>
+                `;
+                const box = document.getElementById("mg-goal-box");
+                const gk = document.getElementById("mg-gk");
+                const aim = document.getElementById("mg-aim");
+                let t = 0;
+                const loop = () => {
+                    t += 0.055 * spd;
+                    const w = box.clientWidth || 300;
+                    const h = box.clientHeight || 124;
+                    aim.style.left = `${(0.5 + 0.42 * Math.sin(t * 1.45)) * w}px`;
+                    aim.style.top = `${(0.42 + 0.30 * Math.cos(t * 2.1)) * h}px`;
+                    gk.style.left = `${(0.5 + 0.28 * Math.cos(t * 1.1)) * w}px`;
+                    simTimingRaf = requestAnimationFrame(loop);
+                };
+                loop();
+                document.getElementById("btn-mg-action").onclick = () => {
+                    cancelAnimationFrame(simTimingRaf);
+                    const w = box.clientWidth || 300;
+                    const distFromGk = Math.abs(parseFloat(aim.style.left) - parseFloat(gk.style.left)) / w;
+                    const isCorner = parseFloat(aim.style.left) < w * 0.27 || parseFloat(aim.style.left) > w * 0.73;
+                    let bonus = -12, label = "em cima do goleiro";
+                    if (distFromGk > 0.26 && isCorner) { bonus = 25; label = "NO ÂNGULO!"; }
+                    else if (distFromGk > 0.17) { bonus = 8; label = "canto deslocado"; }
+                    resolveKeyMoment(opt, isDefensive, (Math.random() * 100) < Math.min(97, Math.max(12, base + bonus)), label);
+                };
+                return;
+            }
+
+            // =========================================================================
+            // [FINALIZAÇÃO 2/4] BOMBA DE FORA DA ÁREA (CALIBRAR POTÊNCIA VERDE)
+            // =========================================================================
+            if (mgId === "shoot_power") {
+                mgArea.innerHTML = `
+                    <div class="flex justify-between text-xs font-bold mb-2">
+                        <span class="text-fc-gold">🔥 [Finalização 2/4] Segure ou clique para parar na ZONA VERDE (72%–88%)!</span>
+                        <span id="mg-pwr-val" class="text-fc-neon font-display">0%</span>
+                    </div>
+                    <div class="pass-lane-track">
+                        <div style="position:absolute; left:72%; width:16%; top:0; bottom:0; background:rgba(16,185,129,0.5); border-left:2px solid #39ff14; border-right:2px solid #39ff14;"></div>
+                        <div style="position:absolute; left:88%; width:12%; top:0; bottom:0; background:rgba(239,68,68,0.45);"></div>
+                        <span style="position:absolute; left:80%; top:2px; transform:translateX(-50%); font-size:9px; font-weight:800; color:#39ff14;">GOLAÇO</span>
+                        <span style="position:absolute; left:94%; top:2px; transform:translateX(-50%); font-size:8px; font-weight:800; color:#fca5a5;">ISOLOU</span>
+                        <div id="mg-pwr-fill" style="height:100%; width:0%; background:linear-gradient(90deg, #38bdf8, #39ff14, #f59e0b);"></div>
+                    </div>
+                    <button type="button" id="btn-mg-action" class="w-full mt-2.5 py-3 rounded-xl bg-fc-neon hover:bg-emerald-400 text-fc-bg font-extrabold text-sm uppercase tracking-wider shadow-lg cursor-pointer">
+                        💥 SOLTAR A BOMBA!
+                    </button>
+                `;
+                const fill = document.getElementById("mg-pwr-fill");
+                const txt = document.getElementById("mg-pwr-val");
+                let pct = 5, dir = 1;
+                const loop = () => {
+                    pct += dir * (1.7 * spd);
+                    if (pct >= 100) { pct = 100; dir = -1; }
+                    else if (pct <= 4) { pct = 4; dir = 1; }
+                    fill.style.width = `${pct}%`;
+                    txt.textContent = `${Math.round(pct)}%`;
+                    simTimingRaf = requestAnimationFrame(loop);
+                };
+                loop();
+                document.getElementById("btn-mg-action").onclick = () => {
+                    cancelAnimationFrame(simTimingRaf);
+                    let bonus = -10, label = "chute fraco";
+                    if (pct >= 72 && pct <= 88) { bonus = 26; label = "FOGUETE NO ÂNGULO!"; }
+                    else if (pct > 88) { bonus = -20; label = "isolou por cima do gol"; }
+                    else if (pct >= 55) { bonus = 8; label = "chute forte rasteiro"; }
+                    resolveKeyMoment(opt, isDefensive, (Math.random() * 100) < Math.min(97, Math.max(12, base + bonus)), label);
+                };
+                return;
+            }
+
+            // =========================================================================
+            // [FINALIZAÇÃO 3/4] VOLEIO / CABECEIO NO CRUZAMENTO (BOLA CAINDO NO ALVO)
+            // =========================================================================
+            if (mgId === "shoot_volley") {
+                mgArea.innerHTML = `
+                    <div class="flex justify-between text-xs font-bold mb-2">
+                        <span class="text-fc-cyan">🤸 [Finalização 3/4] Acerte o VOLEIO quando a bola (⚽) cruzar o alvo!</span>
+                        <span class="text-gray-300">Base: ${base}%</span>
+                    </div>
+                    <div class="dribble-ring-stage">
+                        <div style="width:44px; height:44px; border-radius:999px; border:3px dashed #facc15; background:rgba(250,204,21,0.18); display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; color:#fde047;">ALVO</div>
+                        <div id="mg-volley-ball" style="position:absolute; top:8px; left:50%; transform:translateX(-50%); font-size:26px;">⚽</div>
+                    </div>
+                    <button type="button" id="btn-mg-action" class="w-full mt-2.5 py-3 rounded-xl bg-fc-gold hover:bg-amber-400 text-fc-bg font-extrabold text-sm uppercase tracking-wider shadow-lg cursor-pointer">
+                        🤸 EMENDAR DE PRIMEIRA!
+                    </button>
+                `;
+                const ball = document.getElementById("mg-volley-ball");
+                let y = 6, dir = 1;
+                const loop = () => {
+                    y += dir * (1.85 * spd);
+                    if (y >= 92) { y = 92; dir = -1; }
+                    else if (y <= 4) { y = 4; dir = 1; }
+                    ball.style.top = `${y}px`;
+                    simTimingRaf = requestAnimationFrame(loop);
+                };
+                loop();
+                document.getElementById("btn-mg-action").onclick = () => {
+                    cancelAnimationFrame(simTimingRaf);
+                    const dist = Math.abs(y - 46);
+                    let bonus = -12, label = "furou o voleio";
+                    if (dist <= 11) { bonus = 26; label = "VOLEIO ESPETACULAR!"; }
+                    else if (dist <= 22) { bonus = 8; label = "cabeceio firme"; }
+                    resolveKeyMoment(opt, isDefensive, (Math.random() * 100) < Math.min(97, Math.max(12, base + bonus)), label);
+                };
+                return;
+            }
+
+            // =========================================================================
+            // [FINALIZAÇÃO 4/4] FALTA / CAVADINHA COM EFEITO (CURVA NA BARREIRA)
+            // =========================================================================
+            if (mgId === "shoot_curve") {
+                mgArea.innerHTML = `
+                    <div class="flex justify-between text-xs font-bold mb-2">
+                        <span class="text-fc-gold">🌀 [Finalização 4/4] Pare na zona DOURADA para encobrir a barreira!</span>
                         <span class="text-gray-300">Base: ${base}%</span>
                     </div>
                     <div class="pass-lane-track">
@@ -3423,7 +3733,7 @@
                         <div id="mg-fk-cursor" style="position:absolute; top:8px; left:5%; font-size:22px;">🌀</div>
                     </div>
                     <button type="button" id="btn-mg-action" class="w-full mt-2.5 py-3 rounded-xl bg-fc-gold hover:bg-amber-400 text-fc-bg font-extrabold text-sm uppercase tracking-wider shadow-lg cursor-pointer">
-                        🌀 BATER FALTA COLOCADA!
+                        🌀 CHUTE COLOCADO!
                     </button>
                 `;
                 const cursor = document.getElementById("mg-fk-cursor");
@@ -3439,125 +3749,33 @@
                 document.getElementById("btn-mg-action").onclick = () => {
                     cancelAnimationFrame(simTimingRaf);
                     let bonus = -12, label = "na barreira";
-                    if (pct >= 64 && pct <= 82) { bonus = 26; label = "GOLAÇO DE FALTA NA GAVETA!"; }
+                    if (pct >= 64 && pct <= 82) { bonus = 26; label = "GOLAÇO COLOCADO NA GAVETA!"; }
                     else if (pct >= 50 && pct < 64) { bonus = 8; label = "chute perigoso com efeito"; }
-                    const finalChance = Math.min(97, Math.max(10, base + bonus));
-                    resolveKeyMoment(opt, isDefensive, (Math.random() * 100) < finalChance, label);
+                    resolveKeyMoment(opt, isDefensive, (Math.random() * 100) < Math.min(97, Math.max(10, base + bonus)), label);
                 };
                 return;
             }
 
             // =========================================================================
-            // MINIGAME 5: GOLEIRO / DEFESA DE PÊNALTI (ESCOLHER CANTO CERTO)
+            // [PASSE 1/3] ENFIADA NA LINHA DE IMPEDIMENTO
             // =========================================================================
-            if (opt.mg === "penalty_gk") {
+            if (mgId === "pass_offside") {
                 mgArea.innerHTML = `
                     <div class="flex justify-between text-xs font-bold mb-2">
-                        <span class="text-fc-neon">🧤 Escolha rápido o canto para saltar e espalmar!</span>
+                        <span class="text-fc-cyan">📐 [Passe 1/3] Toque quando o Atacante (🏃) cruzar a faixa VERDE!</span>
                         <span class="text-gray-300">Base: ${base}%</span>
                     </div>
-                    <div class="grid grid-cols-3 gap-2">
-                        <button type="button" onclick="resolvePenaltySave('LEFT', ${base})" class="py-3 rounded-xl bg-fc-surface hover:bg-fc-neon hover:text-fc-bg border border-fc-border font-extrabold text-xs cursor-pointer">⬅️ Canto Esquerdo</button>
-                        <button type="button" onclick="resolvePenaltySave('CENTER', ${base})" class="py-3 rounded-xl bg-fc-surface hover:bg-fc-neon hover:text-fc-bg border border-fc-border font-extrabold text-xs cursor-pointer">⬆️ Ficar no Centro</button>
-                        <button type="button" onclick="resolvePenaltySave('RIGHT', ${base})" class="py-3 rounded-xl bg-fc-surface hover:bg-fc-neon hover:text-fc-bg border border-fc-border font-extrabold text-xs cursor-pointer">➡️ Canto Direito</button>
-                    </div>
-                `;
-                window.resolvePenaltySave = (dive, bChance) => {
-                    const corners = ["LEFT", "CENTER", "RIGHT"];
-                    const shotDir = corners[Math.floor(Math.random() * 3)];
-                    const guessedRight = dive === shotDir;
-                    const finalChance = Math.min(96, Math.max(15, bChance + (guessedRight ? 28 : -18)));
-                    resolveKeyMoment(opt, isDefensive, (Math.random() * 100) < finalChance, guessedRight ? "ACERTOU O CANTO!" : "canto oposto");
-                };
-                return;
-            }
-
-            // =========================================================================
-            // MINIGAME 1: CHUTE AO GOL (MIRA NO ÂNGULO DESVIANDO DO GOLEIRO)
-            // =========================================================================
-            if (opt.mg === "shoot") {
-                mgArea.innerHTML = `
-                    <div class="flex justify-between text-xs font-bold mb-2">
-                        <span class="text-fc-neon">🥅 Mire longe do Goleiro (🧤) e dentro das traves!</span>
-                        <span class="text-gray-300">Base: ${base}%</span>
-                    </div>
-                    <div id="mg-goal-box" class="goal-frame-box">
-                        <div class="goal-net-pattern"></div>
-                        <div id="mg-gk" style="position:absolute; bottom:6px; left:50%; transform:translateX(-50%); font-size:32px;">🧤</div>
-                        <div id="mg-aim" style="position:absolute; top:26px; left:20%; transform:translate(-50%,-50%); font-size:24px; filter:drop-shadow(0 0 8px #39ff14);">⚽</div>
-                    </div>
-                    <button type="button" id="btn-mg-action" class="w-full mt-2.5 py-3 rounded-xl bg-fc-gold hover:bg-amber-400 text-fc-bg font-extrabold text-sm uppercase tracking-wider shadow-lg cursor-pointer">
-                        👟 CHUTAR AGORA!
-                    </button>
-                `;
-
-                const box = document.getElementById("mg-goal-box");
-                const gk = document.getElementById("mg-gk");
-                const aim = document.getElementById("mg-aim");
-                let t = 0;
-
-                const loop = () => {
-                    t += 0.055 * spd;
-                    const w = box.clientWidth || 300;
-                    const h = box.clientHeight || 124;
-                    const aimX = (0.5 + 0.42 * Math.sin(t * 1.45)) * w;
-                    const aimY = (0.42 + 0.30 * Math.cos(t * 2.1)) * h;
-                    const gkX = (0.5 + 0.28 * Math.cos(t * 1.1)) * w;
-
-                    aim.style.left = `${aimX}px`;
-                    aim.style.top = `${aimY}px`;
-                    gk.style.left = `${gkX}px`;
-                    simTimingRaf = requestAnimationFrame(loop);
-                };
-                loop();
-
-                document.getElementById("btn-mg-action").onclick = () => {
-                    cancelAnimationFrame(simTimingRaf);
-                    const w = box.clientWidth || 300;
-                    const aimX = parseFloat(aim.style.left);
-                    const gkX = parseFloat(gk.style.left);
-                    const distFromGk = Math.abs(aimX - gkX) / w;
-                    const isCorner = aimX < w * 0.26 || aimX > w * 0.74;
-
-                    let bonus = -14;
-                    let label = "em cima do goleiro";
-                    if (distFromGk > 0.28 && isCorner) {
-                        bonus = 24;
-                        label = "NO ÂNGULO!";
-                    } else if (distFromGk > 0.18) {
-                        bonus = 8;
-                        label = "canto deslocado";
-                    }
-                    const finalChance = Math.min(97, Math.max(12, base + bonus));
-                    resolveKeyMoment(opt, isDefensive, (Math.random() * 100) < finalChance, label);
-                };
-                return;
-            }
-
-            // =========================================================================
-            // MINIGAME 2: PASSE / LANÇAMENTO (ENFIADA NA LINHA DE IMPEDIMENTO)
-            // =========================================================================
-            if (opt.mg === "pass") {
-                mgArea.innerHTML = `
-                    <div class="flex justify-between text-xs font-bold mb-2">
-                        <span class="text-fc-cyan">📐 Toque quando o Atacante (🏃) cruzar a faixa VERDE!</span>
-                        <span class="text-gray-300">Base: ${base}%</span>
-                    </div>
-                    <div id="mg-pass-track" class="pass-lane-track">
+                    <div class="pass-lane-track">
                         <div style="position:absolute; left:52%; width:20%; top:0; bottom:0; background:rgba(16,185,129,0.45); border-left:2px dashed #39ff14; border-right:2px solid #ef4444;"></div>
                         <span style="position:absolute; left:62%; top:2px; transform:translateX(-50%); font-size:9px; font-weight:800; color:#39ff14;">LINHA PERFEITA</span>
                         <div id="mg-runner" style="position:absolute; top:10px; left:6%; font-size:22px;">🏃</div>
                     </div>
                     <button type="button" id="btn-mg-action" class="w-full mt-2.5 py-3 rounded-xl bg-fc-cyan hover:bg-sky-300 text-fc-bg font-extrabold text-sm uppercase tracking-wider shadow-lg cursor-pointer">
-                        🪄 LANÇAR BOLA!
+                        🪄 LANÇAR EM PROFUNDIDADE!
                     </button>
                 `;
-
-                const track = document.getElementById("mg-pass-track");
                 const runner = document.getElementById("mg-runner");
-                let pct = 5;
-                let dir = 1;
-
+                let pct = 5, dir = 1;
                 const loop = () => {
                     pct += dir * (1.45 * spd);
                     if (pct >= 92) { pct = 92; dir = -1; }
@@ -3566,74 +3784,203 @@
                     simTimingRaf = requestAnimationFrame(loop);
                 };
                 loop();
-
                 document.getElementById("btn-mg-action").onclick = () => {
                     cancelAnimationFrame(simTimingRaf);
-                    let bonus = -12;
-                    let label = "fora de sincronia";
-                    if (pct >= 52 && pct <= 72) {
-                        bonus = 24;
-                        label = "ENFIADA MILIMÉTRICA!";
-                    } else if (pct >= 38 && pct < 52) {
-                        bonus = 6;
-                        label = "passe seguro";
-                    } else if (pct > 72) {
-                        bonus = -20;
-                        label = "impedimento por centímetros";
-                    }
-                    const finalChance = Math.min(97, Math.max(10, base + bonus));
-                    resolveKeyMoment(opt, isDefensive, (Math.random() * 100) < finalChance, label);
+                    let bonus = -12, label = "fora de sincronia";
+                    if (pct >= 52 && pct <= 72) { bonus = 25; label = "ENFIADA MILIMÉTRICA!"; }
+                    else if (pct >= 38 && pct < 52) { bonus = 7; label = "passe seguro"; }
+                    else if (pct > 72) { bonus = -20; label = "impedimento por centímetros"; }
+                    resolveKeyMoment(opt, isDefensive, (Math.random() * 100) < Math.min(97, Math.max(10, base + bonus)), label);
                 };
                 return;
             }
 
             // =========================================================================
-            // MINIGAME 3: DRIBLE / DESARME (CÍRCULO DE TEMPO DE REAÇÃO)
+            // [PASSE 2/3] CRUZAMENTO NA ÁREA (DESVIAR DOS ZAGUEIROS NO AR)
             // =========================================================================
+            if (mgId === "pass_cross") {
+                mgArea.innerHTML = `
+                    <div class="flex justify-between text-xs font-bold mb-2">
+                        <span class="text-fc-cyan">🎯 [Passe 2/3] Cruze quando a mira (🎯) alinhar com o Centroavante (🟢)!</span>
+                        <span class="text-gray-300">Base: ${base}%</span>
+                    </div>
+                    <div class="pass-lane-track">
+                        <span style="position:absolute; left:24%; top:10px; font-size:18px;">🛡️</span>
+                        <span style="position:absolute; left:52%; top:8px; font-size:22px;">🟢</span>
+                        <span style="position:absolute; left:78%; top:10px; font-size:18px;">🛡️</span>
+                        <div id="mg-cross-aim" style="position:absolute; top:8px; left:6%; font-size:22px;">🎯</div>
+                    </div>
+                    <button type="button" id="btn-mg-action" class="w-full mt-2.5 py-3 rounded-xl bg-fc-cyan hover:bg-sky-300 text-fc-bg font-extrabold text-sm uppercase tracking-wider shadow-lg cursor-pointer">
+                        🎯 CRUZAR NA MEDIDA!
+                    </button>
+                `;
+                const aim = document.getElementById("mg-cross-aim");
+                let pct = 6, dir = 1;
+                const loop = () => {
+                    pct += dir * (1.6 * spd);
+                    if (pct >= 92) { pct = 92; dir = -1; }
+                    else if (pct <= 6) { pct = 6; dir = 1; }
+                    aim.style.left = `${pct}%`;
+                    simTimingRaf = requestAnimationFrame(loop);
+                };
+                loop();
+                document.getElementById("btn-mg-action").onclick = () => {
+                    cancelAnimationFrame(simTimingRaf);
+                    const dist = Math.abs(pct - 52);
+                    let bonus = -14, label = "zagueiro cortou de cabeça";
+                    if (dist <= 9) { bonus = 26; label = "CRUZAMENTO NA CABEÇA DO ARTILHEIRO!"; }
+                    else if (dist <= 18) { bonus = 8; label = "bola viva na área"; }
+                    resolveKeyMoment(opt, isDefensive, (Math.random() * 100) < Math.min(97, Math.max(12, base + bonus)), label);
+                };
+                return;
+            }
+
+            // =========================================================================
+            // [PASSE 3/3] TRIANGULAÇÃO TIKI-TAKA (SEQUÊNCIA RÁPIDA DE 3 TOQUES)
+            // =========================================================================
+            if (mgId === "pass_tiki") {
+                const order = [1, 2, 3].sort(() => Math.random() - 0.5);
+                let step = 0;
+                const startTime = performance.now();
+                mgArea.innerHTML = `
+                    <div class="flex justify-between text-xs font-bold mb-2">
+                        <span class="text-fc-neon">🔺 [Passe 3/3] Tiki-Taka! Toque na ordem: <strong class="text-fc-gold">${order.join(" ➔ ")}</strong></span>
+                        <span id="mg-tiki-status" class="text-fc-cyan">0/3 toques</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2.5">
+                        ${[1, 2, 3].map(num => `
+                            <button type="button" id="tiki-btn-${num}" onclick="handleTikiTap(${num})"
+                                class="py-4 rounded-xl bg-fc-surface hover:bg-fc-neon/20 border-2 border-fc-border font-display text-lg font-extrabold text-white cursor-pointer transition">
+                                👕 #${num}
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+                window.handleTikiTap = (num) => {
+                    if (num === order[step]) {
+                        const btn = document.getElementById(`tiki-btn-${num}`);
+                        btn.className = "py-4 rounded-xl bg-fc-neon text-fc-bg border-2 border-fc-neon font-display text-lg font-extrabold";
+                        btn.disabled = true;
+                        step++;
+                        document.getElementById("mg-tiki-status").textContent = `${step}/3 toques`;
+                        if (step === 3) {
+                            const elapsed = (performance.now() - startTime) / 1000;
+                            const fast = elapsed <= (2.3 / spd);
+                            const bonus = fast ? 26 : 12;
+                            const label = fast ? `TRIANGULAÇÃO RELÂMPAGO (${elapsed.toFixed(1)}s)!` : "tabela concluída";
+                            resolveKeyMoment(opt, isDefensive, (Math.random() * 100) < Math.min(97, base + bonus), label);
+                        }
+                    } else {
+                        resolveKeyMoment(opt, isDefensive, (Math.random() * 100) < Math.max(12, base - 16), "erro de passe na tabela");
+                    }
+                };
+                return;
+            }
+
+            // =========================================================================
+            // [DRIBLE 1/3] REFLEXO NO 1x1 (CÍRCULO DE TEMPO DE REAÇÃO)
+            // =========================================================================
+            if (mgId === "drib_ring") {
+                mgArea.innerHTML = `
+                    <div class="flex justify-between text-xs font-bold mb-2">
+                        <span class="text-fc-gold">⚡ [Drible 1/3] Clique quando o anel branco encaixar no círculo VERDE!</span>
+                        <span class="text-gray-300">Base: ${base}%</span>
+                    </div>
+                    <div class="dribble-ring-stage">
+                        <div style="width:46px; height:46px; border-radius:999px; border:4px solid #39ff14; background:rgba(16,185,129,0.22); display:flex; align-items:center; justify-content:center; font-size:20px;">
+                            ${isDefensive ? "🛡️" : "⚡"}
+                        </div>
+                        <div id="mg-pulse-ring" style="position:absolute; width:108px; height:108px; border-radius:999px; border:3px solid #ffffff; pointer-events:none;"></div>
+                    </div>
+                    <button type="button" id="btn-mg-action" class="w-full mt-2.5 py-3 rounded-xl bg-fc-neon hover:bg-emerald-400 text-fc-bg font-extrabold text-sm uppercase tracking-wider shadow-lg cursor-pointer">
+                        ⚡ EXECUTAR MOVIMENTO!
+                    </button>
+                `;
+                const ring = document.getElementById("mg-pulse-ring");
+                let radius = 108, shrinking = true;
+                const loop = () => {
+                    radius += (shrinking ? -1.85 : 1.85) * spd;
+                    if (radius <= 24) shrinking = false;
+                    else if (radius >= 108) shrinking = true;
+                    ring.style.width = `${radius}px`;
+                    ring.style.height = `${radius}px`;
+                    simTimingRaf = requestAnimationFrame(loop);
+                };
+                loop();
+                document.getElementById("btn-mg-action").onclick = () => {
+                    cancelAnimationFrame(simTimingRaf);
+                    const diff = Math.abs(radius - 46);
+                    let bonus = -12, label = "movimento atrasado";
+                    if (diff <= 8) { bonus = 25; label = "REFLEXO PERFEITO!"; }
+                    else if (diff <= 18) { bonus = 8; label = "bom tempo de bola"; }
+                    resolveKeyMoment(opt, isDefensive, (Math.random() * 100) < Math.min(97, Math.max(10, base + bonus)), label);
+                };
+                return;
+            }
+
+            // =========================================================================
+            // [DRIBLE 2/3] SLALOM NOS ZAGUEIROS (PASSAR PELA BRECHA ABERTA)
+            // =========================================================================
+            if (mgId === "drib_slalom") {
+                mgArea.innerHTML = `
+                    <div class="flex justify-between text-xs font-bold mb-2">
+                        <span class="text-fc-neon">🐍 [Drible 2/3] Avance quando o corredor central estiver LIVRE (sem 🛡️)!</span>
+                        <span class="text-gray-300">Base: ${base}%</span>
+                    </div>
+                    <div class="pass-lane-track">
+                        <div style="position:absolute; left:42%; width:16%; top:0; bottom:0; background:rgba(56,189,248,0.22); border-left:1px dashed #38bdf8; border-right:1px dashed #38bdf8;"></div>
+                        <div id="mg-def-blocker" style="position:absolute; top:8px; left:15%; font-size:22px;">🛡️</div>
+                    </div>
+                    <button type="button" id="btn-mg-action" class="w-full mt-2.5 py-3 rounded-xl bg-fc-neon hover:bg-emerald-400 text-fc-bg font-extrabold text-sm uppercase tracking-wider shadow-lg cursor-pointer">
+                        🐍 ARRANCAR NA BRECHA!
+                    </button>
+                `;
+                const defBlocker = document.getElementById("mg-def-blocker");
+                let pct = 10, dir = 1;
+                const loop = () => {
+                    pct += dir * (1.75 * spd);
+                    if (pct >= 86) { pct = 86; dir = -1; }
+                    else if (pct <= 10) { pct = 10; dir = 1; }
+                    defBlocker.style.left = `${pct}%`;
+                    simTimingRaf = requestAnimationFrame(loop);
+                };
+                loop();
+                document.getElementById("btn-mg-action").onclick = () => {
+                    cancelAnimationFrame(simTimingRaf);
+                    const distFromCenter = Math.abs(pct - 48);
+                    let bonus = -15, label = "trombou no marcador";
+                    if (distFromCenter >= 24) { bonus = 25; label = "CANETA E ARRANCADA LIMPA!"; }
+                    else if (distFromCenter >= 14) { bonus = 8; label = "ganhou no corpo"; }
+                    resolveKeyMoment(opt, isDefensive, (Math.random() * 100) < Math.min(97, Math.max(12, base + bonus)), label);
+                };
+                return;
+            }
+
+            // =========================================================================
+            // [DRIBLE 3/3] FINTA DE CORPO (CORTAR PARA O LADO OPOSTO DO MARCADOR)
+            // =========================================================================
+            const defenderSide = Math.random() < 0.5 ? "ESQUERDA" : "DIREITA";
             mgArea.innerHTML = `
                 <div class="flex justify-between text-xs font-bold mb-2">
-                    <span class="text-fc-gold">⚡ Clique quando o anel branco encaixar no círculo VERDE!</span>
+                    <span class="text-fc-gold">🎭 [Drible 3/3] O marcador deu o bote na <strong class="text-red-400">${defenderSide}</strong>! Corte para o lado OPOSTO!</span>
                     <span class="text-gray-300">Base: ${base}%</span>
                 </div>
-                <div class="dribble-ring-stage">
-                    <div style="width:46px; height:46px; border-radius:999px; border:4px solid #39ff14; background:rgba(16,185,129,0.22); display:flex; align-items:center; justify-content:center; font-size:20px;">
-                        ${isDefensive ? "🛡️" : "⚡"}
-                    </div>
-                    <div id="mg-pulse-ring" style="position:absolute; width:108px; height:108px; border-radius:999px; border:3px solid #ffffff; pointer-events:none;"></div>
+                <div class="grid grid-cols-2 gap-3">
+                    <button type="button" onclick="resolveBodyFeint('ESQUERDA', '${defenderSide}', ${base})"
+                        class="py-4 rounded-xl bg-fc-surface hover:bg-fc-neon hover:text-fc-bg border border-fc-border font-extrabold text-xs sm:text-sm cursor-pointer transition">
+                        ⬅️ Cortar para ESQUERDA
+                    </button>
+                    <button type="button" onclick="resolveBodyFeint('DIREITA', '${defenderSide}', ${base})"
+                        class="py-4 rounded-xl bg-fc-surface hover:bg-fc-neon hover:text-fc-bg border border-fc-border font-extrabold text-xs sm:text-sm cursor-pointer transition">
+                        ➡️ Cortar para DIREITA
+                    </button>
                 </div>
-                <button type="button" id="btn-mg-action" class="w-full mt-2.5 py-3 rounded-xl bg-fc-neon hover:bg-emerald-400 text-fc-bg font-extrabold text-sm uppercase tracking-wider shadow-lg cursor-pointer">
-                    ⚡ EXECUTAR MOVIMENTO!
-                </button>
             `;
-
-            const ring = document.getElementById("mg-pulse-ring");
-            let radius = 108;
-            let shrinking = true;
-
-            const loop = () => {
-                radius += (shrinking ? -1.85 : 1.85) * spd;
-                if (radius <= 24) shrinking = false;
-                else if (radius >= 108) shrinking = true;
-                ring.style.width = `${radius}px`;
-                ring.style.height = `${radius}px`;
-                simTimingRaf = requestAnimationFrame(loop);
-            };
-            loop();
-
-            document.getElementById("btn-mg-action").onclick = () => {
-                cancelAnimationFrame(simTimingRaf);
-                const diff = Math.abs(radius - 46);
-                let bonus = -12;
-                let label = "movimento atrasado";
-                if (diff <= 8) {
-                    bonus = 24;
-                    label = "REFLEXO PERFEITO!";
-                } else if (diff <= 18) {
-                    bonus = 7;
-                    label = "bom tempo de bola";
-                }
-                const finalChance = Math.min(97, Math.max(10, base + bonus));
-                resolveKeyMoment(opt, isDefensive, (Math.random() * 100) < finalChance, label);
+            window.resolveBodyFeint = (chosenSide, defSide, bChance) => {
+                const dodged = chosenSide !== defSide;
+                const bonus = dodged ? 26 : -18;
+                const label = dodged ? "DEIXOU O ZAGUEIRO NO CHÃO!" : "caiu na marcação";
+                resolveKeyMoment(opt, isDefensive, (Math.random() * 100) < Math.min(97, Math.max(12, bChance + bonus)), label);
             };
         }
 
@@ -4425,82 +4772,6 @@
                             </div>
                         </div>
                         <span class="px-2.5 py-0.5 rounded bg-fc-bg border border-fc-border font-display font-extrabold text-white">${w.ovr} GER</span>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        /* ============================================================================
-           13. MERCADO DE TRANSFERÊNCIAS MUNDIAL (304 CLUBES)
-           ============================================================================ */
-        function requestTransferOffers(silent = false) {
-            const p = state.player;
-            const myClub = getCurrentClub();
-            if (state.stage === "YOUTH") {
-                if (!silent) showToast("Conclua os 3 jogos da base antes de negociar transferências!", "info");
-                return;
-            }
-
-            const eligible = CLUBS_DB.filter(c => c.id !== myClub.id && Math.abs(c.rating - p.ovr) <= 8);
-            const pool = eligible.length >= 3 ? eligible : CLUBS_DB.filter(c => c.id !== myClub.id);
-            const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, 3);
-
-            state.transferOffers = shuffled.map(c => {
-                let role = "Rotação";
-                if (p.ovr >= c.rating + 1) role = "Estrela / Titular";
-                else if (p.ovr < c.rating - 2) role = "Promessa";
-                const wage = Math.round((c.rating * 480) + (p.ovr * 240));
-                const bonus = Math.round(wage * 0.18);
-                return { clubId: c.id, role, wage, bonus };
-            });
-
-            saveCareerToStorage(false);
-            if (!silent) {
-                renderTransfersTab();
-                showToast("Novas propostas de transferência recebidas!", "success");
-            }
-        }
-
-        function renderTransfersTab() {
-            const grid = document.getElementById("transfer-offers-grid");
-            if (!state.transferOffers || state.transferOffers.length === 0) {
-                grid.innerHTML = `
-                    <div class="col-span-full bg-fc-surface/70 border border-fc-border rounded-2xl p-8 text-center space-y-2">
-                        <i class="fa-solid fa-handshake text-3xl text-gray-500"></i>
-                        <p class="text-sm font-bold text-gray-300">Nenhuma proposta aberta no momento.</p>
-                        <p class="text-xs text-gray-400">Clique em "Consultar Empresário" acima para sondar clubes interessados no seu futebol.</p>
-                    </div>
-                `;
-                return;
-            }
-
-            grid.innerHTML = state.transferOffers.map((off, idx) => {
-                const c = CLUBS_DB.find(x => x.id === off.clubId);
-                if (!c) return "";
-                return `
-                    <div class="bg-fc-surface/90 border border-fc-border hover:border-fc-gold rounded-2xl p-5 flex flex-col justify-between gap-4 transition">
-                        <div>
-                            <div class="flex items-center gap-3 mb-3">
-                                ${renderCrest(c, "w-12 h-12")}
-                                <div>
-                                    <div class="flex items-center gap-1.5">
-                                        ${renderFlag(c.countryCode, "w-4 h-3")}
-                                        <span class="text-[11px] font-bold text-fc-gold uppercase">${c.league}</span>
-                                    </div>
-                                    <h3 class="font-extrabold text-white text-base">${c.name}</h3>
-                                    <span class="text-xs text-gray-400">Força do Elenco: ${c.rating}</span>
-                                </div>
-                            </div>
-                            <div class="bg-fc-bg/70 rounded-xl p-3 space-y-1.5 text-xs">
-                                <div class="flex justify-between"><span class="text-gray-400">Papel Oferecido:</span><strong class="text-fc-neon">${off.role}</strong></div>
-                                <div class="flex justify-between"><span class="text-gray-400">Salário Semanal:</span><strong class="text-white">€ ${off.wage.toLocaleString('pt-BR')}</strong></div>
-                                <div class="flex justify-between"><span class="text-gray-400">Bônus por Gol/Assist:</span><strong class="text-fc-gold">€ ${off.bonus.toLocaleString('pt-BR')}</strong></div>
-                            </div>
-                        </div>
-                        <button onclick="acceptTransferOffer(${idx})"
-                            class="w-full py-2.5 rounded-xl bg-fc-gold hover:bg-amber-400 text-fc-bg font-extrabold text-xs uppercase tracking-wider transition cursor-pointer">
-                            Assinar Contrato
-                        </button>
                     </div>
                 `;
             }).join('');

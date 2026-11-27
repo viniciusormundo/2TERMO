@@ -273,3 +273,96 @@ SELECT * FROM LOG_EXCLUSAO_PRODUTO;
 
 DELETE FROM LOG_EXCLUSAO_PRODUTO
 WHERE ID_LOG = 1;
+
+-- COMO GERENCIAR
+SHOW TRIGGERS;
+SHOW CREATE TRIGGER NOME_TRIGGER;
+DROP TRIGGER IF EXISTS NOME_TRIGGER;
+
+
+-- 6. Criar auditoria_preco
+CREATE TABLE IF NOT EXISTS auditoria_preco (
+    id_auditoria INT AUTO_INCREMENT,
+    id_produto INT NOT NULL,
+    preco_anterior DECIMAL(10,2) NOT NULL,
+    preco_novo DECIMAL(10,2) NOT NULL,
+    alterado_em DATETIME DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT pk_id_auditoria PRIMARY KEY (id_auditoria),
+    CONSTRAINT fk_auditoria_produto FOREIGN KEY (id_produto) REFERENCES produto(id_produto)
+);
+
+-- 7. Trigger AFTER UPDATE de preço
+DELIMITER $$
+
+CREATE TRIGGER trg_produto_preco_update
+AFTER UPDATE ON produto
+FOR EACH ROW
+BEGIN
+    IF OLD.preco <> NEW.preco THEN
+        INSERT INTO auditoria_preco (id_produto, preco_anterior, preco_novo)
+        VALUES (NEW.id_produto, OLD.preco, NEW.preco);
+    END IF;
+END $$
+
+DELIMITER ;
+-- 8. Trigger BEFORE UPDATE impedindo estoque negativo
+DELIMITER $$
+
+CREATE TRIGGER trg_estoque_before_update
+BEFORE UPDATE ON estoque
+FOR EACH ROW
+BEGIN
+    IF NEW.quantidade < 0 THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'ESTOQUE NÃO PODE FICAR NEGATIVO';
+    END IF;
+END $$
+
+DELIMITER ;
+
+-- 9. Criar log_exclusao_produto
+CREATE TABLE IF NOT EXISTS log_exclusao_produto (
+    id_log INT AUTO_INCREMENT,
+    id_produto INT NOT NULL,
+    nome_produto VARCHAR(120) NOT NULL,
+    ultimo_preco DECIMAL(10,2) NOT NULL,
+    excluido_em DATETIME DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT pk_id_log PRIMARY KEY (id_log)
+);
+
+-- 10. Trigger AFTER DELETE
+DELIMITER $$
+
+CREATE TRIGGER trg_produto_after_delete
+AFTER DELETE ON produto
+FOR EACH ROW
+BEGIN
+    INSERT INTO log_exclusao_produto (id_produto, nome_produto, ultimo_preco)
+    VALUES (OLD.id_produto, OLD.nome, OLD.preco);
+END $$
+
+DELIMITER ;
+-- 11. Demonstrar operação bloqueada
+SELECT id_produto, quantidade FROM estoque WHERE id_produto = 1;
+
+UPDATE estoque SET quantidade = -5 WHERE id_produto = 1;
+
+SELECT id_produto, quantidade FROM estoque WHERE id_produto = 1;
+
+-- 12. Demonstrar histórico gerado automaticamente
+
+SELECT id_produto, nome, preco FROM produto WHERE id_produto = 1; 
+CALL ATUALIZAR_PRECO_PRODUTO(1, 9.90);           
+SELECT * FROM auditoria_preco ORDER BY id_auditoria DESC;  
+
+INSERT INTO produto (id_categoria, nome, preco, ativo)
+VALUES (1, 'Café Gelado Teste', 14.50, TRUE);
+
+SET @id_teste = LAST_INSERT_ID();
+
+SELECT * FROM produto WHERE id_produto = @id_teste;
+DELETE FROM produto WHERE id_produto = @id_teste;   
+SELECT * FROM log_exclusao_produto ORDER BY id_log DESC;  
+
+-- 13. SHOW TRIGGERS
+SHOW TRIGGERS;
