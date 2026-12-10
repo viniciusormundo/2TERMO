@@ -1,0 +1,14 @@
+[
+    {
+        "id": 1,
+        "maquina": "Fresadora",
+        "setor": "Ferramentaria",
+        "status": "Em Manutenção"
+    },
+    {
+        "id": 2,
+        "maquina": "Torno",
+        "setor": "Usinagem",
+        "status": "Produzindo"
+    }
+]
