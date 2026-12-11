@@ -1,6 +1,4 @@
-const fs = require('node:fs');
-const path = require('node:path');
-const { salvarMaquinas } = require('./aula04');
+const {salvarMaquinas} = require('./aula04');
 
 const lista = path.join(__dirname, 'maquinas.json');
 
@@ -15,8 +13,6 @@ function carregarDados() {
     return JSON.parse(texto);
 }
 
-const {carregarDados} = require("./aula01");
-
 function adicionarMaquinaComValidacao(novaMaquina) {
     const maquinas = carregarDados();
 
@@ -25,7 +21,7 @@ function adicionarMaquinaComValidacao(novaMaquina) {
     // some = Todo o array
 
     if (idJaExiste) {
-        console.error(`[Erro] Operacao cancelada: Já existe uma maquina com o ID ${novaMaquina.id}.`);
+        console.error(`[Erro] Operacao cancelada: Já existe uma maquina com o ID ${novaMaquina.id}.`)
         return false
     }
     maquinas.push(novaMaquina);
