@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Futevôlei Pro 3D - Circuito Mundial 2026</title>
+    <title>Futevôlei Pro 3D Cartoon - Circuito Mundial 2026</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Fredoka:wght@500;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
     <style>
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: #090d16;
+            font-family: 'Fredoka', 'Inter', sans-serif;
+            background-color: #0c192c;
             color: #f8fafc;
             overflow-x: hidden;
             user-select: none;
@@ -25,57 +25,60 @@
             height: 100% !important;
             touch-action: none;
         }
-        .glass-panel {
-            background: rgba(15, 23, 42, 0.88);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+        .cartoon-panel {
+            background: rgba(15, 23, 42, 0.92);
+            border: 3px solid #090d16;
+            box-shadow: 0 5px 0 #090d16;
         }
-        .btn-arcade {
-            transition: all 0.12s cubic-bezier(0.4, 0, 0.2, 1);
+        .btn-cartoon {
+            border: 2px solid #090d16;
+            box-shadow: 0 3px 0 #090d16;
+            transition: all 0.1s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        .btn-arcade:active {
-            transform: scale(0.95);
+        .btn-cartoon:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #090d16;
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col items-center justify-between p-2 sm:p-3 bg-gradient-to-b from-sky-950 via-slate-900 to-slate-950">
+<body class="min-h-screen flex flex-col items-center justify-between p-2 sm:p-3 bg-gradient-to-b from-sky-600 via-sky-800 to-slate-950">
 
-    <!-- Cabeçalho / Placar Oficial -->
-    <header class="w-full max-w-6xl flex flex-wrap items-center justify-between gap-2 mb-2 px-3 py-2 rounded-2xl glass-panel shadow-lg z-10">
+    <!-- Cabeçalho / Placar Oficial Estilo Cartoon -->
+    <header class="w-full max-w-6xl flex flex-wrap items-center justify-between gap-2 mb-2 px-3 py-2 rounded-2xl cartoon-panel z-10">
         <div class="flex items-center gap-2">
-            <span class="text-2xl">🏐</span>
+            <span class="text-2xl drop-shadow">🏐</span>
             <div>
-                <h1 class="font-sport text-lg sm:text-xl font-bold tracking-wider text-amber-400 uppercase leading-none">Futevôlei Pro 3D</h1>
-                <p class="text-[11px] text-slate-400">Circuito Mundial 2026 • Set de 18 Pontos</p>
+                <h1 class="font-sport text-lg sm:text-xl font-bold tracking-wider text-amber-400 uppercase leading-none drop-shadow-[0_2px_0_rgba(0,0,0,0.9)]">Futevôlei Toon 3D</h1>
+                <p class="text-[11px] text-sky-200">Circuito Mundial 2026 • Set de 18 Pontos</p>
             </div>
         </div>
 
         <!-- Placar ao Vivo -->
-        <div id="scoreboard" class="flex items-center gap-3 sm:gap-6 bg-slate-950/90 px-4 py-1.5 rounded-xl border border-slate-800 shadow-inner">
+        <div id="scoreboard" class="flex items-center gap-3 sm:gap-6 bg-slate-950 px-4 py-1.5 rounded-xl border-2 border-slate-700">
             <div class="text-right">
                 <div id="hud-team1-name" class="text-xs font-bold text-emerald-400 truncate max-w-[130px] sm:max-w-[200px]">SUA DUPLA</div>
-                <div class="text-[10px] text-slate-400" id="hud-p1-touches">Toques: 0/3</div>
+                <div class="text-[10px] text-slate-300" id="hud-p1-touches">Toques: 0/3</div>
             </div>
             <div class="flex items-center gap-2 font-sport text-2xl sm:text-3xl font-bold">
                 <span id="score-p1" class="text-white">0</span>
-                <span class="text-slate-600 text-lg">X</span>
+                <span class="text-amber-400 text-lg">X</span>
                 <span id="score-p2" class="text-white">0</span>
             </div>
             <div class="text-left">
                 <div id="hud-team2-name" class="text-xs font-bold text-rose-400 truncate max-w-[130px] sm:max-w-[200px]">ADVERSÁRIOS</div>
-                <div class="text-[10px] text-slate-400" id="hud-p2-touches">Toques: 0/3</div>
+                <div class="text-[10px] text-slate-300" id="hud-p2-touches">Toques: 0/3</div>
             </div>
         </div>
 
         <div class="flex items-center gap-2">
-            <button id="btn-cam" onclick="cycleCamera()" class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold border border-slate-700 text-sky-300 cursor-pointer" title="Alternar Câmera">
-                🎥 Câmera: Fundo Alto
+            <button id="btn-cam" onclick="cycleCamera()" class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-sky-300 cursor-pointer btn-cartoon" title="Alternar Câmera (C)">
+                🎥 Câmera: Quadra Completa
             </button>
-            <button id="btn-sound" onclick="toggleSound()" class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold border border-slate-700 cursor-pointer" title="Alternar Som">
+            <button id="btn-sound" onclick="toggleSound()" class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold cursor-pointer btn-cartoon" title="Alternar Som">
                 🔊 Som
             </button>
-            <button id="btn-menu" onclick="returnToMenu()" class="px-3 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-bold cursor-pointer">
-                👥 Trocar Duplas
+            <button id="btn-menu" onclick="returnToMenu()" class="px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold cursor-pointer btn-cartoon" title="Voltar ao Menu Principal (ESC)">
+                🏠 Voltar ao Menu
             </button>
         </div>
     </header>
@@ -83,42 +86,47 @@
     <!-- Arena 3D Principal -->
     <main class="relative w-full max-w-6xl flex-1 flex flex-col items-center justify-center">
         
-        <div id="threeContainer" class="relative w-full aspect-[16/9] max-h-[68vh] rounded-2xl overflow-hidden shadow-2xl border-2 border-slate-700/80 bg-sky-500">
+        <div id="threeContainer" class="relative w-full aspect-[16/9] max-h-[66vh] rounded-2xl overflow-hidden border-4 border-slate-950 shadow-[0_8px_0_#090d16] bg-sky-400">
             
-            <!-- HUD Flutuante de Callouts / Avisos do Parceiro e Golpes -->
+            <!-- HUD Flutuante de Callouts / Avisos -->
             <div id="banner-callout" class="pointer-events-none absolute top-4 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1"></div>
 
+            <!-- Botão Flutuante Rápido de Menu durante a partida -->
+            <button id="in-game-menu-btn" onclick="returnToMenu()" class="hidden absolute top-3 left-3 z-10 px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold cursor-pointer btn-cartoon">
+                ← Menu (ESC)
+            </button>
+
             <!-- Indicador de Posição / Status do Parceiro IA -->
-            <div id="partner-status-badge" class="hidden pointer-events-none absolute bottom-3 left-3 z-10 px-3 py-1.5 rounded-xl bg-slate-950/80 border border-emerald-500/40 text-[11px] text-emerald-300 font-semibold backdrop-blur-sm">
+            <div id="partner-status-badge" class="hidden pointer-events-none absolute bottom-3 left-3 z-10 px-3 py-1.5 rounded-xl bg-slate-950/90 border-2 border-emerald-400 text-[11px] text-emerald-300 font-semibold">
                 🤖 Parceiro IA: <span id="partner-ai-state" class="text-white">Cobrindo fundo</span>
             </div>
 
             <!-- Dica de Câmera com Mouse -->
-            <div class="pointer-events-none absolute bottom-3 right-3 z-10 px-2.5 py-1 rounded-lg bg-slate-950/60 text-[10px] text-slate-300 hidden sm:block">
-                Arraste o mouse na tela para ajustar o ângulo
+            <div class="pointer-events-none absolute bottom-3 right-3 z-10 px-2.5 py-1 rounded-lg bg-slate-950/75 text-[10px] text-slate-200 hidden sm:block">
+                Arraste o mouse na tela para girar a câmera • C: Trocar visão
             </div>
 
-            <!-- TELA DE SELEÇÃO DE DUPLAS (NOMES LIMPOS SEM PARÊNTESES) -->
-            <div id="menuOverlay" class="absolute inset-0 z-30 flex items-center justify-center p-3 sm:p-5 bg-slate-950/90 backdrop-blur-md overflow-y-auto">
-                <div class="w-full max-w-4xl bg-slate-900 border border-slate-700 rounded-2xl p-4 sm:p-6 shadow-2xl my-auto">
+            <!-- TELA DE SELEÇÃO DE DUPLAS -->
+            <div id="menuOverlay" class="absolute inset-0 z-30 flex items-center justify-center p-3 sm:p-5 bg-slate-950/85 backdrop-blur-sm overflow-y-auto">
+                <div class="w-full max-w-4xl bg-slate-900 border-4 border-slate-950 rounded-3xl p-4 sm:p-6 shadow-2xl my-auto">
                     <div class="text-center mb-4">
-                        <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold uppercase tracking-wider border border-amber-500/30">
-                            Circuito Mundial 2026 • Visão Fundo da Arena • 1 Jogador + Parceiro IA
+                        <span class="px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-bold uppercase tracking-wider border-2 border-slate-950">
+                            Circuito Mundial 2026 • Edição Cartoon 3D
                         </span>
                         <h2 class="font-sport text-2xl sm:text-3xl font-bold text-white mt-2">ESCOLHA AS DUPLAS DA PARTIDA</h2>
-                        <p class="text-xs sm:text-sm text-slate-400 mt-1">
-                            Controle apenas o seu atleta (<span class="text-amber-400 font-semibold">estrela dourada</span>). Seu parceiro IA cobre a quadra e levanta na rede!
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                            IA tática que lê os espaços da quadra! Posicione-se bem antes de atacar para não mandar a bola para fora.
                         </p>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                        <!-- Seleção Sua Dupla + Atleta Controlado -->
-                        <div class="bg-slate-800/80 p-3.5 rounded-xl border border-emerald-500/40 flex flex-col justify-between">
+                        <!-- Seleção Sua Dupla -->
+                        <div class="bg-slate-800 p-3.5 rounded-2xl border-2 border-emerald-400 flex flex-col justify-between">
                             <div>
                                 <label for="select-player-duo" class="block text-xs font-bold uppercase tracking-wider text-emerald-400 mb-1.5">
                                     1. Sua Dupla
                                 </label>
-                                <select id="select-player-duo" onchange="onDuoSelectChange()" class="w-full bg-slate-950 text-sm font-bold text-white border border-emerald-500/50 rounded-xl px-3 py-2.5 mb-2.5 focus:outline-none focus:border-emerald-400">
+                                <select id="select-player-duo" onchange="onDuoSelectChange()" class="w-full bg-slate-950 text-sm font-bold text-white border-2 border-emerald-500 rounded-xl px-3 py-2.5 mb-2.5 focus:outline-none">
                                     <option value="indio_felipe">Índio & Felipe</option>
                                     <option value="tavinho_gui">Tavinho & Gui</option>
                                     <option value="sandrey_michel">Sandrey & Michel</option>
@@ -127,30 +135,30 @@
                                 </select>
 
                                 <label for="select-controlled-athlete" class="block text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-1">
-                                    Qual atleta você vai controlar?
+                                    Qual atleta e lado da quadra você vai jogar?
                                 </label>
-                                <select id="select-controlled-athlete" onchange="renderDuoPreviewCards()" class="w-full bg-slate-950 text-xs font-semibold text-amber-200 border border-slate-700 rounded-lg px-3 py-2 mb-2.5">
-                                    <option value="0">Atleta 1</option>
-                                    <option value="1">Atleta 2</option>
+                                <select id="select-controlled-athlete" onchange="renderDuoPreviewCards()" class="w-full bg-slate-950 text-xs font-semibold text-amber-200 border-2 border-slate-700 rounded-lg px-3 py-2 mb-2.5">
+                                    <option value="0">Atleta 1 (Esquerda)</option>
+                                    <option value="1">Atleta 2 (Direita)</option>
                                 </select>
                             </div>
-                            <div id="player-duo-preview" class="p-2.5 rounded-lg bg-slate-950/70 border border-slate-700/80 text-xs text-slate-300"></div>
+                            <div id="player-duo-preview" class="p-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-xs text-slate-200"></div>
                         </div>
 
-                        <!-- Seleção Dupla Adversária + Dificuldade -->
-                        <div class="bg-slate-800/80 p-3.5 rounded-xl border border-rose-500/40 flex flex-col justify-between">
+                        <!-- Seleção Dupla Adversária -->
+                        <div class="bg-slate-800 p-3.5 rounded-2xl border-2 border-rose-400 flex flex-col justify-between">
                             <div>
                                 <div class="flex items-center justify-between mb-1.5">
                                     <label for="select-cpu-duo" class="text-xs font-bold uppercase tracking-wider text-rose-400">
                                         2. Dupla Adversária
                                     </label>
-                                    <select id="difficulty-select" class="bg-slate-950 text-xs text-slate-200 border border-slate-700 rounded-lg px-2 py-1">
+                                    <select id="difficulty-select" class="bg-slate-950 text-xs text-slate-200 border-2 border-slate-700 rounded-lg px-2 py-1">
                                         <option value="easy">Dificuldade: Amador</option>
                                         <option value="normal" selected>Dificuldade: Profissional</option>
                                         <option value="hard">Dificuldade: Mundial</option>
                                     </select>
                                 </div>
-                                <select id="select-cpu-duo" onchange="onDuoSelectChange()" class="w-full bg-slate-950 text-sm font-bold text-white border border-rose-500/50 rounded-xl px-3 py-2.5 mb-2.5 focus:outline-none focus:border-rose-400">
+                                <select id="select-cpu-duo" onchange="onDuoSelectChange()" class="w-full bg-slate-950 text-sm font-bold text-white border-2 border-rose-500 rounded-xl px-3 py-2.5 mb-2.5 focus:outline-none">
                                     <option value="indio_felipe">Índio & Felipe</option>
                                     <option value="tavinho_gui">Tavinho & Gui</option>
                                     <option value="sandrey_michel" selected>Sandrey & Michel</option>
@@ -158,56 +166,64 @@
                                     <option value="joaoet_neguebinha">João ET & Neguebinha</option>
                                 </select>
                             </div>
-                            <div id="cpu-duo-preview" class="p-2.5 rounded-lg bg-slate-950/70 border border-slate-700/80 text-xs text-slate-300"></div>
+                            <div id="cpu-duo-preview" class="p-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-xs text-slate-200"></div>
                         </div>
                     </div>
 
-                    <!-- Resumo dos Controles Agrupados na Mão Esquerda -->
-                    <div class="bg-slate-950/95 rounded-xl p-3 mb-4 border border-slate-800 grid grid-cols-2 sm:grid-cols-6 gap-2 text-center text-xs">
-                        <div class="p-1.5 rounded bg-slate-900 border border-slate-800">
+                    <!-- Resumo dos Controles (Movimento + Ataques 1 a 5 + Levantamento Q) -->
+                    <div class="bg-slate-950 rounded-2xl p-3 mb-4 border-2 border-slate-800 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 text-center text-xs">
+                        <div class="p-1.5 rounded-xl bg-slate-900 border border-slate-700">
                             <div class="font-bold text-amber-400">W A S D</div>
-                            <div class="text-slate-400 text-[11px]">W: Rede | S: Fundo</div>
+                            <div class="text-slate-300 text-[10px]">Mover na Quadra</div>
                         </div>
-                        <div class="p-1.5 rounded bg-slate-900 border border-slate-800">
+                        <div class="p-1.5 rounded-xl bg-slate-900 border border-slate-700">
                             <div class="font-bold text-amber-400">ESPAÇO</div>
-                            <div class="text-slate-400 text-[11px]">Pular / Sacar</div>
+                            <div class="text-slate-300 text-[10px]">Pular / Sacar</div>
                         </div>
-                        <div class="p-1.5 rounded bg-slate-900 border border-sky-500/30">
+                        <div class="p-1.5 rounded-xl bg-slate-900 border border-sky-400/50">
                             <div class="font-bold text-sky-400">Tecla Q</div>
-                            <div class="text-slate-400 text-[11px]">🛡️ Levantar (Peito/Ombro)</div>
+                            <div class="text-slate-300 text-[10px]">🛡️ Levantar</div>
                         </div>
-                        <div class="p-1.5 rounded bg-slate-900 border border-orange-500/30">
-                            <div class="font-bold text-orange-400">Tecla E</div>
-                            <div class="text-slate-400 text-[11px]">💥 Cabeçada Forte</div>
+                        <div class="p-1.5 rounded-xl bg-slate-900 border border-orange-400/50">
+                            <div class="font-bold text-orange-400">Tecla 1</div>
+                            <div class="text-slate-300 text-[10px]">💥 Cabeçada</div>
                         </div>
-                        <div class="p-1.5 rounded bg-slate-900 border border-rose-500/30">
-                            <div class="font-bold text-rose-400">Tecla R</div>
-                            <div class="text-slate-400 text-[11px]">🦈 Shark Attack (no ar)</div>
+                        <div class="p-1.5 rounded-xl bg-slate-900 border border-rose-400/50">
+                            <div class="font-bold text-rose-400">Tecla 2</div>
+                            <div class="text-slate-300 text-[10px]">🦈 Shark (no ar)</div>
                         </div>
-                        <div class="p-1.5 rounded bg-slate-900 border border-emerald-500/30">
-                            <div class="font-bold text-emerald-400">Tecla F</div>
-                            <div class="text-slate-400 text-[11px]">🎯 Pingo / Ombro</div>
+                        <div class="p-1.5 rounded-xl bg-slate-900 border border-emerald-400/50">
+                            <div class="font-bold text-emerald-400">Tecla 3</div>
+                            <div class="text-slate-300 text-[10px]">🎯 Pingo</div>
+                        </div>
+                        <div class="p-1.5 rounded-xl bg-slate-900 border border-purple-400/50">
+                            <div class="font-bold text-purple-400">Tecla 4</div>
+                            <div class="text-slate-300 text-[10px]">📐 Diag. Curta</div>
+                        </div>
+                        <div class="p-1.5 rounded-xl bg-slate-900 border border-cyan-400/50">
+                            <div class="font-bold text-cyan-400">Tecla 5</div>
+                            <div class="text-slate-300 text-[10px]">🚀 Diag. Longa</div>
                         </div>
                     </div>
 
-                    <button onclick="startMatch()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-sport font-bold text-lg sm:text-xl tracking-wide shadow-lg shadow-orange-600/30 btn-arcade cursor-pointer">
+                    <button onclick="startMatch()" class="w-full py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-sport font-bold text-lg sm:text-xl tracking-wide btn-cartoon cursor-pointer">
                         INICIAR PARTIDA 🏐
                     </button>
                 </div>
             </div>
 
             <!-- TELA DE FIM DE SET / JOGO -->
-            <div id="gameOverOverlay" class="hidden absolute inset-0 z-20 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
-                <div class="max-w-md w-full bg-slate-900 border border-amber-500/40 rounded-2xl p-6 text-center shadow-2xl">
+            <div id="gameOverOverlay" class="hidden absolute inset-0 z-20 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm">
+                <div class="max-w-md w-full bg-slate-900 border-4 border-amber-400 rounded-3xl p-6 text-center shadow-2xl">
                     <div class="text-5xl mb-2">🏆</div>
                     <h2 id="winnerTitle" class="font-sport text-3xl font-bold text-amber-400 uppercase">VITÓRIA!</h2>
-                    <p id="winnerSubtitle" class="text-slate-300 text-sm mt-1 mb-6">Placar final: 18 x 14</p>
+                    <p id="winnerSubtitle" class="text-slate-200 text-sm mt-1 mb-6">Placar final: 18 x 14</p>
                     <div class="flex gap-3">
-                        <button onclick="startMatch()" class="flex-1 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm btn-arcade cursor-pointer">
+                        <button onclick="startMatch()" class="flex-1 py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold text-sm btn-cartoon cursor-pointer">
                             Revanche
                         </button>
-                        <button onclick="returnToMenu()" class="flex-1 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm border border-slate-700 btn-arcade cursor-pointer">
-                            Mudar Duplas
+                        <button onclick="returnToMenu()" class="flex-1 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm btn-cartoon cursor-pointer">
+                            Voltar ao Menu
                         </button>
                     </div>
                 </div>
@@ -215,45 +231,53 @@
         </div>
 
         <!-- Barra de Controles Visuais (Teclado + Toque para Mobile) -->
-        <div class="w-full mt-2.5 grid grid-cols-1 lg:grid-cols-12 gap-2 items-center">
-            <!-- D-Pad 3D e Pulo (Adaptado para visão do fundo da arena: Z positivo -> Z negativo) -->
-            <div class="lg:col-span-5 flex items-center justify-center sm:justify-start gap-1.5">
-                <button id="touch-left" class="px-3.5 py-3 rounded-xl bg-slate-800 active:bg-slate-700 border border-slate-700 font-bold text-xs sm:text-sm shadow">
+        <div class="w-full mt-2.5 grid grid-cols-1 xl:grid-cols-12 gap-2 items-center">
+            <!-- D-Pad 3D e Pulo -->
+            <div class="xl:col-span-4 flex items-center justify-center sm:justify-start gap-1.5">
+                <button id="touch-left" class="px-3 py-2.5 rounded-xl bg-slate-800 active:bg-slate-700 font-bold text-xs btn-cartoon">
                     ◄ Esq (A)
                 </button>
                 <div class="flex flex-col gap-1">
-                    <button id="touch-up" class="px-4 py-1.5 rounded-lg bg-slate-800 active:bg-slate-700 border border-slate-700 font-bold text-xs shadow">
+                    <button id="touch-up" class="px-3.5 py-1 rounded-lg bg-slate-800 active:bg-slate-700 font-bold text-[11px] btn-cartoon">
                         ▲ Rede (W)
                     </button>
-                    <button id="touch-down" class="px-4 py-1.5 rounded-lg bg-slate-800 active:bg-slate-700 border border-slate-700 font-bold text-xs shadow">
+                    <button id="touch-down" class="px-3.5 py-1 rounded-lg bg-slate-800 active:bg-slate-700 font-bold text-[11px] btn-cartoon">
                         ▼ Fundo (S)
                     </button>
                 </div>
-                <button id="touch-right" class="px-3.5 py-3 rounded-xl bg-slate-800 active:bg-slate-700 border border-slate-700 font-bold text-xs sm:text-sm shadow">
+                <button id="touch-right" class="px-3 py-2.5 rounded-xl bg-slate-800 active:bg-slate-700 font-bold text-xs btn-cartoon">
                     Dir (D) ►
                 </button>
-                <button id="touch-jump" class="flex-1 sm:flex-none px-4 py-3 rounded-xl bg-amber-600/90 active:bg-amber-500 text-white border border-amber-400/40 font-bold text-xs sm:text-sm shadow">
+                <button id="touch-jump" class="flex-1 sm:flex-none px-3.5 py-2.5 rounded-xl bg-amber-400 active:bg-amber-300 text-slate-950 font-bold text-xs btn-cartoon">
                     🦘 Pular [Espaço]
                 </button>
             </div>
 
-            <!-- Botões de Golpes Específicos do Futevôlei (Q, E, R, F) -->
-            <div class="lg:col-span-7 grid grid-cols-4 gap-2">
-                <button id="touch-pass" class="py-2.5 px-2 rounded-xl bg-sky-600/30 hover:bg-sky-600/40 active:bg-sky-600/60 border border-sky-400/40 text-sky-200 font-bold text-xs sm:text-sm flex flex-col items-center justify-center btn-arcade">
+            <!-- Botões de Levantamento (Q) e Golpes de Ataque (1, 2, 3, 4, 5) -->
+            <div class="xl:col-span-8 grid grid-cols-3 sm:grid-cols-6 gap-1.5">
+                <button id="touch-pass" class="py-2 px-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-[11px] sm:text-xs flex flex-col items-center justify-center btn-cartoon">
                     <span>🛡️ Levantar [Q]</span>
-                    <span class="text-[10px] text-sky-300/80 font-normal">Peito / Ombro</span>
+                    <span class="text-[9px] text-slate-900 font-semibold">Peito / Ombro</span>
                 </button>
-                <button id="touch-porrada" class="py-2.5 px-2 rounded-xl bg-orange-600/30 hover:bg-orange-600/40 active:bg-orange-600/60 border border-orange-400/40 text-orange-200 font-bold text-xs sm:text-sm flex flex-col items-center justify-center btn-arcade">
-                    <span>💥 Cabeçada [E]</span>
-                    <span class="text-[10px] text-orange-300/80 font-normal">Ataque Forte</span>
+                <button id="touch-porrada" class="py-2 px-1.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-slate-950 font-bold text-[11px] sm:text-xs flex flex-col items-center justify-center btn-cartoon">
+                    <span>💥 Cabeça [1]</span>
+                    <span class="text-[9px] text-slate-900 font-semibold">Ataque Forte</span>
                 </button>
-                <button id="touch-shark" class="py-2.5 px-2 rounded-xl bg-rose-600/30 hover:bg-rose-600/40 active:bg-rose-600/60 border border-rose-400/40 text-rose-200 font-bold text-xs sm:text-sm flex flex-col items-center justify-center btn-arcade">
-                    <span>🦈 Shark [R]</span>
-                    <span class="text-[10px] text-rose-300/80 font-normal">Cravada no ar</span>
+                <button id="touch-shark" class="py-2 px-1.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-bold text-[11px] sm:text-xs flex flex-col items-center justify-center btn-cartoon">
+                    <span>🦈 Shark [2]</span>
+                    <span class="text-[9px] text-rose-100 font-semibold">Cravada no ar</span>
                 </button>
-                <button id="touch-pingo" class="py-2.5 px-2 rounded-xl bg-emerald-600/30 hover:bg-emerald-600/40 active:bg-emerald-600/60 border border-emerald-400/40 text-emerald-200 font-bold text-xs sm:text-sm flex flex-col items-center justify-center btn-arcade">
-                    <span>🎯 Pingo [F]</span>
-                    <span class="text-[10px] text-emerald-300/80 font-normal">Curta / Ombro</span>
+                <button id="touch-pingo" class="py-2 px-1.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold text-[11px] sm:text-xs flex flex-col items-center justify-center btn-cartoon">
+                    <span>🎯 Pingo [3]</span>
+                    <span class="text-[9px] text-slate-900 font-semibold">Curta na rede</span>
+                </button>
+                <button id="touch-diag-curta" class="py-2 px-1.5 rounded-xl bg-purple-400 hover:bg-purple-300 text-slate-950 font-bold text-[11px] sm:text-xs flex flex-col items-center justify-center btn-cartoon">
+                    <span>📐 Diag. Curta [4]</span>
+                    <span class="text-[9px] text-slate-900 font-semibold">Cruzada Fechada</span>
+                </button>
+                <button id="touch-diag-longa" class="py-2 px-1.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-[11px] sm:text-xs flex flex-col items-center justify-center btn-cartoon">
+                    <span>🚀 Diag. Longa [5]</span>
+                    <span class="text-[9px] text-slate-900 font-semibold">Cruzada Fundo</span>
                 </button>
             </div>
         </div>
@@ -262,7 +286,7 @@
     <script>
         /**
          * ============================================================================
-         * 1. ELENCO COM NOMES LIMPOS (SEM PARÊNTESES OU APELIDOS)
+         * 1. ELENCO DO CIRCUITO MUNDIAL 2026
          * ============================================================================
          */
         const WORLD_DUOS_2026 = [
@@ -270,47 +294,47 @@
                 id: 'indio_felipe',
                 name: 'Índio & Felipe',
                 tag: 'Talento, Regularidade e Controle',
-                p1: { name: 'Índio', skin: 0x8d5524, shorts: 0x8b5cf6, hair: 0x0f172a, specialty: 'Ombro e Pingo Cruzado' },
-                p2: { name: 'Felipe', skin: 0xd99b66, shorts: 0x6d28d9, hair: 0x1e293b, specialty: 'Recepção e Levantada Fina' },
+                p1: { name: 'Índio', skin: 0x9c6131, shorts: 0x9333ea, band: 0xfacc15, hair: 0x111827, specialty: 'Ombro e Pingo Cruzado' },
+                p2: { name: 'Felipe', skin: 0xe3a873, shorts: 0x7e22ce, band: 0x38bdf8, hair: 0x1e293b, specialty: 'Recepção e Levantada Fina' },
                 stats: { power: 1.07, sharkBonus: 1.11, pingoBonus: 1.12 }
             },
             {
                 id: 'tavinho_gui',
                 name: 'Tavinho & Gui',
                 tag: 'Velocidade e Explosão na Rede',
-                p1: { name: 'Tavinho', skin: 0xd49a6a, shorts: 0xf59e0b, hair: 0x1e293b, specialty: 'Shark Rápido e Pingo' },
-                p2: { name: 'Gui', skin: 0xb97a45, shorts: 0xd97706, hair: 0x0f172a, specialty: 'Cobertura e Passe Cirúrgico' },
+                p1: { name: 'Tavinho', skin: 0xd99f6c, shorts: 0xf59e0b, band: 0xef4444, hair: 0x1e293b, specialty: 'Shark Rápido e Pingo' },
+                p2: { name: 'Gui', skin: 0xc2824c, shorts: 0xea580c, band: 0xffffff, hair: 0x0f172a, specialty: 'Cobertura e Passe Cirúrgico' },
                 stats: { power: 1.09, sharkBonus: 1.15, pingoBonus: 1.10 }
             },
             {
                 id: 'sandrey_michel',
                 name: 'Sandrey & Michel',
                 tag: 'Potência Bruta e Shark Explosivo',
-                p1: { name: 'Sandrey', skin: 0x7c4a2d, shorts: 0xef4444, hair: 0x090d16, specialty: 'Shark Attack Potente' },
-                p2: { name: 'Michel', skin: 0xa56b46, shorts: 0xb91c1c, hair: 0x0f172a, specialty: 'Defesa e Levantada Alta' },
+                p1: { name: 'Sandrey', skin: 0x855032, shorts: 0xef4444, band: 0xfacc15, hair: 0x090d16, specialty: 'Shark Attack Potente' },
+                p2: { name: 'Michel', skin: 0xb0744e, shorts: 0xdc2626, band: 0x0f172a, hair: 0x0f172a, specialty: 'Defesa e Levantada Alta' },
                 stats: { power: 1.14, sharkBonus: 1.20, pingoBonus: 1.05 }
             },
             {
                 id: 'iago_beguinha',
                 name: 'Iago Porto & Beguinha',
                 tag: 'Agressividade e Volume de Jogo',
-                p1: { name: 'Iago Porto', skin: 0xc68642, shorts: 0x2563eb, hair: 0x1e293b, specialty: 'Cabeçada Forte e Diagonal' },
-                p2: { name: 'Beguinha', skin: 0x9c6238, shorts: 0x1d4ed8, hair: 0x0f172a, specialty: 'Defesa Incansável' },
+                p1: { name: 'Iago Porto', skin: 0xd1904b, shorts: 0x2563eb, band: 0x38bdf8, hair: 0x1e293b, specialty: 'Cabeçada Forte e Diagonal' },
+                p2: { name: 'Beguinha', skin: 0xa66a3f, shorts: 0x1d4ed8, band: 0xfacc15, hair: 0x0f172a, specialty: 'Defesa Incansável' },
                 stats: { power: 1.11, sharkBonus: 1.12, pingoBonus: 1.09 }
             },
             {
                 id: 'joaoet_neguebinha',
                 name: 'João ET & Neguebinha',
                 tag: 'Magia na Rede e Pingo Letal',
-                p1: { name: 'João ET', skin: 0x8d5524, shorts: 0x10b981, hair: 0x0f172a, specialty: 'Pingo de Ombro Cirúrgico' },
-                p2: { name: 'Neguebinha', skin: 0xb97a45, shorts: 0x059669, hair: 0x1e293b, specialty: 'Explosão e Passe Perfeito' },
+                p1: { name: 'João ET', skin: 0x995d2b, shorts: 0x10b981, band: 0xfacc15, hair: 0x0f172a, specialty: 'Pingo de Ombro Cirúrgico' },
+                p2: { name: 'Neguebinha', skin: 0xc4844d, shorts: 0x059669, band: 0xffffff, hair: 0x1e293b, specialty: 'Explosão e Passe Perfeito' },
                 stats: { power: 1.06, sharkBonus: 1.10, pingoBonus: 1.24 }
             }
         ];
 
         let selectedPlayerDuoId = 'joaoet_neguebinha';
         let selectedCpuDuoId = 'sandrey_michel';
-        let controlledAthleteIndex = 0; // 0 = p1 da dupla, 1 = p2 da dupla
+        let controlledAthleteIndex = 0;
 
         /**
          * ============================================================================
@@ -344,28 +368,44 @@
 
                 if (type === 'pass') {
                     osc.type = 'sine';
-                    osc.frequency.setValueAtTime(175, now);
-                    osc.frequency.exponentialRampToValueAtTime(80, now + 0.12);
+                    osc.frequency.setValueAtTime(210, now);
+                    osc.frequency.exponentialRampToValueAtTime(110, now + 0.12);
                     gain.gain.setValueAtTime(0.35, now);
                     gain.gain.exponentialRampToValueAtTime(0.01, now + 0.12);
                     osc.start(now);
                     osc.stop(now + 0.12);
-                } else if (type === 'smash') {
+                } else if (type === 'serve_kick') {
                     osc.type = 'triangle';
-                    osc.frequency.setValueAtTime(260, now);
+                    osc.frequency.setValueAtTime(160, now);
                     osc.frequency.exponentialRampToValueAtTime(42, now + 0.24);
-                    gain.gain.setValueAtTime(0.6, now);
+                    gain.gain.setValueAtTime(0.65, now);
                     gain.gain.exponentialRampToValueAtTime(0.01, now + 0.24);
                     osc.start(now);
                     osc.stop(now + 0.24);
+                } else if (type === 'smash') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(300, now);
+                    osc.frequency.exponentialRampToValueAtTime(55, now + 0.22);
+                    gain.gain.setValueAtTime(0.6, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.22);
+                    osc.start(now);
+                    osc.stop(now + 0.22);
                 } else if (type === 'pingo') {
                     osc.type = 'sine';
-                    osc.frequency.setValueAtTime(440, now);
-                    osc.frequency.exponentialRampToValueAtTime(270, now + 0.1);
+                    osc.frequency.setValueAtTime(520, now);
+                    osc.frequency.exponentialRampToValueAtTime(310, now + 0.1);
                     gain.gain.setValueAtTime(0.25, now);
                     gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
                     osc.start(now);
                     osc.stop(now + 0.1);
+                } else if (type === 'diagonal') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(360, now);
+                    osc.frequency.exponentialRampToValueAtTime(130, now + 0.18);
+                    gain.gain.setValueAtTime(0.45, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.18);
+                    osc.start(now);
+                    osc.stop(now + 0.18);
                 } else if (type === 'whistle') {
                     osc.type = 'sine';
                     osc.frequency.setValueAtTime(2850, now);
@@ -377,8 +417,8 @@
                     osc.stop(now + 0.34);
                 } else if (type === 'net') {
                     osc.type = 'sawtooth';
-                    osc.frequency.setValueAtTime(115, now);
-                    osc.frequency.linearRampToValueAtTime(55, now + 0.15);
+                    osc.frequency.setValueAtTime(130, now);
+                    osc.frequency.linearRampToValueAtTime(60, now + 0.15);
                     gain.gain.setValueAtTime(0.2, now);
                     gain.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
                     osc.start(now);
@@ -402,8 +442,8 @@
             const athleteSelect = document.getElementById('select-controlled-athlete');
             const prevIndex = athleteSelect.selectedIndex >= 0 ? athleteSelect.selectedIndex : 0;
             athleteSelect.innerHTML = `
-                <option value="0">Você controla: ${duo1.p1.name} • Parceiro IA: ${duo1.p2.name}</option>
-                <option value="1">Você controla: ${duo1.p2.name} • Parceiro IA: ${duo1.p1.name}</option>
+                <option value="0">Você: ${duo1.p1.name} (Lado Esquerdo) • Parceiro IA: ${duo1.p2.name} (Direito)</option>
+                <option value="1">Você: ${duo1.p2.name} (Lado Direito) • Parceiro IA: ${duo1.p1.name} (Esquerdo)</option>
             `;
             athleteSelect.selectedIndex = prevIndex;
             renderDuoPreviewCards();
@@ -417,1375 +457,1415 @@
 
             const humanChar = controlledAthleteIndex === 0 ? duo1.p1 : duo1.p2;
             const partnerChar = controlledAthleteIndex === 0 ? duo1.p2 : duo1.p1;
+            const sideText = controlledAthleteIndex === 0 ? 'Esquerda' : 'Direita';
+            const partnerSideText = controlledAthleteIndex === 0 ? 'Direita' : 'Esquerda';
 
             document.getElementById('player-duo-preview').innerHTML = `
                 <div class="font-bold text-emerald-400 mb-1">${duo1.tag}</div>
-                <div>★ <span class="text-amber-300 font-bold">Você:</span> ${humanChar.name} <span class="text-slate-400">- ${humanChar.specialty}</span></div>
-                <div>🤖 <span class="text-emerald-300 font-bold">Parceiro IA:</span> ${partnerChar.name} <span class="text-slate-400">- ${partnerChar.specialty}</span></div>
+                <div>★ <span class="text-amber-300 font-bold">Você (${sideText}):</span> ${humanChar.name} <span class="text-slate-400">- ${humanChar.specialty}</span></div>
+                <div>🤖 <span class="text-emerald-300 font-bold">Parceiro IA (${partnerSideText}):</span> ${partnerChar.name} <span class="text-slate-400">- ${partnerChar.specialty}</span></div>
             `;
 
             document.getElementById('cpu-duo-preview').innerHTML = `
                 <div class="font-bold text-rose-400 mb-1">${duo2.tag}</div>
-                <div>🔥 <span class="text-white font-semibold">${duo2.p1.name}:</span> <span class="text-slate-400">${duo2.p1.specialty}</span></div>
-                <div>🔥 <span class="text-white font-semibold">${duo2.p2.name}:</span> <span class="text-slate-400">${duo2.p2.specialty}</span></div>
+                <div>🔥 <span class="text-white font-semibold">${duo2.p1.name} (Esquerda):</span> <span class="text-slate-400">${duo2.p1.specialty}</span></div>
+                <div>🔥 <span class="text-white font-semibold">${duo2.p2.name} (Direita):</span> <span class="text-slate-400">${duo2.p2.specialty}</span></div>
             `;
         }
 
         /**
          * ============================================================================
-         * 4. MOTOR 3D COM THREE.JS (ARENA COM CÂMERA DO FUNDO DA QUADRA EM +Z)
-         *    - Rede posicionada em Z = 0 (largura X de -4.0 a +4.0 = 8m)
-         *    - Quadra do Jogador em Z > 0 (de 0 a +8.0m)
-         *    - Quadra Adversária em Z < 0 (de 0 a -8.0m)
-         *    - Câmera posicionada atrás do fundo da quadra do jogador (+Z) olhando para -Z
+         * 4. MOTOR 3D CARTOON / CEL-SHADED COM THREE.JS
          * ============================================================================
          */
         const container = document.getElementById('threeContainer');
         const scene = new THREE.Scene();
         scene.background = new THREE.Color(0x38bdf8);
-        scene.fog = new THREE.FogExp2(0x7dd3fc, 0.0075);
+        scene.fog = new THREE.Fog(0x7dd3fc, 42, 125);
 
-        const camera = new THREE.PerspectiveCamera(46, 16 / 9, 0.1, 300);
+        const camera = new THREE.PerspectiveCamera(50, 16 / 9, 0.1, 300);
 
         const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
         renderer.shadowMap.enabled = true;
-        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.shadowMap.type = THREE.BasicShadowMap;
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         container.appendChild(renderer.domElement);
 
-        // Dimensões oficiais proporcionais da quadra 3D (8m largura X x 16m comprimento Z)
-        const COURT_HALF_X = 4.0;  // Largura: -4m a +4m (8m total)
-        const COURT_HALF_Z = 8.0;  // Comprimento: -8m a +8m (16m total, 8m por lado)
-        const NET_HEIGHT = 2.24;   // Altura oficial masculina (2,24m)
+        const COURT_HALF_X = 4.0;
+        const COURT_HALF_Z = 8.0;
+        const NET_HEIGHT = 2.24;
         const GRAVITY_3D = -0.0155;
-        const WINNING_SCORE = 18;  // Set de 18 pontos (vai a 2)
+        const WINNING_SCORE = 18;
 
-        // Iluminação Solar Tropical
-        const hemiLight = new THREE.HemisphereLight(0xffffff, 0xfde047, 0.75);
+        function createToonGradientMap() {
+            const data = new Uint8Array([95, 185, 255]);
+            const tex = new THREE.DataTexture(data, 3, 1, THREE.LuminanceFormat);
+            tex.minFilter = THREE.NearestFilter;
+            tex.magFilter = THREE.NearestFilter;
+            tex.needsUpdate = true;
+            return tex;
+        }
+        const toonGradient = createToonGradientMap();
+        const outlineMat = new THREE.MeshBasicMaterial({ color: 0x090d16, side: THREE.BackSide });
+
+        function createCartoonMesh(geometry, colorHex, outlineScale = 1.07, mapTex = null) {
+            const matOpts = { color: colorHex, gradientMap: toonGradient };
+            if (mapTex) matOpts.map = mapTex;
+            const mat = new THREE.MeshToonMaterial(matOpts);
+            const mesh = new THREE.Mesh(geometry, mat);
+            mesh.castShadow = true;
+            mesh.receiveShadow = true;
+
+            if (outlineScale > 1.0) {
+                const outline = new THREE.Mesh(geometry, outlineMat);
+                outline.scale.set(outlineScale, outlineScale, outlineScale);
+                mesh.add(outline);
+            }
+            return mesh;
+        }
+
+        const hemiLight = new THREE.HemisphereLight(0xffffff, 0xfde047, 0.72);
         hemiLight.position.set(0, 25, 0);
         scene.add(hemiLight);
 
-        const sunLight = new THREE.DirectionalLight(0xfffbeb, 1.15);
-        sunLight.position.set(12, 22, 10);
+        const sunLight = new THREE.DirectionalLight(0xffffff, 1.15);
+        sunLight.position.set(14, 24, 12);
         sunLight.castShadow = true;
         sunLight.shadow.mapSize.width = 2048;
         sunLight.shadow.mapSize.height = 2048;
         sunLight.shadow.camera.near = 2;
         sunLight.shadow.camera.far = 65;
-        const d = 15;
+        const d = 16;
         sunLight.shadow.camera.left = -d;
         sunLight.shadow.camera.right = d;
         sunLight.shadow.camera.top = d;
         sunLight.shadow.camera.bottom = -d;
-        sunLight.shadow.bias = -0.0005;
         scene.add(sunLight);
 
-        // Textura procedural de areia dourada
-        function createSandTexture() {
+        function createCartoonSandTexture() {
             const c = document.createElement('canvas');
             c.width = 512;
             c.height = 512;
             const g = c.getContext('2d');
-            g.fillStyle = '#facc15';
+            g.fillStyle = '#fde047';
             g.fillRect(0, 0, 512, 512);
-            for (let i = 0; i < 18000; i++) {
+            g.fillStyle = '#facc15';
+            for (let i = 0; i < 65; i++) {
                 const x = Math.random() * 512;
                 const y = Math.random() * 512;
-                g.fillStyle = Math.random() > 0.5 ? 'rgba(254, 240, 138, 0.45)' : 'rgba(202, 138, 4, 0.35)';
-                g.fillRect(x, y, 2, 2);
+                const rx = 18 + Math.random() * 35;
+                const ry = 8 + Math.random() * 16;
+                g.beginPath();
+                g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+                g.fill();
+            }
+            g.fillStyle = '#eab308';
+            for (let i = 0; i < 120; i++) {
+                g.beginPath();
+                g.arc(Math.random() * 512, Math.random() * 512, 3, 0, Math.PI * 2);
+                g.fill();
             }
             const tex = new THREE.CanvasTexture(c);
             tex.wrapS = THREE.RepeatWrapping;
             tex.wrapT = THREE.RepeatWrapping;
-            tex.repeat.set(12, 12);
+            tex.repeat.set(10, 10);
             return tex;
         }
 
-        // Construção da Arena 3D (Areia, Mar ao fundo em -Z, Arquibancadas, Coqueiros, Quadra e Rede)
-        function buildArena3D() {
-            // Chão de areia amplo
-            const sandGeo = new THREE.PlaneGeometry(140, 140);
-            const sandMat = new THREE.MeshStandardMaterial({
-                map: createSandTexture(),
-                roughness: 0.92,
-                metalness: 0.02
-            });
-            const sandMesh = new THREE.Mesh(sandGeo, sandMat);
-            sandMesh.rotation.x = -Math.PI / 2;
-            sandMesh.receiveShadow = true;
-            scene.add(sandMesh);
-
-            // Mar azul no horizonte ao fundo (-Z)
-            const seaGeo = new THREE.PlaneGeometry(240, 90);
-            const seaMat = new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.25, metalness: 0.1 });
-            const seaMesh = new THREE.Mesh(seaGeo, seaMat);
-            seaMesh.rotation.x = -Math.PI / 2;
-            seaMesh.position.set(0, -0.02, -62);
-            scene.add(seaMesh);
-
-            // Espuma da onda na praia
-            const foamGeo = new THREE.PlaneGeometry(240, 2.2);
-            const foamMat = new THREE.MeshBasicMaterial({ color: 0xe0f2fe });
-            const foamMesh = new THREE.Mesh(foamGeo, foamMat);
-            foamMesh.rotation.x = -Math.PI / 2;
-            foamMesh.position.set(0, 0.01, -18);
-            scene.add(foamMesh);
-
-            // Arquibancadas nas laterais esquerda (-X) e direita (+X)
-            const standMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.7 });
-            const seatMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.5 });
-            [-1, 1].forEach(side => {
-                for (let step = 0; step < 3; step++) {
-                    const stand = new THREE.Mesh(
-                        new THREE.BoxGeometry(1.1, 0.6 + step * 0.5, 18),
-                        step % 2 === 0 ? standMat : seatMat
-                    );
-                    stand.position.set(side * (COURT_HALF_X + 3.2 + step * 1.15), (0.6 + step * 0.5) / 2, 0);
-                    stand.castShadow = true;
-                    stand.receiveShadow = true;
-                    scene.add(stand);
-                }
-            });
-
-            // Coqueiros tropicais ao redor da arena
-            const trunkMat = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.9 });
-            const leafMat = new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.6 });
-            const palmPositions = [
-                [-8.5, -10], [8.5, -10], [-8.5, 10], [8.5, 10], [-10, 0], [10, 0]
-            ];
-            palmPositions.forEach(([px, pz]) => {
-                const palmGroup = new THREE.Group();
-                const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.28, 6.2, 8), trunkMat);
-                trunk.position.y = 3.1;
-                trunk.castShadow = true;
-                palmGroup.add(trunk);
-
-                for (let a = 0; a < 6; a++) {
-                    const leaf = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.08, 0.45), leafMat);
-                    leaf.position.y = 6.1;
-                    leaf.rotation.y = (a * Math.PI) / 3;
-                    leaf.rotation.z = -0.35;
-                    leaf.translateX(1.1);
-                    leaf.castShadow = true;
-                    palmGroup.add(leaf);
-                }
-                palmGroup.position.set(px, 0, pz);
-                scene.add(palmGroup);
-            });
-
-            // Fitas Azuis da Quadra Oficial (8m largura X x 16m comprimento Z)
-            const lineMat = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.6 });
-            const lineThickness = 0.12;
-
-            // Linhas laterais (esquerda X = -4, direita X = +4)
-            const leftLine = new THREE.Mesh(new THREE.BoxGeometry(lineThickness, 0.02, COURT_HALF_Z * 2), lineMat);
-            leftLine.position.set(-COURT_HALF_X, 0.01, 0);
-            leftLine.receiveShadow = true;
-            scene.add(leftLine);
-
-            const rightLine = new THREE.Mesh(new THREE.BoxGeometry(lineThickness, 0.02, COURT_HALF_Z * 2), lineMat);
-            rightLine.position.set(COURT_HALF_X, 0.01, 0);
-            rightLine.receiveShadow = true;
-            scene.add(rightLine);
-
-            // Linhas de fundo (adversário Z = -8, jogador Z = +8)
-            const farEndLine = new THREE.Mesh(new THREE.BoxGeometry(COURT_HALF_X * 2, 0.02, lineThickness), lineMat);
-            farEndLine.position.set(0, 0.01, -COURT_HALF_Z);
-            farEndLine.receiveShadow = true;
-            scene.add(farEndLine);
-
-            const nearEndLine = new THREE.Mesh(new THREE.BoxGeometry(COURT_HALF_X * 2, 0.02, lineThickness), lineMat);
-            nearEndLine.position.set(0, 0.01, COURT_HALF_Z);
-            nearEndLine.receiveShadow = true;
-            scene.add(nearEndLine);
-
-            // Postes da Rede (X = -4.45 e X = +4.45, Z = 0)
-            const postGeo = new THREE.CylinderGeometry(0.08, 0.08, 2.65, 16);
-            const postMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.5, roughness: 0.4 });
-            const post1 = new THREE.Mesh(postGeo, postMat);
-            post1.position.set(-COURT_HALF_X - 0.45, 1.325, 0);
-            post1.castShadow = true;
-            scene.add(post1);
-
-            const post2 = new THREE.Mesh(postGeo, postMat);
-            post2.position.set(COURT_HALF_X + 0.45, 1.325, 0);
-            post2.castShadow = true;
-            scene.add(post2);
-
-            // Malha da Rede (Z = 0, estendida no eixo X)
-            const netCanvas = document.createElement('canvas');
-            netCanvas.width = 256;
-            netCanvas.height = 64;
-            const nCtx = netCanvas.getContext('2d');
-            nCtx.clearRect(0, 0, 256, 64);
-            nCtx.strokeStyle = 'rgba(15, 23, 42, 0.78)';
-            nCtx.lineWidth = 2;
-            for (let x = 0; x < 256; x += 8) {
-                nCtx.beginPath(); nCtx.moveTo(x, 0); nCtx.lineTo(x, 64); nCtx.stroke();
-            }
-            for (let y = 0; y < 64; y += 8) {
-                nCtx.beginPath(); nCtx.moveTo(0, y); nCtx.lineTo(256, y); nCtx.stroke();
-            }
-            const netTex = new THREE.CanvasTexture(netCanvas);
-            netTex.wrapS = THREE.RepeatWrapping;
-            netTex.wrapT = THREE.RepeatWrapping;
-            netTex.repeat.set(8, 2);
-
-            const netMeshGeo = new THREE.PlaneGeometry(COURT_HALF_X * 2 + 0.7, 1.0);
-            const netMeshMat = new THREE.MeshStandardMaterial({
-                map: netTex,
-                transparent: true,
-                side: THREE.DoubleSide
-            });
-            const netMesh = new THREE.Mesh(netMeshGeo, netMeshMat);
-            netMesh.position.set(0, NET_HEIGHT - 0.5, 0);
-            scene.add(netMesh);
-
-            // Fita Superior da Rede
-            const topTapeGeo = new THREE.BoxGeometry(COURT_HALF_X * 2 + 0.8, 0.1, 0.07);
-            const topTapeMat = new THREE.MeshStandardMaterial({ color: 0xffffff });
-            const topTape = new THREE.Mesh(topTapeGeo, topTapeMat);
-            topTape.position.set(0, NET_HEIGHT, 0);
-            topTape.castShadow = true;
-            scene.add(topTape);
-
-            // Antenas
-            const antGeo = new THREE.CylinderGeometry(0.025, 0.025, 0.85, 8);
-            const antMat = new THREE.MeshStandardMaterial({ color: 0xef4444 });
-            const ant1 = new THREE.Mesh(antGeo, antMat);
-            ant1.position.set(-COURT_HALF_X, NET_HEIGHT + 0.35, 0);
-            scene.add(ant1);
-            const ant2 = new THREE.Mesh(antGeo, antMat);
-            ant2.position.set(COURT_HALF_X, NET_HEIGHT + 0.35, 0);
-            scene.add(ant2);
-        }
-
-        buildArena3D();
-
-        /**
-         * ============================================================================
-         * 5. BOLA 3D, INDICADOR DE QUEDA E RASTRO DE VELOCIDADE
-         * ============================================================================
-         */
-        function createBallTexture() {
+        function createCartoonBallTexture() {
             const c = document.createElement('canvas');
             c.width = 256;
             c.height = 128;
             const g = c.getContext('2d');
             g.fillStyle = '#ffffff';
             g.fillRect(0, 0, 256, 128);
-            g.fillStyle = '#0f172a';
-            for (let i = 0; i < 6; i++) {
-                g.fillRect(i * 44, 20, 22, 28);
-                g.fillRect(i * 44 + 20, 75, 22, 28);
+            g.fillStyle = '#090d16';
+            for (let x = 0; x < 256; x += 64) {
+                g.beginPath();
+                g.arc(x + 32, 32, 16, 0, Math.PI * 2);
+                g.arc(x + 16, 96, 16, 0, Math.PI * 2);
+                g.fill();
             }
-            g.fillStyle = '#eab308';
-            g.fillRect(0, 56, 256, 14);
+            g.fillStyle = '#f59e0b';
+            g.fillRect(0, 56, 256, 16);
+            g.fillStyle = '#090d16';
+            g.fillRect(0, 54, 256, 3);
+            g.fillRect(0, 71, 256, 3);
             return new THREE.CanvasTexture(c);
         }
 
-        const ballRadius = 0.24;
-        const ballMesh = new THREE.Mesh(
-            new THREE.SphereGeometry(ballRadius, 24, 24),
-            new THREE.MeshStandardMaterial({ map: createBallTexture(), roughness: 0.45 })
-        );
-        ballMesh.castShadow = true;
-        scene.add(ballMesh);
+        const clouds = [];
 
-        // Marcador circular no chão mostrando onde a bola vai cair
-        const landingRing = new THREE.Mesh(
-            new THREE.RingGeometry(0.28, 0.45, 32),
-            new THREE.MeshBasicMaterial({ color: 0xfacc15, side: THREE.DoubleSide, transparent: true, opacity: 0.9 })
-        );
-        landingRing.rotation.x = -Math.PI / 2;
-        landingRing.position.y = 0.03;
-        scene.add(landingRing);
+        function buildArena3D() {
+            const sandGeo = new THREE.PlaneGeometry(140, 140);
+            const sandMat = new THREE.MeshToonMaterial({
+                map: createCartoonSandTexture(),
+                gradientMap: toonGradient
+            });
+            const sandMesh = new THREE.Mesh(sandGeo, sandMat);
+            sandMesh.rotation.x = -Math.PI / 2;
+            sandMesh.receiveShadow = true;
+            scene.add(sandMesh);
 
-        // Rastro 3D da bola
-        const trailMeshes = [];
-        for (let i = 0; i < 12; i++) {
-            const m = new THREE.Mesh(
-                new THREE.SphereGeometry(ballRadius * (1 - i / 14), 10, 10),
-                new THREE.MeshBasicMaterial({ color: 0xf43f5e, transparent: true, opacity: 0 })
+            const seaGeo = new THREE.PlaneGeometry(240, 90);
+            const seaMat = new THREE.MeshToonMaterial({ color: 0x06b6d4, gradientMap: toonGradient });
+            const seaMesh = new THREE.Mesh(seaGeo, seaMat);
+            seaMesh.rotation.x = -Math.PI / 2;
+            seaMesh.position.set(0, -0.02, -62);
+            scene.add(seaMesh);
+
+            const foamMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+            const foam1 = new THREE.Mesh(new THREE.PlaneGeometry(240, 2.4), foamMat);
+            foam1.rotation.x = -Math.PI / 2;
+            foam1.position.set(0, 0.01, -18);
+            scene.add(foam1);
+
+            const foam2 = new THREE.Mesh(new THREE.PlaneGeometry(240, 0.9), foamMat);
+            foam2.rotation.x = -Math.PI / 2;
+            foam2.position.set(0, 0.015, -26);
+            scene.add(foam2);
+
+            const sunSphere = new THREE.Mesh(
+                new THREE.CircleGeometry(7.5, 32),
+                new THREE.MeshBasicMaterial({ color: 0xfef08a })
             );
-            scene.add(m);
-            trailMeshes.push(m);
+            sunSphere.position.set(-22, 22, -75);
+            scene.add(sunSphere);
+
+            const cloudMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+            const cloudPositions = [
+                [-26, 17, -48], [18, 19, -52], [0, 21, -60], [-12, 15, -42], [28, 16, -45]
+            ];
+            cloudPositions.forEach(([cx, cy, cz]) => {
+                const cloudGroup = new THREE.Group();
+                const puffs = [
+                    [0, 0, 0, 2.2], [-1.8, -0.3, 0, 1.6], [1.9, -0.2, 0, 1.7], [0.6, 0.6, 0, 1.5]
+                ];
+                puffs.forEach(([px, py, pz, r]) => {
+                    const puff = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 14), cloudMat);
+                    puff.position.set(px, py, pz);
+                    cloudGroup.add(puff);
+                });
+                cloudGroup.position.set(cx, cy, cz);
+                scene.add(cloudGroup);
+                clouds.push(cloudGroup);
+            });
+
+            [-1, 1].forEach(side => {
+                for (let step = 0; step < 3; step++) {
+                    const h = 0.65 + step * 0.52;
+                    const stand = createCartoonMesh(
+                        new THREE.BoxGeometry(1.15, h, 18),
+                        step % 2 === 0 ? 0x1e293b : 0xf59e0b,
+                        1.03
+                    );
+                    stand.position.set(side * (7.2 + step * 1.18), h / 2, 0);
+                    scene.add(stand);
+                }
+            });
+
+            const palmPositions = [
+                [-10, -13], [10, -13], [-12, 11], [12, 11]
+            ];
+            palmPositions.forEach(([px, pz]) => {
+                const palm = new THREE.Group();
+                const trunk = createCartoonMesh(new THREE.CylinderGeometry(0.22, 0.34, 6.0, 8), 0x92400e, 1.08);
+                trunk.position.y = 3.0;
+                palm.add(trunk);
+
+                for (let c = 0; c < 3; c++) {
+                    const coco = createCartoonMesh(new THREE.SphereGeometry(0.24, 10, 10), 0x451a03, 1.12);
+                    coco.position.set(Math.cos(c * 2.1) * 0.28, 5.75, Math.sin(c * 2.1) * 0.28);
+                    palm.add(coco);
+                }
+
+                for (let a = 0; a < 6; a++) {
+                    const leaf = createCartoonMesh(new THREE.ConeGeometry(0.72, 2.9, 5), 0x22c55e, 1.06);
+                    leaf.position.y = 6.0;
+                    leaf.rotation.z = Math.PI / 2.5;
+                    leaf.rotation.y = (a * Math.PI) / 3;
+                    leaf.translateY(1.2);
+                    palm.add(leaf);
+                }
+                palm.position.set(px, 0, pz);
+                scene.add(palm);
+            });
+
+            const lineMat = new THREE.MeshBasicMaterial({ color: 0x090d16 });
+            const lineThickness = 0.12;
+
+            [-COURT_HALF_X, COURT_HALF_X].forEach(lx => {
+                const sideLine = new THREE.Mesh(new THREE.PlaneGeometry(lineThickness, COURT_HALF_Z * 2), lineMat);
+                sideLine.rotation.x = -Math.PI / 2;
+                sideLine.position.set(lx, 0.015, 0);
+                scene.add(sideLine);
+            });
+
+            [-COURT_HALF_Z, COURT_HALF_Z].forEach(lz => {
+                const endLine = new THREE.Mesh(new THREE.PlaneGeometry(COURT_HALF_X * 2 + lineThickness, lineThickness), lineMat);
+                endLine.rotation.x = -Math.PI / 2;
+                endLine.position.set(0, 0.015, lz);
+                scene.add(endLine);
+            });
+
+            const centerLine = new THREE.Mesh(new THREE.PlaneGeometry(COURT_HALF_X * 2, 0.06), new THREE.MeshBasicMaterial({ color: 0x1e293b }));
+            centerLine.rotation.x = -Math.PI / 2;
+            centerLine.position.set(0, 0.012, 0);
+            scene.add(centerLine);
+
+            [-COURT_HALF_X - 0.35, COURT_HALF_X + 0.35].forEach(px => {
+                const post = createCartoonMesh(new THREE.CylinderGeometry(0.08, 0.08, NET_HEIGHT + 0.3, 12), 0x1e293b, 1.15);
+                post.position.set(px, (NET_HEIGHT + 0.3) / 2, 0);
+                scene.add(post);
+            });
+
+            const netHeightBand = 1.0;
+            const netGeo = new THREE.PlaneGeometry(COURT_HALF_X * 2 + 0.6, netHeightBand, 22, 8);
+            const netMat = new THREE.MeshBasicMaterial({
+                color: 0xffffff,
+                wireframe: true,
+                transparent: true,
+                opacity: 0.85
+            });
+            const netMesh = new THREE.Mesh(netGeo, netMat);
+            netMesh.position.set(0, NET_HEIGHT - netHeightBand / 2, 0);
+            scene.add(netMesh);
+
+            const topTape = createCartoonMesh(
+                new THREE.BoxGeometry(COURT_HALF_X * 2 + 0.72, 0.12, 0.07),
+                0xfacc15,
+                1.08
+            );
+            topTape.position.set(0, NET_HEIGHT, 0);
+            scene.add(topTape);
+
+            const antennaMat = new THREE.MeshBasicMaterial({ color: 0xef4444 });
+            [-COURT_HALF_X, COURT_HALF_X].forEach(ax => {
+                const ant = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.9, 8), antennaMat);
+                ant.position.set(ax, NET_HEIGHT + 0.38, 0);
+                scene.add(ant);
+            });
         }
-        let trailHistory = [];
+
+        buildArena3D();
 
         /**
          * ============================================================================
-         * 6. CONSTRUÇÃO DOS ATLETAS 3D ARTICULADOS
+         * 5. MONTINHO DE AREIA DO SAQUE, BOLA 3D E ATLETAS CARTOON
          * ============================================================================
          */
-        function createNameLabelSprite(text, isHuman, isPartner) {
-            const c = document.createElement('canvas');
-            c.width = 360;
-            c.height = 68;
-            const g = c.getContext('2d');
-            g.font = 'bold 26px Inter, sans-serif';
-            g.textAlign = 'center';
-            g.fillStyle = 'rgba(15, 23, 42, 0.78)';
-            g.beginPath();
-            g.roundRect(10, 10, 340, 46, 14);
-            g.fill();
+        const ballRadius = 0.24;
+        const ballMesh = createCartoonMesh(
+            new THREE.SphereGeometry(ballRadius, 24, 24),
+            0xffffff,
+            1.09,
+            createCartoonBallTexture()
+        );
+        scene.add(ballMesh);
 
-            g.fillStyle = isHuman ? '#fde047' : (isPartner ? '#6ee7b7' : '#ffffff');
-            const display = isHuman ? `★ ${text}` : text;
-            g.fillText(display, 180, 42, 320);
+        const MOUND_HEIGHT = 0.22;
+        const sandMoundMesh = createCartoonMesh(
+            new THREE.ConeGeometry(0.46, MOUND_HEIGHT, 16),
+            0xeab308,
+            1.08
+        );
+        sandMoundMesh.position.set(-2.2, MOUND_HEIGHT / 2, 8.45);
+        sandMoundMesh.visible = false;
+        scene.add(sandMoundMesh);
 
-            const tex = new THREE.CanvasTexture(c);
-            const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true }));
-            sprite.scale.set(2.1, 0.42, 1);
-            return sprite;
-        }
+        const ballShadow = new THREE.Mesh(
+            new THREE.CircleGeometry(0.32, 20),
+            new THREE.MeshBasicMaterial({ color: 0x090d16, transparent: true, opacity: 0.42 })
+        );
+        ballShadow.rotation.x = -Math.PI / 2;
+        ballShadow.position.y = 0.02;
+        scene.add(ballShadow);
 
-        function buildAthleteMesh(playerData) {
-            const root = new THREE.Group();
-            const bodyPivot = new THREE.Group();
-            root.add(bodyPivot);
+        const landingRing = new THREE.Mesh(
+            new THREE.RingGeometry(0.24, 0.38, 24),
+            new THREE.MeshBasicMaterial({ color: 0xef4444, side: THREE.DoubleSide })
+        );
+        landingRing.rotation.x = -Math.PI / 2;
+        landingRing.position.y = 0.025;
+        scene.add(landingRing);
 
-            const skinMat = new THREE.MeshStandardMaterial({ color: playerData.appearance.skin, roughness: 0.65 });
-            const shortsMat = new THREE.MeshStandardMaterial({ color: playerData.appearance.shorts, roughness: 0.6 });
-            const hairMat = new THREE.MeshStandardMaterial({ color: playerData.appearance.hair, roughness: 0.8 });
+        function createAthleteMesh(charData, isControlled, isTeam1) {
+            const group = new THREE.Group();
 
-            // Calção
-            const shorts = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.28, 0.30), shortsMat);
-            shorts.position.y = 0.88;
-            shorts.castShadow = true;
-            bodyPivot.add(shorts);
+            const legGeo = new THREE.CylinderGeometry(0.095, 0.08, 0.68, 10);
+            const leftLeg = createCartoonMesh(legGeo, charData.skin, 1.12);
+            leftLeg.position.set(-0.14, 0.34, 0);
+            group.add(leftLeg);
 
-            // Tronco
-            const torso = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.56, 0.28), skinMat);
-            torso.position.y = 1.30;
-            torso.castShadow = true;
-            bodyPivot.add(torso);
+            const rightLeg = createCartoonMesh(legGeo, charData.skin, 1.12);
+            rightLeg.position.set(0.14, 0.34, 0);
+            group.add(rightLeg);
 
-            // Cabeça
-            const head = new THREE.Mesh(new THREE.SphereGeometry(0.20, 16, 16), skinMat);
-            head.position.y = 1.78;
-            head.castShadow = true;
-            bodyPivot.add(head);
+            const shorts = createCartoonMesh(new THREE.BoxGeometry(0.50, 0.34, 0.32), charData.shorts, 1.08);
+            shorts.position.set(0, 0.80, 0);
+            group.add(shorts);
 
-            // Cabelo
-            const hair = new THREE.Mesh(
-                new THREE.SphereGeometry(0.208, 16, 16, 0, Math.PI * 2, 0, Math.PI * 0.55),
-                hairMat
+            const torso = createCartoonMesh(new THREE.CylinderGeometry(0.28, 0.22, 0.54, 12), charData.skin, 1.08);
+            torso.position.set(0, 1.22, 0);
+            group.add(torso);
+
+            const armGeo = new THREE.CylinderGeometry(0.065, 0.055, 0.44, 8);
+            const leftArm = createCartoonMesh(armGeo, charData.skin, 1.12);
+            leftArm.position.set(-0.32, 1.22, 0);
+            leftArm.rotation.z = 0.22;
+            group.add(leftArm);
+
+            const rightArm = createCartoonMesh(armGeo, charData.skin, 1.12);
+            rightArm.position.set(0.32, 1.22, 0);
+            rightArm.rotation.z = -0.22;
+            group.add(rightArm);
+
+            const head = createCartoonMesh(new THREE.SphereGeometry(0.23, 18, 18), charData.skin, 1.08);
+            head.position.set(0, 1.72, 0);
+            group.add(head);
+
+            const eyeWhiteMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+            const pupilMat = new THREE.MeshBasicMaterial({ color: 0x090d16 });
+            [-0.075, 0.075].forEach(ex => {
+                const eye = new THREE.Mesh(new THREE.SphereGeometry(0.042, 10, 10), eyeWhiteMat);
+                eye.position.set(ex, 1.74, 0.205);
+                group.add(eye);
+
+                const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.022, 8, 8), pupilMat);
+                pupil.position.set(ex, 1.74, 0.238);
+                group.add(pupil);
+            });
+
+            const headband = createCartoonMesh(
+                new THREE.CylinderGeometry(0.236, 0.236, 0.075, 16),
+                charData.band || 0xfacc15,
+                1.06
             );
-            hair.position.y = 1.80;
-            bodyPivot.add(hair);
+            headband.position.set(0, 1.80, 0);
+            group.add(headband);
 
-            // Pernas articuladas
-            const leftLegPivot = new THREE.Group();
-            leftLegPivot.position.set(-0.13, 0.82, 0);
-            const leftLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.065, 0.80, 10), skinMat);
-            leftLeg.position.y = -0.40;
-            leftLeg.castShadow = true;
-            leftLegPivot.add(leftLeg);
-            bodyPivot.add(leftLegPivot);
+            const hair = createCartoonMesh(
+                new THREE.SphereGeometry(0.238, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.48),
+                charData.hair,
+                1.07
+            );
+            hair.position.set(0, 1.76, -0.01);
+            group.add(hair);
 
-            const rightLegPivot = new THREE.Group();
-            rightLegPivot.position.set(0.13, 0.82, 0);
-            const rightLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.065, 0.80, 10), skinMat);
-            rightLeg.position.y = -0.40;
-            rightLeg.castShadow = true;
-            rightLegPivot.add(rightLeg);
-            bodyPivot.add(rightLegPivot);
+            const ringColor = isControlled ? 0xfacc15 : (isTeam1 ? 0x10b981 : 0xf43f5e);
+            const baseRing = new THREE.Mesh(
+                new THREE.RingGeometry(0.35, 0.49, 24),
+                new THREE.MeshBasicMaterial({ color: ringColor, side: THREE.DoubleSide })
+            );
+            baseRing.rotation.x = -Math.PI / 2;
+            baseRing.position.y = 0.025;
+            group.add(baseRing);
 
-            // Braços articulados
-            const leftArmPivot = new THREE.Group();
-            leftArmPivot.position.set(-0.30, 1.50, 0);
-            const leftArm = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.05, 0.62, 10), skinMat);
-            leftArm.position.y = -0.28;
-            leftArm.rotation.z = -0.35;
-            leftArm.castShadow = true;
-            leftArmPivot.add(leftArm);
-            bodyPivot.add(leftArmPivot);
-
-            const rightArmPivot = new THREE.Group();
-            rightArmPivot.position.set(0.30, 1.50, 0);
-            const rightArm = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.05, 0.62, 10), skinMat);
-            rightArm.position.y = -0.28;
-            rightArm.rotation.z = 0.35;
-            rightArm.castShadow = true;
-            rightArmPivot.add(rightArm);
-            bodyPivot.add(rightArmPivot);
-
-            // Nome flutuante limpo
-            const label = createNameLabelSprite(playerData.name, playerData.isHuman, playerData.id === 't1_partner');
-            label.position.set(0, 2.28, 0);
-            root.add(label);
-
-            // Indicador dourado se for o jogador controlado
-            let marker = null;
-            if (playerData.isHuman) {
-                marker = new THREE.Mesh(
-                    new THREE.ConeGeometry(0.14, 0.28, 4),
-                    new THREE.MeshBasicMaterial({ color: 0xfacc15 })
-                );
-                marker.rotation.x = Math.PI;
-                marker.position.set(0, 2.58, 0);
-                root.add(marker);
+            let starMarker = null;
+            if (isControlled) {
+                starMarker = createCartoonMesh(new THREE.OctahedronGeometry(0.18, 0), 0xfacc15, 1.18);
+                starMarker.position.set(0, 2.28, 0);
+                group.add(starMarker);
             }
 
-            scene.add(root);
-            return {
-                root,
-                bodyPivot,
-                leftLegPivot,
-                rightLegPivot,
-                leftArmPivot,
-                rightArmPivot,
-                marker
-            };
+            scene.add(group);
+            return { group, leftLeg, rightLeg, leftArm, rightArm, starMarker };
         }
 
         /**
          * ============================================================================
-         * 7. ESTADO DO JOGO, FÍSICA 3D E CONTROLE DE CÂMERA DO FUNDO DA ARENA
+         * 6. ESTADO DA PARTIDA E PREDIÇÃO FÍSICA DE TRAJETÓRIA
          * ============================================================================
          */
         let gameState = 'MENU';
-        let score = { p1: 0, p2: 0 };
-        let touches = { team1: 0, team2: 0 };
-        let lastTouchPlayerId = null;
+        let scoreP1 = 0;
+        let scoreP2 = 0;
         let servingTeam = 1;
-        let stateTimer = 0;
-        let screenShake = 0;
-        let cameraMode = 'BACK_HIGH';
+        let lastTouchTeam = 0;
+        let lastTouchPlayerIdx = -1;
+        let teamTouches = 0;
+        let pointPauseTimer = 0;
 
-        const keys = {
-            left: false,
-            right: false,
-            up: false,
-            down: false,
-            jump: false,
-            pass: false,
-            shark: false,
-            porrada: false,
-            pingo: false
-        };
-
-        const ballState = {
-            x: 0,
-            y: 2,
-            z: 4,
-            vx: 0,
-            vy: 0,
-            vz: 0,
-            attackType: 'normal',
-            predictedLanding: { x: 0, z: 4, t: 0 }
-        };
-
+        let activeDuo1 = WORLD_DUOS_2026[4];
+        let activeDuo2 = WORLD_DUOS_2026[2];
         let players = [];
-        let particles3D = [];
+
+        const ball = {
+            x: 0, y: 1.5, z: 6.5,
+            vx: 0, vy: 0, vz: 0
+        };
+
+        // Calcula o ponto exato de pouso e onde a bola estará na altura ideal de contato (y ~ 1.45m)
+        function getBallTrajectoryInfo() {
+            let px = ball.x, py = ball.y, pz = ball.z;
+            let pvx = ball.vx, pvy = ball.vy, pvz = ball.vz;
+            let interceptX = px, interceptZ = pz, interceptFound = false;
+
+            for (let i = 0; i < 160; i++) {
+                px += pvx;
+                py += pvy;
+                pz += pvz;
+                pvy += GRAVITY_3D;
+
+                if (!interceptFound && pvy < 0 && py <= 1.75 && py >= 0.65) {
+                    interceptX = px;
+                    interceptZ = pz;
+                    interceptFound = true;
+                }
+                if (py <= ballRadius) break;
+            }
+            if (!interceptFound) {
+                interceptX = px;
+                interceptZ = pz;
+            }
+            return { landX: px, landZ: pz, interceptX, interceptZ };
+        }
+
+        const CAMERA_MODES = [
+            { name: 'Quadra Completa', pos: new THREE.Vector3(0, 10.6, 17.8), look: new THREE.Vector3(0, 0.9, -0.4) },
+            { name: 'Fundo Alto',      pos: new THREE.Vector3(0, 7.8, 15.6),  look: new THREE.Vector3(0, 1.2, -1.2) },
+            { name: 'Lateral Quadra',  pos: new THREE.Vector3(14.5, 6.8, 0.0), look: new THREE.Vector3(0, 1.2, 0.0) }
+        ];
+        let currentCamIdx = 0;
+        let camYawOffset = 0;
+        let camPitchOffset = 0;
+        let isDraggingCam = false;
+        let lastPointerX = 0;
+        let lastPointerY = 0;
 
         function cycleCamera() {
-            cameraMode = cameraMode === 'BACK_HIGH' ? 'BACK_LOW' : 'BACK_HIGH';
-            document.getElementById('btn-cam').innerText =
-                cameraMode === 'BACK_HIGH' ? '🎥 Câmera: Fundo Alto' : '🎥 Câmera: Fundo Baixo';
+            currentCamIdx = (currentCamIdx + 1) % CAMERA_MODES.length;
+            camYawOffset = 0;
+            camPitchOffset = 0;
+            document.getElementById('btn-cam').innerText = `🎥 Câmera: ${CAMERA_MODES[currentCamIdx].name}`;
         }
 
-        // Rotação manual sutil com o mouse
-        let camYawOffset = 0;
-        let isDraggingCam = false;
-        let prevMouseX = 0;
-
-        renderer.domElement.addEventListener('mousedown', (e) => {
+        container.addEventListener('pointerdown', (e) => {
+            if (gameState === 'MENU') return;
             isDraggingCam = true;
-            prevMouseX = e.clientX;
+            lastPointerX = e.clientX;
+            lastPointerY = e.clientY;
         });
-        window.addEventListener('mouseup', () => { isDraggingCam = false; });
-        window.addEventListener('mousemove', (e) => {
+        window.addEventListener('pointermove', (e) => {
             if (!isDraggingCam) return;
-            const deltaX = e.clientX - prevMouseX;
-            prevMouseX = e.clientX;
-            camYawOffset = Math.max(-0.45, Math.min(0.45, camYawOffset + deltaX * 0.004));
+            const dx = e.clientX - lastPointerX;
+            const dy = e.clientY - lastPointerY;
+            lastPointerX = e.clientX;
+            lastPointerY = e.clientY;
+            camYawOffset = Math.max(-0.65, Math.min(0.65, camYawOffset - dx * 0.004));
+            camPitchOffset = Math.max(-0.35, Math.min(0.45, camPitchOffset + dy * 0.004));
         });
+        window.addEventListener('pointerup', () => { isDraggingCam = false; });
 
-        function showBannerCallout(text, colorClass = 'text-amber-300 border-amber-400/50') {
-            const container = document.getElementById('banner-callout');
-            const el = document.createElement('div');
-            el.className = `px-4 py-1 rounded-full bg-slate-950/85 border font-sport font-bold text-sm sm:text-base tracking-wide shadow-lg transition-all duration-300 ${colorClass}`;
-            el.innerText = text;
-            container.appendChild(el);
+        function showCallout(text, colorClass = 'text-amber-300 border-amber-400') {
+            const containerEl = document.getElementById('banner-callout');
+            const badge = document.createElement('div');
+            badge.className = `px-4 py-1.5 rounded-full bg-slate-950 border-2 ${colorClass} font-sport font-bold text-xs sm:text-sm tracking-wide shadow-[0_3px_0_#090d16] transition-all duration-300`;
+            badge.innerText = text;
+            containerEl.innerHTML = '';
+            containerEl.appendChild(badge);
             setTimeout(() => {
-                el.style.opacity = '0';
-                el.style.transform = 'translateY(-10px)';
-                setTimeout(() => el.remove(), 300);
-            }, 1350);
+                if (badge.parentNode) badge.style.opacity = '0';
+            }, 1450);
+            setTimeout(() => {
+                if (badge.parentNode) badge.remove();
+            }, 1800);
         }
 
-        function spawnSandParticles3D(x, y, z, colorHex, count = 14) {
-            const geo = new THREE.SphereGeometry(0.06, 6, 6);
-            const mat = new THREE.MeshBasicMaterial({ color: colorHex });
-            for (let i = 0; i < count; i++) {
-                const m = new THREE.Mesh(geo, mat);
-                m.position.set(x, y, z);
-                scene.add(m);
-                particles3D.push({
-                    mesh: m,
-                    vx: (Math.random() - 0.5) * 0.22,
-                    vy: Math.random() * 0.18 + 0.05,
-                    vz: (Math.random() - 0.5) * 0.22,
-                    life: 28
-                });
-            }
+        function updateHUD() {
+            document.getElementById('score-p1').innerText = scoreP1;
+            document.getElementById('score-p2').innerText = scoreP2;
+            const t1 = lastTouchTeam === 1 ? teamTouches : 0;
+            const t2 = lastTouchTeam === 2 ? teamTouches : 0;
+            document.getElementById('hud-p1-touches').innerText = `Toques: ${t1}/3`;
+            document.getElementById('hud-p2-touches').innerText = `Toques: ${t2}/3`;
         }
 
-        function createPlayers() {
-            players.forEach(p => {
-                if (p.rig && p.rig.root) scene.remove(p.rig.root);
-            });
+        function clearPlayers() {
+            players.forEach(p => scene.remove(p.meshData.group));
+            players = [];
+        }
 
-            const duo1 = WORLD_DUOS_2026.find(d => d.id === selectedPlayerDuoId) || WORLD_DUOS_2026[0];
-            const duo2 = WORLD_DUOS_2026.find(d => d.id === selectedCpuDuoId) || WORLD_DUOS_2026[1];
-            const humanData = controlledAthleteIndex === 0 ? duo1.p1 : duo1.p2;
-            const partnerData = controlledAthleteIndex === 0 ? duo1.p2 : duo1.p1;
+        function setupPlayers() {
+            clearPlayers();
+            const isLeftSide = (controlledAthleteIndex === 0);
+            const humanChar = isLeftSide ? activeDuo1.p1 : activeDuo1.p2;
+            const partnerChar = isLeftSide ? activeDuo1.p2 : activeDuo1.p1;
 
-            document.getElementById('hud-team1-name').innerText = duo1.name.toUpperCase();
-            document.getElementById('hud-team2-name').innerText = duo2.name.toUpperCase();
+            const humanHomeX = isLeftSide ? -2.1 : 2.1;
+            const partnerHomeX = isLeftSide ? 2.1 : -2.1;
 
-            const specs = [
-                // TIME 1 (Lado Próximo à Câmera: Z > 0) - VOCÊ
-                {
-                    id: 't1_human',
-                    team: 1,
-                    isHuman: true,
-                    role: 'attacker',
-                    name: humanData.name,
-                    appearance: humanData,
-                    stats: duo1.stats,
-                    x: -1.4, y: 0, z: 3.2,
-                    vx: 0, vy: 0, vz: 0,
-                    onGround: true,
-                    actionAnim: null,
-                    actionTimer: 0,
-                    cooldown: 0
-                },
-                // TIME 1 - PARCEIRO IA TÁTICO
-                {
-                    id: 't1_partner',
-                    team: 1,
-                    isHuman: false,
-                    role: 'partner',
-                    name: partnerData.name,
-                    appearance: partnerData,
-                    stats: duo1.stats,
-                    x: 1.5, y: 0, z: 5.5,
-                    vx: 0, vy: 0, vz: 0,
-                    onGround: true,
-                    actionAnim: null,
-                    actionTimer: 0,
-                    cooldown: 0
-                },
-                // TIME 2 (Lado Fundo da Arena: Z < 0) - ADVERSÁRIO 1
-                {
-                    id: 't2_attacker',
-                    team: 2,
-                    isHuman: false,
-                    role: 'attacker',
-                    name: duo2.p1.name,
-                    appearance: duo2.p1,
-                    stats: duo2.stats,
-                    x: 1.4, y: 0, z: -3.2,
-                    vx: 0, vy: 0, vz: 0,
-                    onGround: true,
-                    actionAnim: null,
-                    actionTimer: 0,
-                    cooldown: 0
-                },
-                // TIME 2 - ADVERSÁRIO 2
-                {
-                    id: 't2_defender',
-                    team: 2,
-                    isHuman: false,
-                    role: 'defender',
-                    name: duo2.p2.name,
-                    appearance: duo2.p2,
-                    stats: duo2.stats,
-                    x: -1.5, y: 0, z: -5.5,
-                    vx: 0, vy: 0, vz: 0,
-                    onGround: true,
-                    actionAnim: null,
-                    actionTimer: 0,
-                    cooldown: 0
-                }
+            const configs = [
+                { team: 1, isHuman: true,  char: humanChar,     duo: activeDuo1, homeX: humanHomeX,   homeZ: 4.6 },
+                { team: 1, isHuman: false, char: partnerChar,   duo: activeDuo1, homeX: partnerHomeX, homeZ: 4.2 },
+                { team: 2, isHuman: false, char: activeDuo2.p1, duo: activeDuo2, homeX: -2.0,         homeZ: -4.4 },
+                { team: 2, isHuman: false, char: activeDuo2.p2, duo: activeDuo2, homeX: 2.0,          homeZ: -4.4 }
             ];
 
-            players = specs.map(p => ({
-                ...p,
-                rig: buildAthleteMesh(p)
-            }));
+            configs.forEach((cfg, idx) => {
+                const meshData = createAthleteMesh(cfg.char, cfg.isHuman, cfg.team === 1);
+                meshData.group.position.set(cfg.homeX, 0, cfg.homeZ);
+                if (cfg.team === 1) meshData.group.rotation.y = Math.PI;
+
+                players.push({
+                    idx,
+                    team: cfg.team,
+                    isHuman: cfg.isHuman,
+                    char: cfg.char,
+                    duo: cfg.duo,
+                    x: cfg.homeX,
+                    y: 0,
+                    z: cfg.homeZ,
+                    vy: 0,
+                    prevX: cfg.homeX,
+                    prevZ: cfg.homeZ,
+                    moveSpeedFrame: 0,
+                    homeX: cfg.homeX,
+                    homeZ: cfg.homeZ,
+                    animTimer: 0,
+                    actionTilt: 0,
+                    kickTimer: 0,
+                    meshData
+                });
+            });
+        }
+
+        function resetPositionsForServe() {
+            teamTouches = 0;
+            lastTouchTeam = 0;
+            lastTouchPlayerIdx = -1;
+            updateHUD();
+
+            const isLeftSide = (controlledAthleteIndex === 0);
+            const humanSideX = isLeftSide ? -2.2 : 2.2;
+            const partnerSideX = isLeftSide ? 2.0 : -2.0;
+
+            players[0].x = humanSideX;   players[0].z = 5.2;  players[0].y = 0; players[0].vy = 0;
+            players[1].x = partnerSideX; players[1].z = 4.2;  players[1].y = 0; players[1].vy = 0;
+            players[2].x = -2.0;         players[2].z = -4.5; players[2].y = 0; players[2].vy = 0;
+            players[3].x = 2.0;          players[3].z = -4.5; players[3].y = 0; players[3].vy = 0;
+
+            if (servingTeam === 1) {
+                const moundX = humanSideX;
+                const moundZ = 8.45;
+                sandMoundMesh.position.set(moundX, MOUND_HEIGHT / 2, moundZ);
+                sandMoundMesh.visible = true;
+
+                players[0].x = moundX;
+                players[0].z = moundZ + 0.62;
+                players[0].animTimer = 0;
+
+                ball.x = moundX;
+                ball.y = MOUND_HEIGHT + ballRadius - 0.03;
+                ball.z = moundZ;
+                ball.vx = 0; ball.vy = 0; ball.vz = 0;
+
+                gameState = 'SERVE';
+                const ladoLabel = isLeftSide ? 'ESQUERDA' : 'DIREITA';
+                showCallout(`🏐 SAQUE NA ${ladoLabel}! Mire com A/D e aperte ESPAÇO`, 'text-emerald-300 border-emerald-400');
+            } else {
+                // Alterna entre sacador da esquerda (-2.2) e da direita (+2.2) para variar o saque do bot
+                const cpuServerIdx = (scoreP2 % 2 === 0) ? 2 : 3;
+                const moundX = cpuServerIdx === 2 ? -2.2 : 2.2;
+                const moundZ = -8.45;
+                sandMoundMesh.position.set(moundX, MOUND_HEIGHT / 2, moundZ);
+                sandMoundMesh.visible = true;
+
+                players[cpuServerIdx].x = moundX;
+                players[cpuServerIdx].z = moundZ - 0.62;
+                players[cpuServerIdx].animTimer = 0;
+
+                ball.x = moundX;
+                ball.y = MOUND_HEIGHT + ballRadius - 0.03;
+                ball.z = moundZ;
+                ball.vx = 0; ball.vy = 0; ball.vz = 0;
+
+                gameState = 'SERVE';
+                showCallout(`🏐 SAQUE NO MONTINHO DE ${players[cpuServerIdx].char.name.toUpperCase()}`, 'text-rose-300 border-rose-400');
+                setTimeout(() => {
+                    if (gameState === 'SERVE' && servingTeam === 2) {
+                        executeServe(players[cpuServerIdx]);
+                    }
+                }, 1150);
+            }
         }
 
         function startMatch() {
             initAudio();
-            onDuoSelectChange();
-            score = { p1: 0, p2: 0 };
+            activeDuo1 = WORLD_DUOS_2026.find(d => d.id === selectedPlayerDuoId) || WORLD_DUOS_2026[0];
+            activeDuo2 = WORLD_DUOS_2026.find(d => d.id === selectedCpuDuoId) || WORLD_DUOS_2026[1];
+
+            scoreP1 = 0;
+            scoreP2 = 0;
             servingTeam = 1;
-            updateScoreHUD();
-            createPlayers();
+
+            document.getElementById('hud-team1-name').innerText = activeDuo1.name.toUpperCase();
+            document.getElementById('hud-team2-name').innerText = activeDuo2.name.toUpperCase();
+
             document.getElementById('menuOverlay').classList.add('hidden');
             document.getElementById('gameOverOverlay').classList.add('hidden');
             document.getElementById('partner-status-badge').classList.remove('hidden');
-            prepareServe(1);
+            document.getElementById('in-game-menu-btn').classList.remove('hidden');
+
+            setupPlayers();
+            resetPositionsForServe();
+            playSound('whistle');
         }
 
         function returnToMenu() {
             gameState = 'MENU';
-            onDuoSelectChange();
+            sandMoundMesh.visible = false;
             document.getElementById('menuOverlay').classList.remove('hidden');
             document.getElementById('gameOverOverlay').classList.add('hidden');
             document.getElementById('partner-status-badge').classList.add('hidden');
+            document.getElementById('in-game-menu-btn').classList.add('hidden');
+            document.getElementById('banner-callout').innerHTML = '';
         }
 
-        function prepareServe(team) {
-            gameState = 'SERVE';
-            servingTeam = team;
-            touches = { team1: 0, team2: 0 };
-            lastTouchPlayerId = null;
-            trailHistory = [];
-            ballState.attackType = 'normal';
-            updateTouchesHUD();
+        /**
+         * ============================================================================
+         * 7. MECÂNICA DOS GOLPES COM ERROS REALISTAS (FORA / REDE SOB PRESSÃO)
+         * ============================================================================
+         */
+        function getDifficultyParams() {
+            const diff = document.getElementById('difficulty-select').value;
+            if (diff === 'easy') {
+                return {
+                    speed: 0.082,
+                    baseErrorRate: 0.17,   // Erra 17% das bolas difíceis
+                    sharkChance: 0.25,
+                    smartAimWeight: 0.45
+                };
+            }
+            if (diff === 'hard') {
+                return {
+                    speed: 0.132,
+                    baseErrorRate: 0.045,  // Nível Mundial: muito preciso, só erra em defesas no limite
+                    sharkChance: 0.78,
+                    smartAimWeight: 0.94
+                };
+            }
+            return {
+                speed: 0.108,
+                baseErrorRate: 0.095,      // Nível Profissional: desafiador e realista
+                sharkChance: 0.55,
+                smartAimWeight: 0.75
+            };
+        }
 
-            players[0].x = -1.4; players[0].z = 3.2; players[0].y = 0; players[0].vx = 0; players[0].vy = 0; players[0].vz = 0;
-            players[1].x = 1.5;  players[1].z = 5.5; players[1].y = 0; players[1].vx = 0; players[1].vy = 0; players[1].vz = 0;
-            players[2].x = 1.4;  players[2].z = -3.2; players[2].y = 0; players[2].vx = 0; players[2].vy = 0; players[2].vz = 0;
-            players[3].x = -1.5; players[3].z = -5.5; players[3].y = 0; players[3].vx = 0; players[3].vy = 0; players[3].vz = 0;
+        function executeServe(player) {
+            const isTeam1 = player.team === 1;
+            const dirZ = isTeam1 ? -1 : 1;
+            const diffParams = getDifficultyParams();
 
-            if (team === 1) {
-                players[0].x = 0;
-                players[0].z = 6.8;
-                players[1].x = 1.3;
-                players[1].z = 3.0;
-                ballState.x = players[0].x;
-                ballState.y = 2.0;
-                ballState.z = players[0].z - 0.55;
-                ballState.vx = 0; ballState.vy = 0; ballState.vz = 0;
-                showBannerCallout('🏐 SEU SAQUE! Aperte E (Cabeçada Forte), F (Pingo) ou Q', 'text-amber-300 border-amber-400/50');
+            let aimX = 0;
+            let targetZ = dirZ * 5.4;
+
+            if (isTeam1) {
+                if (keys['a'] || keys['arrowleft']) aimX = -3.1;
+                else if (keys['d'] || keys['arrowright']) aimX = 3.1;
+                else aimX = -player.x * 0.65;
+                targetZ = dirZ * (5.0 + Math.random() * 1.6);
             } else {
-                players[3].x = 0;
-                players[3].z = -6.8;
-                ballState.x = players[3].x;
-                ballState.y = 2.0;
-                ballState.z = players[3].z + 0.55;
-                ballState.vx = 0; ballState.vy = 0; ballState.vz = 0;
-                stateTimer = 70;
-                showBannerCallout('⚠️ SAQUE ADVERSÁRIO', 'text-rose-300 border-rose-400/50');
+                // Bot saca mirando no espaço mais distante entre você e seu parceiro!
+                const pHuman = players[0];
+                const pPartner = players[1];
+                const midX = (pHuman.x + pPartner.x) * 0.5;
+                // Escolhe a lateral mais desprotegida ou o meio entre os dois
+                const candidates = [-3.2, 3.2, midX];
+                aimX = candidates.reduce((best, c) => {
+                    const minDistBest = Math.min(Math.abs(best - pHuman.x), Math.abs(best - pPartner.x));
+                    const minDistC = Math.min(Math.abs(c - pHuman.x), Math.abs(c - pPartner.x));
+                    return minDistC > minDistBest ? c : best;
+                }, candidates[0]);
+
+                // Pequena chance do bot arriscar saque viagem e errar fora
+                if (Math.random() < diffParams.baseErrorRate * 0.45) {
+                    aimX += (aimX >= 0 ? 1.15 : -1.15);
+                    targetZ = dirZ * 8.45;
+                } else {
+                    targetZ = dirZ * (5.6 + Math.random() * 1.8);
+                }
             }
-            playSound('whistle');
+
+            const flightFrames = isTeam1 ? 62 : (58 - (diffParams.speed * 40));
+
+            ball.vx = (aimX - ball.x) / flightFrames;
+            ball.vz = (targetZ - ball.z) / flightFrames;
+            ball.vy = (0.24 - ball.y - 0.5 * GRAVITY_3D * flightFrames * flightFrames) / flightFrames;
+
+            player.kickTimer = 18;
+            player.actionTilt = -0.35;
+            if (isTeam1) player.z = 7.7;
+            else player.z = -7.7;
+
+            setTimeout(() => {
+                if (gameState === 'PLAYING') sandMoundMesh.visible = false;
+            }, 450);
+
+            lastTouchTeam = player.team;
+            lastTouchPlayerIdx = player.idx;
+            teamTouches = 1;
+            gameState = 'PLAYING';
+            updateHUD();
+            playSound('serve_kick');
+            showCallout(`👟 SAQUE DO MONTINHO DE ${player.char.name.toUpperCase()}!`, 'text-amber-300 border-amber-400');
         }
 
-        /**
-         * ============================================================================
-         * 8. PREDIÇÃO DE QUEDA DA BOLA EM 3D
-         * ============================================================================
-         */
-        function computeBallLanding() {
-            let sx = ballState.x;
-            let sy = ballState.y;
-            let sz = ballState.z;
-            let svx = ballState.vx;
-            let svy = ballState.vy;
-            let svz = ballState.vz;
-            let t = 0;
+        function triggerPlayerAction(moveType) {
+            if (gameState === 'MENU' || gameState === 'GAMEOVER' || gameState === 'POINT_PAUSE') return;
 
-            while (sy > ballRadius && t < 240) {
-                svy += GRAVITY_3D;
-                sx += svx;
-                sy += svy;
-                sz += svz;
-                t++;
-            }
-            ballState.predictedLanding = { x: sx, z: sz, t };
-            landingRing.position.set(sx, 0.03, sz);
-        }
-
-        /**
-         * ============================================================================
-         * 9. EXECUÇÃO DOS GOLPES EM 3D (SHARK, CABEÇADA FORTE, PINGO, PEITO/OMBRO)
-         *    - Time 1 ataca em direção a -Z (dirZ = -1)
-         *    - Time 2 ataca em direção a +Z (dirZ = +1)
-         * ============================================================================
-         */
-        function executeHit3D(player, moveType) {
-            const dirZ = player.team === 1 ? -1 : 1;
-            const powerMult = player.stats ? player.stats.power : 1.0;
-            const partner = players.find(p => p.team === player.team && p.id !== player.id);
-
-            const teamKey = player.team === 1 ? 'team1' : 'team2';
-            touches[teamKey]++;
-            if (player.team === 1) touches.team2 = 0;
-            else touches.team1 = 0;
-            lastTouchPlayerId = player.id;
-            updateTouchesHUD();
-
-            if (touches[teamKey] > 3) {
-                showBannerCallout('❌ 4 TOQUES! PONTO ADVERSÁRIO', 'text-rose-400 border-rose-500/50');
-                scorePoint(player.team === 1 ? 2 : 1);
-                return;
-            }
-
-            player.cooldown = 20;
-            player.actionTimer = 26;
-
-            // Mira em X inteligente (busca o corredor lateral mais vazio da quadra adversária)
-            const opponents = players.filter(p => p.team !== player.team);
-            let targetX = (Math.random() - 0.5) * 6.0;
-            if (opponents.length === 2) {
-                const avgOppX = (opponents[0].x + opponents[1].x) * 0.5;
-                targetX = avgOppX > 0 ? -2.4 : 2.4;
-            }
-            // Se o jogador humano estiver segurando A ou D durante o golpe, direciona na paralela ou diagonal!
-            if (player.isHuman) {
-                if (keys.left) targetX = -2.8;
-                else if (keys.right) targetX = 2.8;
-            }
-
-            // 1. SHARK ATTACK (Tecla R - Cravada acrobática no ar)
-            if (moveType === 'shark') {
-                player.actionAnim = 'shark';
-                const sharkBonus = player.stats ? player.stats.sharkBonus : 1.0;
-                const targetZ = dirZ * (2.4 + Math.random() * 2.2);
-                const flightFrames = Math.max(18, Math.round(24 / sharkBonus));
-
-                ballState.vx = (targetX - ballState.x) / flightFrames;
-                ballState.vz = (targetZ - ballState.z) / flightFrames;
-                ballState.vy = ((ballRadius - ballState.y) - 0.5 * GRAVITY_3D * flightFrames * flightFrames) / flightFrames;
-                ballState.attackType = 'shark';
-
-                screenShake = 0.25;
-                playSound('smash');
-                spawnSandParticles3D(ballState.x, ballState.y, ballState.z, 0xf43f5e, 18);
-                showBannerCallout(`🦈 SHARK ATTACK DE ${player.name.toUpperCase()}!`, 'text-rose-400 border-rose-500/60');
-            }
-            // 2. ATAQUE FORTE DE CABEÇA (Tecla E - Cabeçada potente para o fundo)
-            else if (moveType === 'porrada') {
-                player.actionAnim = 'porrada';
-                const targetZ = dirZ * (5.6 + Math.random() * 1.8);
-                const flightFrames = Math.max(30, Math.round(40 / powerMult));
-
-                ballState.vx = (targetX - ballState.x) / flightFrames;
-                ballState.vz = (targetZ - ballState.z) / flightFrames;
-                ballState.vy = ((ballRadius - ballState.y) - 0.5 * GRAVITY_3D * flightFrames * flightFrames) / flightFrames;
-                if (ballState.y < NET_HEIGHT + 0.4 && ballState.vy < 0.22) {
-                    ballState.vy = 0.27;
-                }
-                ballState.attackType = 'porrada';
-
-                screenShake = 0.18;
-                playSound('smash');
-                spawnSandParticles3D(ballState.x, ballState.y, ballState.z, 0xfb923c, 16);
-                showBannerCallout(`💥 ATAQUE FORTE DE CABEÇA DE ${player.name.toUpperCase()}!`, 'text-orange-400 border-orange-500/60');
-            }
-            // 3. PINGO / PINGO DE OMBRO (Tecla F - Largadinha curta logo após a rede)
-            else if (moveType === 'pingo') {
-                player.actionAnim = 'pingo';
-                const pingoBonus = player.stats ? (player.stats.pingoBonus || 1.0) : 1.0;
-                const targetZ = dirZ * (1.2 + Math.random() * 1.0);
-                const flightFrames = Math.max(40, Math.round(48 / Math.sqrt(pingoBonus)));
-
-                ballState.vx = (targetX * 0.85 - ballState.x) / flightFrames;
-                ballState.vz = (targetZ - ballState.z) / flightFrames;
-                ballState.vy = ((ballRadius - ballState.y) - 0.5 * GRAVITY_3D * flightFrames * flightFrames) / flightFrames;
-                if (ballState.vy < 0.18) ballState.vy = 0.21;
-                ballState.attackType = 'pingo';
-
-                playSound('pingo');
-                spawnSandParticles3D(ballState.x, ballState.y, ballState.z, 0x34d399, 10);
-                showBannerCallout(`🎯 PINGO DE OMBRO DE ${player.name.toUpperCase()}!`, 'text-emerald-300 border-emerald-400/60');
-            }
-            // 4. LEVANTADA DE PEITO OU OMBRO (Tecla Q - Passe alto e macio na rede)
-            else {
-                const isShoulder = ballState.y > player.y + 1.48 || Math.abs(ballState.x - player.x) > 0.35;
-                player.actionAnim = isShoulder ? 'shoulder' : 'chest';
-
-                // Destino ideal da levantada: perto da rede (+1.4m para Time 1) alinhado com o parceiro
-                const idealNetZ = dirZ * -1.4;
-                const destZ = partner ? (partner.z * 0.35 + idealNetZ * 0.65) : idealNetZ;
-                const destX = partner ? Math.max(-2.6, Math.min(2.6, partner.x * 0.7)) : 0;
-
-                const hangTime = 68;
-                ballState.vx = (destX - ballState.x) / hangTime;
-                ballState.vz = (destZ - ballState.z) / hangTime;
-                ballState.vy = 0.44;
-                ballState.attackType = 'pass';
-
-                playSound('pass');
-                const moveLabel = isShoulder ? 'OMBRO' : 'PEITO';
-                if (player.id === 't1_partner') {
-                    showBannerCallout(`🙌 LEVANTADA DE ${moveLabel} DO PARCEIRO! SALTE E ATAQUE!`, 'text-sky-300 border-sky-400/60');
-                } else {
-                    showBannerCallout(`🛡️ LEVANTADA DE ${moveLabel} (${player.name})`, 'text-sky-300 border-sky-400/40');
-                }
-            }
-        }
-
-        /**
-         * ============================================================================
-         * 10. INTELIGÊNCIA ARTIFICIAL TÁTICA AVANÇADA (PARCEIRO E ADVERSÁRIOS)
-         * ============================================================================
-         */
-        function updateSmartAI(ai) {
-            const isTeam1 = ai.team === 1;
-            const diffLevel = document.getElementById('difficulty-select').value;
-            const partner = players.find(p => p.team === ai.team && p.id !== ai.id);
-            const teamTouches = isTeam1 ? touches.team1 : touches.team2;
-
-            // Time 1 fica em Z > 0 (0.65 a +7.5), Time 2 fica em Z < 0 (-7.5 a -0.65)
-            const minZ = isTeam1 ? 0.65 : -COURT_HALF_Z + 0.5;
-            const maxZ = isTeam1 ? COURT_HALF_Z - 0.5 : -0.65;
-
-            const land = ballState.predictedLanding;
-            const ballComingToMySide = isTeam1 ? (land.z > -0.2 || ballState.vz > 0) : (land.z < 0.2 || ballState.vz < 0);
-
-            let desiredX = isTeam1 ? 1.5 : -1.5;
-            let desiredZ = isTeam1 ? 4.8 : -4.8;
-            let statusText = 'Cobrindo fundo';
-
-            // ------------------------------------------------------------------------
-            // LÓGICA DO PARCEIRO DO JOGADOR HUMANO (t1_partner)
-            // ------------------------------------------------------------------------
-            if (ai.id === 't1_partner') {
-                const human = players[0];
-
-                if (gameState === 'PLAYING' && ballComingToMySide && land.z >= -0.1) {
-                    const distBotToLand = Math.hypot(ai.x - land.x, ai.z - land.z);
-                    const distHumanToLand = Math.hypot(human.x - land.x, human.z - land.z);
-
-                    // Caso 1: Humano deu o 1º toque -> Bot corre para levantar no 2º toque!
-                    if (teamTouches === 1 && lastTouchPlayerId === human.id) {
-                        desiredX = Math.max(-COURT_HALF_X + 0.4, Math.min(COURT_HALF_X - 0.4, land.x));
-                        desiredZ = Math.max(minZ, Math.min(maxZ, land.z));
-                        statusText = 'Preparando levantada!';
-                    }
-                    // Caso 2: 0 toques -> Bot assume recepção se estiver mais perto ou bola no fundo
-                    else if (teamTouches === 0 && (distBotToLand <= distHumanToLand + 0.8 || land.z > 4.2)) {
-                        desiredX = Math.max(-COURT_HALF_X + 0.4, Math.min(COURT_HALF_X - 0.4, land.x));
-                        desiredZ = Math.max(minZ, Math.min(maxZ, land.z));
-                        statusText = 'Recepcionando bola!';
-                    }
-                    // Caso 3: 2 toques e humano longe -> Bot salva a bola no 3º toque
-                    else if (teamTouches === 2 && lastTouchPlayerId !== ai.id && distHumanToLand > 2.2) {
-                        desiredX = Math.max(-COURT_HALF_X + 0.4, Math.min(COURT_HALF_X - 0.4, land.x));
-                        desiredZ = Math.max(minZ, Math.min(maxZ, land.z));
-                        statusText = 'Finalizando no 3º toque!';
-                    }
-                    // Caso 4: Humano vai pegar a bola -> Bot cobre o espaço vazio
-                    else {
-                        desiredX = human.x > 0 ? -1.8 : 1.8;
-                        desiredZ = human.z < 3.5 ? 5.6 : 2.2;
-                        statusText = 'Cobrindo espaço vazio';
-                    }
-                } else {
-                    desiredX = human.x > 0 ? -1.8 : 1.8;
-                    desiredZ = human.z < 3.5 ? 5.6 : 2.6;
-                    statusText = 'Cobrindo fundo';
-                }
-
-                document.getElementById('partner-ai-state').innerText = statusText;
-            }
-            // ------------------------------------------------------------------------
-            // LÓGICA DOS ADVERSÁRIOS (Time 2 em Z < 0)
-            // ------------------------------------------------------------------------
-            else {
-                if (gameState === 'PLAYING' && ballComingToMySide && land.z <= 0.1) {
-                    const distMe = Math.hypot(ai.x - land.x, ai.z - land.z);
-                    const distPartner = partner ? Math.hypot(partner.x - land.x, partner.z - land.z) : 999;
-
-                    if (lastTouchPlayerId !== ai.id && (distMe <= distPartner || lastTouchPlayerId === partner.id)) {
-                        desiredX = Math.max(-COURT_HALF_X + 0.4, Math.min(COURT_HALF_X - 0.4, land.x));
-                        desiredZ = Math.max(minZ, Math.min(maxZ, land.z));
-                    } else {
-                        desiredX = partner && partner.x > 0 ? -1.8 : 1.8;
-                        desiredZ = ai.role === 'attacker' ? -2.2 : -5.6;
-                    }
-                } else {
-                    desiredX = ai.role === 'attacker' ? 1.4 : -1.4;
-                    desiredZ = ai.role === 'attacker' ? -2.5 : -5.6;
-                }
-
-                // Salto ofensivo perto da rede
-                const nearNet = Math.abs(ai.z) < 2.4;
-                if (
-                    ai.onGround &&
-                    nearNet &&
-                    teamTouches >= 1 &&
-                    lastTouchPlayerId !== ai.id &&
-                    ballState.y > 1.8 &&
-                    ballState.y < 3.6 &&
-                    Math.hypot(ballState.x - ai.x, ballState.z - ai.z) < 1.35
-                ) {
-                    ai.vy = 0.255;
-                    ai.onGround = false;
-                }
-            }
-
-            // Movimentação fluida 3D da IA
-            let maxSpeed = ai.id === 't1_partner' ? 0.135 : 0.115;
-            if (ai.team === 2) {
-                if (diffLevel === 'easy') maxSpeed = 0.088;
-                if (diffLevel === 'hard') maxSpeed = 0.138;
-            }
-
-            const dx = desiredX - ai.x;
-            const dz = desiredZ - ai.z;
-            const distToTarget = Math.hypot(dx, dz);
-
-            if (distToTarget > 0.12) {
-                ai.vx = (dx / distToTarget) * Math.min(maxSpeed, distToTarget * 0.25);
-                ai.vz = (dz / distToTarget) * Math.min(maxSpeed, distToTarget * 0.25);
-            } else {
-                ai.vx *= 0.65;
-                ai.vz *= 0.65;
-            }
-
-            // Contato da IA com a bola
-            const ballHorizDist = Math.hypot(ballState.x - ai.x, ballState.z - ai.z);
-            const ballVertDiff = ballState.y - (ai.y + 1.15);
-
-            if (
-                gameState === 'PLAYING' &&
-                ballHorizDist < 1.12 &&
-                Math.abs(ballVertDiff) < 1.15 &&
-                ai.cooldown === 0 &&
-                lastTouchPlayerId !== ai.id
-            ) {
-                const nearNet = Math.abs(ai.z) < 2.5;
-                const highBall = ballState.y > NET_HEIGHT - 0.1;
-
-                if (ai.id === 't1_partner') {
-                    if (teamTouches < 2) {
-                        executeHit3D(ai, 'pass');
-                        document.getElementById('partner-ai-state').innerText = 'Levantou na rede!';
-                    } else {
-                        executeHit3D(ai, nearNet && highBall ? 'pingo' : 'porrada');
-                    }
-                } else {
-                    if (teamTouches < 2 && (!nearNet || !highBall)) {
-                        executeHit3D(ai, 'pass');
-                    } else if (nearNet && !ai.onGround && highBall) {
-                        const r = Math.random();
-                        if (r < 0.45) executeHit3D(ai, 'shark');
-                        else if (r < 0.78) executeHit3D(ai, 'porrada');
-                        else executeHit3D(ai, 'pingo');
-                    } else {
-                        executeHit3D(ai, Math.random() < 0.65 ? 'porrada' : 'pingo');
-                    }
-                }
-            }
-        }
-
-        /**
-         * ============================================================================
-         * 11. LOOP PRINCIPAL DE FÍSICA, ANIMAÇÃO ESQUELÉTICA E CÂMERA DO FUNDO
-         * ============================================================================
-         */
-        function updateSimulation() {
-            if (gameState === 'MENU' || gameState === 'GAME_OVER') return;
-
-            if (screenShake > 0.005) screenShake *= 0.85;
-            else screenShake = 0;
-
-            // --- ESTADO: SAQUE ---
-            if (gameState === 'SERVE') {
-                if (servingTeam === 1) {
-                    const human = players[0];
-                    const moveSpd = 0.11;
-                    if (keys.left) human.x = Math.max(-COURT_HALF_X, human.x - moveSpd);
-                    if (keys.right) human.x = Math.min(COURT_HALF_X, human.x + moveSpd);
-                    if (keys.up) human.z = Math.max(5.0, human.z - moveSpd);
-                    if (keys.down) human.z = Math.min(COURT_HALF_Z, human.z + moveSpd);
-
-                    ballState.x = human.x;
-                    ballState.z = human.z - 0.55;
-                    ballState.y = 2.0 + Math.sin(Date.now() * 0.008) * 0.14;
-                    computeBallLanding();
-
-                    if (keys.porrada || keys.pingo || keys.shark || keys.pass || keys.jump) {
-                        gameState = 'PLAYING';
-                        const serveMove = keys.pingo ? 'pingo' : 'porrada';
-                        executeHit3D(human, serveMove);
-                        touches.team1 = 0;
-                        updateTouchesHUD();
-                    }
-                } else {
-                    stateTimer--;
-                    ballState.y = 2.0 + Math.sin(Date.now() * 0.008) * 0.14;
-                    computeBallLanding();
-                    if (stateTimer <= 0) {
-                        gameState = 'PLAYING';
-                        executeHit3D(players[3], 'porrada');
-                        touches.team2 = 0;
-                        updateTouchesHUD();
-                    }
-                }
-                syncMeshes();
-                return;
-            }
-
-            // --- ESTADO: PONTO MARCADO ---
-            if (gameState === 'POINT_SCORED') {
-                stateTimer--;
-                ballState.vy += GRAVITY_3D;
-                ballState.x += ballState.vx;
-                ballState.y += ballState.vy;
-                ballState.z += ballState.vz;
-                if (ballState.y < ballRadius) {
-                    ballState.y = ballRadius;
-                    ballState.vy *= -0.45;
-                    ballState.vx *= 0.8;
-                    ballState.vz *= 0.8;
-                }
-                if (stateTimer <= 0) {
-                    if ((score.p1 >= WINNING_SCORE || score.p2 >= WINNING_SCORE) && Math.abs(score.p1 - score.p2) >= 2) {
-                        endGame();
-                        return;
-                    }
-                    prepareServe(servingTeam);
-                }
-                syncMeshes();
-                return;
-            }
-
-            // --- CONTROLES DO JOGADOR HUMANO (Câmera em +Z olhando para -Z) ---
-            // W / Seta Cima   -> Avançar para a rede (z diminui)
-            // S / Seta Baixo  -> Recuar para o fundo da quadra (z aumenta)
-            // A / Seta Esq.   -> Mover para a esquerda (x diminui)
-            // D / Seta Dir.   -> Mover para a direita (x aumenta)
             const human = players[0];
-            const hSpeed = 0.135;
-            let moveX = 0;
-            let moveZ = 0;
-            if (keys.up) moveZ -= 1;
-            if (keys.down) moveZ += 1;
-            if (keys.left) moveX -= 1;
-            if (keys.right) moveX += 1;
 
-            if (moveX !== 0 || moveZ !== 0) {
-                const len = Math.hypot(moveX, moveZ);
-                human.vx = (moveX / len) * hSpeed;
-                human.vz = (moveZ / len) * hSpeed;
+            if (gameState === 'SERVE' && servingTeam === 1) {
+                executeServe(human);
+                return;
+            }
+
+            if (gameState !== 'PLAYING') return;
+
+            const dx = ball.x - human.x;
+            const dy = ball.y - (human.y + 1.25);
+            const dz = ball.z - human.z;
+            const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
+
+            if (dist > 1.95) {
+                human.actionTilt = 0.35;
+                return;
+            }
+
+            if (lastTouchTeam === 1 && lastTouchPlayerIdx === human.idx) {
+                showCallout('⚠️ DOIS TOQUES DO MESMO ATLETA!', 'text-rose-400 border-rose-500');
+                awardPoint(2, 'Dois toques seguidos!');
+                return;
+            }
+
+            if (lastTouchTeam === 1) {
+                teamTouches++;
             } else {
-                human.vx *= 0.72;
-                human.vz *= 0.72;
+                lastTouchTeam = 1;
+                teamTouches = 1;
+            }
+            lastTouchPlayerIdx = human.idx;
+
+            if (teamTouches > 3) {
+                awardPoint(2, 'Limite de 3 toques excedido!');
+                return;
             }
 
-            if (keys.jump && human.onGround) {
-                human.vy = 0.265;
-                human.onGround = false;
-                spawnSandParticles3D(human.x, 0.05, human.z, 0xfde047, 8);
+            applyShotPhysics(human, moveType, dist);
+            updateHUD();
+        }
+
+        function applyShotPhysics(player, moveType, contactDist = 0.8) {
+            const isTeam1 = player.team === 1;
+            const dirZ = isTeam1 ? -1 : 1;
+            const stats = player.duo.stats;
+            const distToNet = Math.abs(player.z);
+            const crossSign = player.x >= 0 ? -1 : 1;
+            const diffParams = getDifficultyParams();
+
+            // Calcula o fator de desequilíbrio (correndo rápido, longe do eixo da bola ou atacando do fundo)
+            const offBalance = (contactDist > 1.35 ? 0.08 : 0) +
+                               (player.moveSpeedFrame > 0.09 ? 0.06 : 0) +
+                               (distToNet > 5.8 && moveType !== 'pass' ? 0.07 : 0);
+
+            if (moveType === 'pass') {
+                const partner = players.find(p => p.team === player.team && p.idx !== player.idx);
+                // Levantamento inteligente na zona de ataque perto da rede
+                const targetX = partner ? (partner.homeX * 0.65) : 0;
+                const targetZ = isTeam1 ? 1.55 : -1.55;
+                const flightFrames = 54;
+
+                ball.vx = (targetX - ball.x) / flightFrames;
+                ball.vz = (targetZ - ball.z) / flightFrames;
+                ball.vy = 0.43;
+                player.actionTilt = 0.45;
+                playSound('pass');
+                if (player.isHuman) showCallout('🛡️ LEVANTADA DE PEITO / OMBRO', 'text-sky-300 border-sky-400');
+                return;
             }
 
-            // Golpes do jogador humano (Q, E, R, F)
-            const hHorizDist = Math.hypot(ballState.x - human.x, ballState.z - human.z);
-            const hVertDiff = ballState.y - (human.y + 1.15);
+            // Define o alvo base do ataque
+            let targetX = 0;
+            let targetZ = dirZ * 5.0;
+            let flightFrames = 26;
+            let baseVy = 0.18;
+            let label = '';
+            let badgeColor = 'text-amber-300 border-amber-400';
+            let soundType = 'smash';
 
-            if (hHorizDist < 1.28 && Math.abs(hVertDiff) < 1.25 && human.cooldown === 0) {
-                if (keys.shark) {
-                    executeHit3D(human, 'shark');
-                } else if (keys.porrada) {
-                    executeHit3D(human, 'porrada');
-                } else if (keys.pingo) {
-                    executeHit3D(human, 'pingo');
-                } else if (keys.pass) {
-                    executeHit3D(human, 'pass');
-                } else if (lastTouchPlayerId !== human.id) {
-                    executeHit3D(human, 'pass');
+            // Adversários do jogador atual (para a IA mirar nos espaços vazios)
+            const opponents = players.filter(p => p.team !== player.team);
+
+            if (moveType === 'cabeca') {
+                if (player.isHuman) {
+                    targetX = (keys['a'] || keys['arrowleft']) ? -3.1 : ((keys['d'] || keys['arrowright']) ? 3.1 : (Math.random() - 0.5) * 3.8);
+                } else {
+                    // Bot escolhe o canto mais longe dos defensores
+                    const optLeft = -3.2, optRight = 3.2;
+                    const distL = Math.min(...opponents.map(o => Math.hypot(o.x - optLeft, o.z - (dirZ * 6.4))));
+                    const distR = Math.min(...opponents.map(o => Math.hypot(o.x - optRight, o.z - (dirZ * 6.4))));
+                    targetX = distL > distR ? optLeft : optRight;
                 }
+                targetZ = dirZ * 6.4;
+                flightFrames = Math.max(21, Math.round((Math.abs(targetZ - ball.z)) / (0.31 * stats.power)));
+                baseVy = Math.max(0.14, (NET_HEIGHT + 0.42 - ball.y - 0.5 * GRAVITY_3D * (flightFrames * 0.45) * (flightFrames * 0.45)) / (flightFrames * 0.45));
+                player.actionTilt = 0.75;
+                label = '💥 CABEÇADA FORTE! [1]';
+                badgeColor = 'text-orange-300 border-orange-400';
+
+            } else if (moveType === 'shark') {
+                const inAir = player.y > 0.22 || ball.y > 1.72;
+                if (player.isHuman) {
+                    targetX = (keys['a'] || keys['arrowleft']) ? -3.2 : ((keys['d'] || keys['arrowright']) ? 3.2 : crossSign * 2.5);
+                } else {
+                    // Shark da IA crava na diagonal aberta ou no corredor livre
+                    const optA = -3.3, optB = 3.3;
+                    const scoreA = Math.min(...opponents.map(o => Math.hypot(o.x - optA, o.z - (dirZ * 4.5))));
+                    const scoreB = Math.min(...opponents.map(o => Math.hypot(o.x - optB, o.z - (dirZ * 4.5))));
+                    targetX = scoreA > scoreB ? optA : optB;
+                }
+                targetZ = dirZ * (inAir ? 4.3 : 5.4);
+                const speedMult = inAir ? 1.28 * stats.sharkBonus : 1.05;
+                flightFrames = Math.max(18, Math.round(Math.abs(targetZ - ball.z) / (0.33 * speedMult)));
+                baseVy = inAir ? 0.07 : 0.21;
+                player.actionTilt = 1.15;
+                player.kickTimer = 16;
+                label = inAir ? '🦈 SHARK ATTACK NO AR! [2]' : '🦈 ATAQUE DE PÉ! [2]';
+                badgeColor = 'text-rose-300 border-rose-400';
+
+            } else if (moveType === 'pingo') {
+                if (player.isHuman) {
+                    const clampedX = Math.max(-3.3, Math.min(3.3, player.x + (Math.random() - 0.5) * 1.2));
+                    targetX = clampedX;
+                } else {
+                    // Bot pinga no lado oposto ao defensor mais próximo da rede
+                    const frontOpp = opponents.reduce((a, b) => Math.abs(a.z) < Math.abs(b.z) ? a : b);
+                    targetX = frontOpp.x >= 0 ? -2.6 : 2.6;
+                }
+                targetZ = dirZ * 1.65;
+                flightFrames = Math.max(25, Math.round(Math.abs(targetZ - ball.z) / (0.16 * stats.pingoBonus)));
+                baseVy = Math.max(0.20, (NET_HEIGHT + 0.36 - ball.y) / (flightFrames * 0.52) + 0.14);
+                player.actionTilt = 0.4;
+                soundType = 'pingo';
+                label = '🎯 PINGO CIRÚRGICO! [3]';
+                badgeColor = 'text-emerald-300 border-emerald-400';
+
+            } else if (moveType === 'diag_curta') {
+                targetX = crossSign * 3.45;
+                targetZ = dirZ * 2.25;
+                flightFrames = Math.max(23, Math.round(Math.hypot(targetX - ball.x, targetZ - ball.z) / 0.23));
+                baseVy = Math.max(0.18, (NET_HEIGHT + 0.35 - ball.y) / (flightFrames * 0.5) + 0.13);
+                player.actionTilt = 0.65;
+                soundType = 'diagonal';
+                label = '📐 DIAGONAL CURTA! [4]';
+                badgeColor = 'text-purple-300 border-purple-400';
+
+            } else if (moveType === 'diag_longa') {
+                targetX = crossSign * 3.55;
+                targetZ = dirZ * 7.25;
+                flightFrames = Math.max(24, Math.round(Math.hypot(targetX - ball.x, targetZ - ball.z) / (0.33 * stats.power)));
+                baseVy = Math.max(0.17, (NET_HEIGHT + 0.40 - ball.y) / (flightFrames * 0.48) + 0.14);
+                player.actionTilt = 0.85;
+                soundType = 'diagonal';
+                label = '🚀 DIAGONAL LONGA NO FUNDO! [5]';
+                badgeColor = 'text-cyan-300 border-cyan-400';
             }
 
-            // --- ATUALIZA TODOS OS ATLETAS (FÍSICA 3D + IA) ---
-            players.forEach(p => {
-                if (!p.isHuman) updateSmartAI(p);
+            // ========================================================================
+            // CHANCE REALISTA DE ERRO (TANTO PARA OS BOTS QUANTO PARA O SEU PERSONAGEM)
+            // ========================================================================
+            const errorChance = player.isHuman
+                ? (0.04 + offBalance) // Seu personagem erra se bater correndo/desequilibrado ou longe da bola
+                : (diffParams.baseErrorRate + offBalance * 0.75);
 
-                if (p.cooldown > 0) p.cooldown--;
-                if (p.actionTimer > 0) {
-                    p.actionTimer--;
-                    if (p.actionTimer === 0) p.actionAnim = null;
-                }
-
-                p.vy += GRAVITY_3D * 1.15;
-                p.x += p.vx;
-                p.y += p.vy;
-                p.z += p.vz;
-
-                if (p.y <= 0) {
-                    if (!p.onGround && p.vy < -0.1) {
-                        spawnSandParticles3D(p.x, 0.05, p.z, 0xfde047, 6);
+            let shotErroredOut = false;
+            if (Math.random() < errorChance) {
+                shotErroredOut = true;
+                // 75% dos erros vão para fora da linha lateral/fundo; 25% ficam na fita da rede
+                if (Math.random() < 0.75) {
+                    const outSide = Math.random() < 0.5;
+                    if (outSide) {
+                        targetX += (targetX >= 0 ? 1.15 : -1.15); // Sai pela lateral
+                    } else {
+                        targetZ += dirZ * 1.35; // Passa do fundo
                     }
-                    p.y = 0;
-                    p.vy = 0;
-                    p.onGround = true;
-                }
-
-                // Limites da quadra e não invasão da rede (Z = 0)
-                p.x = Math.max(-COURT_HALF_X - 0.8, Math.min(COURT_HALF_X + 0.8, p.x));
-                if (p.team === 1) {
-                    p.z = Math.max(0.48, Math.min(COURT_HALF_Z + 0.8, p.z));
+                    label += ' (⚠️ FORÇA EXCESSIVA!)';
                 } else {
-                    p.z = Math.max(-COURT_HALF_Z - 0.8, Math.min(-0.48, p.z));
-                }
-            });
-
-            // --- FÍSICA DA BOLA 3D ---
-            ballState.vy += GRAVITY_3D;
-            ballState.x += ballState.vx;
-            ballState.y += ballState.vy;
-            ballState.z += ballState.vz;
-
-            computeBallLanding();
-
-            // Rastro de velocidade
-            if (ballState.attackType === 'shark' || ballState.attackType === 'porrada' || ballState.attackType === 'pingo') {
-                trailHistory.unshift({ x: ballState.x, y: ballState.y, z: ballState.z, type: ballState.attackType });
-                if (trailHistory.length > trailMeshes.length) trailHistory.pop();
-            } else if (trailHistory.length > 0) {
-                trailHistory.pop();
-            }
-
-            // Colisão com a Rede (Z = 0)
-            if (Math.abs(ballState.z) < ballRadius + 0.08 && ballState.y - ballRadius < NET_HEIGHT && Math.abs(ballState.x) < COURT_HALF_X + 0.4) {
-                playSound('net');
-                if (ballState.y > NET_HEIGHT - 0.14) {
-                    ballState.vy = Math.abs(ballState.vy) * 0.45 + 0.05;
-                    ballState.vz *= 0.55;
-                    ballState.y = NET_HEIGHT + ballRadius + 0.02;
-                } else {
-                    ballState.vz = -ballState.vz * 0.45;
-                    ballState.z = ballState.z < 0 ? -(ballRadius + 0.1) : (ballRadius + 0.1);
+                    baseVy *= 0.62; // Bola baixa que bate na rede
+                    label += ' (⚠️ BAIXA NA REDE!)';
                 }
             }
 
-            // Bola tocou no chão!
-            if (ballState.y <= ballRadius) {
-                ballState.y = ballRadius;
-                spawnSandParticles3D(ballState.x, 0.05, ballState.z, 0xfacc15, 22);
+            ball.vx = (targetX - ball.x) / flightFrames;
+            ball.vz = (targetZ - ball.z) / flightFrames;
+            ball.vy = baseVy;
 
-                const inBoundsX = Math.abs(ballState.x) <= COURT_HALF_X + 0.12;
-                const inBoundsZ = Math.abs(ballState.z) <= COURT_HALF_Z + 0.12;
-
-                if (inBoundsX && inBoundsZ) {
-                    // Caiu DENTRO: Z > 0 é ponto adversário (2), Z < 0 é ponto seu (1)
-                    const winner = ballState.z > 0 ? 2 : 1;
-                    showBannerCallout(
-                        winner === 1 ? '🔥 PONTO DA SUA DUPLA!' : '💥 PONTO DOS ADVERSÁRIOS!',
-                        winner === 1 ? 'text-emerald-300 border-emerald-400/60' : 'text-rose-300 border-rose-400/60'
-                    );
-                    scorePoint(winner);
-                } else {
-                    const lastTeam = lastTouchPlayerId && lastTouchPlayerId.startsWith('t1') ? 1 : 2;
-                    const winner = lastTeam === 1 ? 2 : 1;
-                    showBannerCallout(
-                        '🚩 BOLA FORA!',
-                        winner === 1 ? 'text-emerald-300 border-emerald-400/60' : 'text-rose-300 border-rose-400/60'
-                    );
-                    scorePoint(winner);
-                }
+            if (!shotErroredOut && distToNet < 3.2 && ball.y < NET_HEIGHT + 0.2 && ball.vy < 0.17) {
+                ball.vy = 0.19;
             }
 
-            syncMeshes();
-        }
-
-        function syncMeshes() {
-            ballMesh.position.set(ballState.x, ballState.y, ballState.z);
-            ballMesh.rotation.z -= ballState.vx * 0.35;
-            ballMesh.rotation.x += ballState.vz * 0.35;
-
-            trailMeshes.forEach((m, i) => {
-                if (i < trailHistory.length) {
-                    const h = trailHistory[i];
-                    m.position.set(h.x, h.y, h.z);
-                    m.material.opacity = (1 - i / trailMeshes.length) * 0.45;
-                    m.material.color.setHex(
-                        h.type === 'shark' ? 0xf43f5e : (h.type === 'porrada' ? 0xfb923c : 0x34d399)
-                    );
-                } else {
-                    m.material.opacity = 0;
-                }
-            });
-
-            for (let i = particles3D.length - 1; i >= 0; i--) {
-                const pt = particles3D[i];
-                pt.vy += GRAVITY_3D;
-                pt.mesh.position.x += pt.vx;
-                pt.mesh.position.y += pt.vy;
-                pt.mesh.position.z += pt.vz;
-                pt.life--;
-                if (pt.life <= 0) {
-                    scene.remove(pt.mesh);
-                    particles3D.splice(i, 1);
-                }
+            playSound(soundType);
+            if (player.isHuman || shotErroredOut) {
+                showCallout(
+                    player.isHuman ? label : `${player.char.name.toUpperCase()}: ${label}`,
+                    shotErroredOut ? 'text-rose-300 border-rose-500' : badgeColor
+                );
             }
-
-            // Atualiza Modelos Articulados dos 4 Jogadores
-            players.forEach(p => {
-                const rig = p.rig;
-                rig.root.position.set(p.x, p.y, p.z);
-
-                // Time 1 olha para -Z (rotação Y = Math.PI), Time 2 olha para +Z (rotação Y = 0)
-                rig.bodyPivot.rotation.set(0, p.team === 1 ? Math.PI : 0, 0);
-
-                const speed = Math.hypot(p.vx, p.vz);
-                const runCycle = p.onGround ? Math.sin(Date.now() * 0.018) * Math.min(0.8, speed * 5.5) : 0.35;
-                rig.leftLegPivot.rotation.x = runCycle;
-                rig.rightLegPivot.rotation.x = -runCycle;
-
-                if (p.actionAnim === 'shark') {
-                    rig.bodyPivot.rotation.x = -1.25;
-                    rig.rightLegPivot.rotation.x = -1.45;
-                } else if (p.actionAnim === 'chest') {
-                    rig.bodyPivot.rotation.x = -0.38;
-                } else if (p.actionAnim === 'shoulder' || p.actionAnim === 'pingo') {
-                    rig.bodyPivot.rotation.z = 0.34;
-                } else if (p.actionAnim === 'porrada') {
-                    rig.bodyPivot.rotation.x = 0.52;
-                }
-
-                if (rig.marker) {
-                    rig.marker.position.y = 2.58 + Math.sin(Date.now() * 0.008) * 0.08;
-                    rig.marker.rotation.y += 0.04;
-                }
-            });
-
-            // Câmera Vista do Fundo da Arena (+Z olhando para a rede em Z = 0 e quadra adversária em -Z)
-            const shakeX = (Math.random() - 0.5) * screenShake;
-            const shakeY = (Math.random() - 0.5) * screenShake;
-
-            if (cameraMode === 'BACK_HIGH') {
-                const targetCamX = ballState.x * 0.32 + Math.sin(camYawOffset) * 7.5;
-                const targetCamY = 6.2 + ballState.y * 0.16;
-                const targetCamZ = 15.5;
-
-                camera.position.x += (targetCamX - camera.position.x) * 0.08;
-                camera.position.y += (targetCamY - camera.position.y) * 0.08;
-                camera.position.z += (targetCamZ - camera.position.z) * 0.08;
-                camera.position.x += shakeX;
-                camera.position.y += shakeY;
-                camera.lookAt(ballState.x * 0.25, 1.35, -1.6);
-            } else {
-                const targetCamX = ballState.x * 0.42 + Math.sin(camYawOffset) * 6.0;
-                const targetCamY = 3.9 + ballState.y * 0.14;
-                const targetCamZ = 13.2;
-
-                camera.position.x += (targetCamX - camera.position.x) * 0.08;
-                camera.position.y += (targetCamY - camera.position.y) * 0.08;
-                camera.position.z += (targetCamZ - camera.position.z) * 0.08;
-                camera.position.x += shakeX;
-                camera.position.y += shakeY;
-                camera.lookAt(ballState.x * 0.3, 1.5, -2.0);
-            }
-        }
-
-        function scorePoint(winnerTeam) {
-            gameState = 'POINT_SCORED';
-            stateTimer = 85;
-            servingTeam = winnerTeam;
-            if (winnerTeam === 1) score.p1++;
-            else score.p2++;
-            updateScoreHUD();
-            playSound('whistle');
-        }
-
-        function endGame() {
-            gameState = 'GAME_OVER';
-            const duo1 = WORLD_DUOS_2026.find(d => d.id === selectedPlayerDuoId);
-            const duo2 = WORLD_DUOS_2026.find(d => d.id === selectedCpuDuoId);
-            const won = score.p1 > score.p2;
-
-            document.getElementById('winnerTitle').innerText = won ? '🏆 CAMPEÕES DA ETAPA 2026!' : 'FIM DE JOGO';
-            document.getElementById('winnerTitle').className = `font-sport text-3xl font-bold uppercase ${won ? 'text-amber-400' : 'text-rose-400'}`;
-            document.getElementById('winnerSubtitle').innerText = `${duo1.name} ${score.p1} x ${score.p2} ${duo2.name}`;
-            document.getElementById('gameOverOverlay').classList.remove('hidden');
-        }
-
-        function updateScoreHUD() {
-            document.getElementById('score-p1').innerText = score.p1;
-            document.getElementById('score-p2').innerText = score.p2;
-        }
-
-        function updateTouchesHUD() {
-            document.getElementById('hud-p1-touches').innerText = `Toques: ${touches.team1}/3`;
-            document.getElementById('hud-p2-touches').innerText = `Toques: ${touches.team2}/3`;
         }
 
         /**
          * ============================================================================
-         * 12. EVENTOS DE TECLADO, TOQUE E REDIMENSIONAMENTO (CONTROLES Q, E, R, F)
+         * 8. INTELIGÊNCIA ARTIFICIAL AVANÇADA (ANTECIPAÇÃO + LEITURA DE QUADRA)
          * ============================================================================
          */
+        function chooseSmartAttackForAI(player) {
+            const diffParams = getDifficultyParams();
+            const opponents = players.filter(p => p.team !== player.team);
+            const nearNet = Math.abs(player.z) < 2.6;
+
+            // Mede a profundidade média dos adversários (estão perto da rede ou recuados no fundo?)
+            const avgOppDepth = opponents.reduce((acc, o) => acc + Math.abs(o.z), 0) / opponents.length;
+
+            // Se está na rede com boa bola alta, avalia Shark Attack
+            if (nearNet && ball.y > 1.65 && Math.random() < diffParams.sharkChance) {
+                if (player.y <= 0.02) player.vy = 0.255; // Salta para cravar Shark no ar
+                return 'shark';
+            }
+
+            // Leitura tática dos espaços vazios da quadra
+            if (Math.random() < diffParams.smartAimWeight) {
+                if (avgOppDepth > 4.6) {
+                    // Adversários recuados no fundo -> pingo ou diagonal curta na frente!
+                    return Math.random() < 0.55 ? 'pingo' : 'diag_curta';
+                } else if (avgOppDepth < 3.0) {
+                    // Adversários colados na rede -> diagonal longa no fundo ou cabeçada forte!
+                    return Math.random() < 0.60 ? 'diag_longa' : 'cabeca';
+                }
+            }
+
+            const pool = nearNet
+                ? ['shark', 'pingo', 'diag_curta', 'diag_longa', 'cabeca']
+                : ['cabeca', 'diag_longa'];
+            return pool[Math.floor(Math.random() * pool.length)];
+        }
+
+        function updateAIPlayers() {
+            const diffParams = getDifficultyParams();
+            const traj = getBallTrajectoryInfo();
+
+            players.forEach(p => {
+                if (p.isHuman) return;
+
+                const isTeam1 = p.team === 1;
+                const ballOnMySide = isTeam1 ? (ball.z > 0) : (ball.z < 0);
+                const ballHeadingToMySide = isTeam1 ? (ball.vz > 0) : (ball.vz < 0);
+                const teammate = players.find(other => other.team === p.team && other.idx !== p.idx);
+
+                let targetX = p.homeX;
+                let targetZ = p.homeZ;
+
+                if (isTeam1) {
+                    // SEU PARCEIRO IA
+                    const statusEl = document.getElementById('partner-ai-state');
+                    const interceptPtX = Math.max(-3.8, Math.min(3.8, traj.interceptX));
+                    const interceptPtZ = Math.max(0.65, Math.min(7.6, traj.interceptZ));
+
+                    const humanDist = Math.hypot(interceptPtX - teammate.x, interceptPtZ - teammate.z);
+                    const myDist = Math.hypot(interceptPtX - p.x, interceptPtZ - p.z);
+
+                    if ((ballOnMySide || ballHeadingToMySide) && gameState === 'PLAYING') {
+                        const iShouldGo = (lastTouchTeam === 1 && lastTouchPlayerIdx === teammate.idx) ||
+                                          (myDist < humanDist - 0.35 && lastTouchPlayerIdx !== p.idx);
+
+                        if (iShouldGo) {
+                            targetX = interceptPtX;
+                            targetZ = interceptPtZ;
+                            if (statusEl) statusEl.innerText = teamTouches === 1 ? 'Antecipando para levantar!' : 'Indo atacar a bola!';
+                        } else {
+                            // Posiciona-se na rede para levantar ou atacar o 2º toque
+                            targetX = p.homeX * 0.7;
+                            targetZ = 1.65;
+                            if (statusEl) statusEl.innerText = 'Na rede aguardando passe';
+                        }
+                    } else {
+                        // Cobertura defensiva dinâmica baseada na posição da bola
+                        targetX = p.homeX + (ball.x * 0.15);
+                        targetZ = 4.3;
+                        if (statusEl) statusEl.innerText = 'Cobrindo seu lado';
+                    }
+                } else {
+                    // DUPLA ADVERSÁRIA (BOTS INTELIGENTES)
+                    const interceptPtX = Math.max(-3.9, Math.min(3.9, traj.interceptX));
+                    const interceptPtZ = Math.min(-0.65, Math.max(-7.6, traj.interceptZ));
+
+                    if ((ballOnMySide || ballHeadingToMySide) && gameState === 'PLAYING') {
+                        const dMe = Math.hypot(interceptPtX - p.x, interceptPtZ - p.z);
+                        const dMate = Math.hypot(interceptPtX - teammate.x, interceptPtZ - teammate.z);
+                        const canTouch = !(lastTouchTeam === 2 && lastTouchPlayerIdx === p.idx);
+
+                        if (canTouch && (dMe <= dMate || (lastTouchTeam === 2 && lastTouchPlayerIdx === teammate.idx))) {
+                            targetX = interceptPtX;
+                            targetZ = interceptPtZ;
+                        } else {
+                            // O outro bot já se infiltra na rede para receber o levantamento!
+                            targetX = p.homeX * 0.65;
+                            targetZ = -1.75;
+                        }
+                    } else if (gameState === 'SERVE' && servingTeam === 2 && p.z < -8.0) {
+                        targetX = p.x;
+                        targetZ = p.z;
+                    } else {
+                        // Posicionamento defensivo tático: um cobre pingo/meio e o outro cobre fundo
+                        targetX = p.homeX + (ball.x * 0.18);
+                        targetZ = -4.2;
+                    }
+                }
+
+                const moveSpeed = isTeam1 ? 0.115 : diffParams.speed;
+                const dx = targetX - p.x;
+                const dz = targetZ - p.z;
+                const dist = Math.hypot(dx, dz);
+                if (dist > 0.06) {
+                    p.x += (dx / dist) * Math.min(moveSpeed, dist);
+                    p.z += (dz / dist) * Math.min(moveSpeed, dist);
+                    p.animTimer += 0.28;
+                }
+
+                // Executa o toque da IA quando a bola entra no raio ideal
+                if (gameState === 'PLAYING' && ballOnMySide) {
+                    const bdx = ball.x - p.x;
+                    const bdy = ball.y - (p.y + 1.25);
+                    const bdz = ball.z - p.z;
+                    const bDist = Math.sqrt(bdx * bdx + bdy * bdy + bdz * bdz);
+
+                    if (bDist < 1.32 && ball.y < 2.95) {
+                        if (lastTouchTeam === p.team && lastTouchPlayerIdx === p.idx) return;
+
+                        if (lastTouchTeam === p.team) {
+                            teamTouches++;
+                        } else {
+                            lastTouchTeam = p.team;
+                            teamTouches = 1;
+                        }
+                        lastTouchPlayerIdx = p.idx;
+
+                        if (teamTouches > 3) {
+                            awardPoint(p.team === 1 ? 2 : 1, 'Limite de 3 toques!');
+                            return;
+                        }
+
+                        // 1º ou 2º toque longe da rede -> levanta para o parceiro; caso contrário, ataca!
+                        if (teamTouches < 3 && Math.abs(p.z) > 2.25) {
+                            applyShotPhysics(p, 'pass', bDist);
+                        } else {
+                            const chosenAttack = chooseSmartAttackForAI(p);
+                            applyShotPhysics(p, chosenAttack, bDist);
+                        }
+                        updateHUD();
+                    }
+                }
+            });
+        }
+
+        /**
+         * ============================================================================
+         * 9. CONTROLES DE TECLADO E TOQUE
+         * ============================================================================
+         */
+        const keys = {};
+
         window.addEventListener('keydown', (e) => {
             const k = e.key.toLowerCase();
-            if (k === 'a' || e.key === 'ArrowLeft') keys.left = true;
-            if (k === 'd' || e.key === 'ArrowRight') keys.right = true;
-            if (k === 'w' || e.key === 'ArrowUp') keys.up = true;
-            if (k === 's' || e.key === 'ArrowDown') keys.down = true;
-            if (e.code === 'Space') { e.preventDefault(); keys.jump = true; }
-            if (k === 'q') keys.pass = true;
-            if (k === 'e') keys.porrada = true;
-            if (k === 'r') keys.shark = true;
-            if (k === 'f') keys.pingo = true;
+            keys[k] = true;
+
+            if (k === 'escape') {
+                if (gameState !== 'MENU') returnToMenu();
+                return;
+            }
+
+            if (gameState === 'MENU' || gameState === 'GAMEOVER') return;
+
+            if (k === 'c') {
+                cycleCamera();
+            } else if (k === ' ' || e.code === 'Space') {
+                e.preventDefault();
+                if (gameState === 'SERVE' && servingTeam === 1) {
+                    executeServe(players[0]);
+                } else if (players[0] && players[0].y <= 0.01) {
+                    players[0].vy = 0.255;
+                }
+            } else if (k === 'q') {
+                triggerPlayerAction('pass');
+            } else if (k === '1') {
+                triggerPlayerAction('cabeca');
+            } else if (k === '2') {
+                triggerPlayerAction('shark');
+            } else if (k === '3') {
+                triggerPlayerAction('pingo');
+            } else if (k === '4') {
+                triggerPlayerAction('diag_curta');
+            } else if (k === '5') {
+                triggerPlayerAction('diag_longa');
+            }
         });
 
         window.addEventListener('keyup', (e) => {
-            const k = e.key.toLowerCase();
-            if (k === 'a' || e.key === 'ArrowLeft') keys.left = false;
-            if (k === 'd' || e.key === 'ArrowRight') keys.right = false;
-            if (k === 'w' || e.key === 'ArrowUp') keys.up = false;
-            if (k === 's' || e.key === 'ArrowDown') keys.down = false;
-            if (e.code === 'Space') keys.jump = false;
-            if (k === 'q') keys.pass = false;
-            if (k === 'e') keys.porrada = false;
-            if (k === 'r') keys.shark = false;
-            if (k === 'f') keys.pingo = false;
+            keys[e.key.toLowerCase()] = false;
         });
 
-        function bindTouchButton(btnId, keyName) {
-            const btn = document.getElementById(btnId);
+        function bindHoldButton(id, keyName) {
+            const btn = document.getElementById(id);
             if (!btn) return;
-            const press = (e) => { e.preventDefault(); keys[keyName] = true; };
-            const release = (e) => { e.preventDefault(); keys[keyName] = false; };
-            btn.addEventListener('mousedown', press);
-            btn.addEventListener('mouseup', release);
-            btn.addEventListener('mouseleave', release);
-            btn.addEventListener('touchstart', press, { passive: false });
-            btn.addEventListener('touchend', release, { passive: false });
+            btn.addEventListener('pointerdown', (e) => { e.preventDefault(); keys[keyName] = true; });
+            btn.addEventListener('pointerup', (e) => { e.preventDefault(); keys[keyName] = false; });
+            btn.addEventListener('pointerleave', () => { keys[keyName] = false; });
+        }
+        bindHoldButton('touch-left', 'a');
+        bindHoldButton('touch-right', 'd');
+        bindHoldButton('touch-up', 'w');
+        bindHoldButton('touch-down', 's');
+
+        document.getElementById('touch-jump').addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            if (gameState === 'SERVE' && servingTeam === 1) executeServe(players[0]);
+            else if (players[0] && players[0].y <= 0.01) players[0].vy = 0.255;
+        });
+        document.getElementById('touch-pass').addEventListener('pointerdown', (e) => { e.preventDefault(); triggerPlayerAction('pass'); });
+        document.getElementById('touch-porrada').addEventListener('pointerdown', (e) => { e.preventDefault(); triggerPlayerAction('cabeca'); });
+        document.getElementById('touch-shark').addEventListener('pointerdown', (e) => { e.preventDefault(); triggerPlayerAction('shark'); });
+        document.getElementById('touch-pingo').addEventListener('pointerdown', (e) => { e.preventDefault(); triggerPlayerAction('pingo'); });
+        document.getElementById('touch-diag-curta').addEventListener('pointerdown', (e) => { e.preventDefault(); triggerPlayerAction('diag_curta'); });
+        document.getElementById('touch-diag-longa').addEventListener('pointerdown', (e) => { e.preventDefault(); triggerPlayerAction('diag_longa'); });
+
+        function updateHumanMovement() {
+            const human = players[0];
+            if (!human || gameState === 'MENU' || gameState === 'GAMEOVER') return;
+
+            if (gameState === 'SERVE' && servingTeam === 1) {
+                const fixedMoundX = (controlledAthleteIndex === 0) ? -2.2 : 2.2;
+                const fixedMoundZ = 8.45;
+                human.x = fixedMoundX;
+                human.z = fixedMoundZ + 0.62;
+                human.animTimer = 0;
+
+                sandMoundMesh.position.set(fixedMoundX, MOUND_HEIGHT / 2, fixedMoundZ);
+                ball.x = fixedMoundX;
+                ball.z = fixedMoundZ;
+                ball.y = MOUND_HEIGHT + ballRadius - 0.03;
+                return;
+            }
+
+            let moveX = 0;
+            let moveZ = 0;
+            if (keys['a'] || keys['arrowleft']) moveX -= 1;
+            if (keys['d'] || keys['arrowright']) moveX += 1;
+            if (keys['w'] || keys['arrowup']) moveZ -= 1;
+            if (keys['s'] || keys['arrowdown']) moveZ += 1;
+
+            if (moveX !== 0 || moveZ !== 0) {
+                const len = Math.hypot(moveX, moveZ);
+                const speed = 0.115;
+                human.x += (moveX / len) * speed;
+                human.z += (moveZ / len) * speed;
+                human.animTimer += 0.3;
+            }
+
+            human.x = Math.max(-5.2, Math.min(5.2, human.x));
+            human.z = Math.max(0.45, Math.min(9.2, human.z));
         }
 
-        bindTouchButton('touch-left', 'left');
-        bindTouchButton('touch-right', 'right');
-        bindTouchButton('touch-up', 'up');
-        bindTouchButton('touch-down', 'down');
-        bindTouchButton('touch-jump', 'jump');
-        bindTouchButton('touch-pass', 'pass');
-        bindTouchButton('touch-shark', 'shark');
-        bindTouchButton('touch-porrada', 'porrada');
-        bindTouchButton('touch-pingo', 'pingo');
+        /**
+         * ============================================================================
+         * 10. FÍSICA DA BOLA, PONTUAÇÃO E LOOP DE RENDERIZAÇÃO 3D CARTOON
+         * ============================================================================
+         */
+        function awardPoint(winnerTeam, reason) {
+            if (gameState === 'POINT_PAUSE' || gameState === 'GAMEOVER') return;
 
-        function handleResize() {
-            const w = container.clientWidth || 960;
-            const h = container.clientHeight || 540;
-            camera.aspect = w / h;
-            camera.updateProjectionMatrix();
-            renderer.setSize(w, h, false);
+            playSound('whistle');
+            if (winnerTeam === 1) {
+                scoreP1++;
+                servingTeam = 1;
+                showCallout(`PONTO SEU! (${reason})`, 'text-emerald-300 border-emerald-400');
+            } else {
+                scoreP2++;
+                servingTeam = 2;
+                showCallout(`PONTO ADVERSÁRIO (${reason})`, 'text-rose-300 border-rose-400');
+            }
+            updateHUD();
+
+            if ((scoreP1 >= WINNING_SCORE || scoreP2 >= WINNING_SCORE) && Math.abs(scoreP1 - scoreP2) >= 2) {
+                gameState = 'GAMEOVER';
+                sandMoundMesh.visible = false;
+                const won = scoreP1 > scoreP2;
+                document.getElementById('winnerTitle').innerText = won ? `VITÓRIA DE ${activeDuo1.name.toUpperCase()}!` : `VITÓRIA DE ${activeDuo2.name.toUpperCase()}!`;
+                document.getElementById('winnerSubtitle').innerText = `Placar Final: ${scoreP1} x ${scoreP2}`;
+                document.getElementById('gameOverOverlay').classList.remove('hidden');
+                return;
+            }
+
+            gameState = 'POINT_PAUSE';
+            pointPauseTimer = 75;
         }
 
-        function animateLoop() {
-            updateSimulation();
+        function updateBallPhysics() {
+            if (gameState === 'POINT_PAUSE') {
+                pointPauseTimer--;
+                if (pointPauseTimer <= 0) {
+                    resetPositionsForServe();
+                }
+                return;
+            }
+
+            if (gameState !== 'PLAYING') return;
+
+            const prevZ = ball.z;
+            ball.x += ball.vx;
+            ball.y += ball.vy;
+            ball.z += ball.vz;
+            ball.vy += GRAVITY_3D;
+
+            ballMesh.rotation.x += ball.vz * 1.8;
+            ballMesh.rotation.z -= ball.vx * 1.8;
+
+            if ((prevZ > 0 && ball.z <= 0.14) || (prevZ < 0 && ball.z >= -0.14)) {
+                if (ball.y <= NET_HEIGHT + ballRadius * 0.6 && Math.abs(ball.x) <= COURT_HALF_X + 0.35) {
+                    playSound('net');
+                    ball.vz = -ball.vz * 0.32;
+                    ball.vx *= 0.5;
+                    ball.vy = -0.05;
+                    ball.z = prevZ > 0 ? 0.18 : -0.18;
+                }
+            }
+
+            if (ball.y <= ballRadius) {
+                ball.y = ballRadius;
+                const inCourtX = Math.abs(ball.x) <= COURT_HALF_X + 0.12;
+                const inCourtZ = Math.abs(ball.z) <= COURT_HALF_Z + 0.12;
+
+                if (inCourtX && inCourtZ) {
+                    if (ball.z > 0) {
+                        awardPoint(2, 'Bola dentro na sua quadra');
+                    } else {
+                        awardPoint(1, 'Bola dentro na quadra adversária!');
+                    }
+                } else {
+                    if (lastTouchTeam === 1) {
+                        awardPoint(2, 'Bola fora');
+                    } else {
+                        awardPoint(1, 'Bola fora do adversário!');
+                    }
+                }
+            }
+        }
+
+        function predictLandingPoint() {
+            const traj = getBallTrajectoryInfo();
+            landingRing.position.set(traj.landX, 0.025, traj.landZ);
+            landingRing.visible = (gameState === 'PLAYING');
+        }
+
+        function updateVisualEntities(time) {
+            clouds.forEach((c, idx) => {
+                c.position.x += 0.008 * (idx % 2 === 0 ? 1 : -1);
+                if (c.position.x > 36) c.position.x = -36;
+                if (c.position.x < -36) c.position.x = 36;
+            });
+
+            ballMesh.position.set(ball.x, ball.y, ball.z);
+            const speedMag = Math.hypot(ball.vx, ball.vy, ball.vz);
+            const stretch = 1 + Math.min(0.28, speedMag * 0.55);
+            const squash = 1 / Math.sqrt(stretch);
+            ballMesh.scale.set(squash, stretch, squash);
+
+            ballShadow.position.set(ball.x, 0.02, ball.z);
+            const shadowScale = Math.max(0.35, 1 - ball.y * 0.12);
+            ballShadow.scale.set(shadowScale, shadowScale, 1);
+
+            predictLandingPoint();
+
+            players.forEach(p => {
+                // Registra velocidade instantânea do atleta para cálculo de desequilíbrio
+                p.moveSpeedFrame = Math.hypot(p.x - p.prevX, p.z - p.prevZ);
+                p.prevX = p.x;
+                p.prevZ = p.z;
+
+                if (p.y > 0 || p.vy !== 0) {
+                    p.y += p.vy;
+                    p.vy += GRAVITY_3D * 0.9;
+                    if (p.y <= 0) {
+                        p.y = 0;
+                        p.vy = 0;
+                    }
+                }
+
+                p.meshData.group.position.set(p.x, p.y, p.z);
+
+                if (p.actionTilt !== 0) {
+                    if (p.actionTilt > 0) p.actionTilt = Math.max(0, p.actionTilt - 0.05);
+                    else p.actionTilt = Math.min(0, p.actionTilt + 0.03);
+                }
+                const dirSign = p.team === 1 ? -1 : 1;
+                p.meshData.group.rotation.x = dirSign * p.actionTilt * 0.55;
+
+                if (p.kickTimer > 0) {
+                    p.kickTimer--;
+                    p.meshData.rightLeg.rotation.x = 0.95;
+                    p.meshData.leftLeg.rotation.x = -0.25;
+                } else {
+                    const legSwing = Math.sin(p.animTimer) * 0.42;
+                    p.meshData.leftLeg.rotation.x = legSwing;
+                    p.meshData.rightLeg.rotation.x = -legSwing;
+                }
+
+                const armSwing = Math.sin(p.animTimer) * 0.35;
+                p.meshData.leftArm.rotation.x = -armSwing;
+                p.meshData.rightArm.rotation.x = armSwing;
+                p.animTimer *= 0.88;
+
+                if (p.meshData.starMarker) {
+                    p.meshData.starMarker.rotation.y = time * 0.004;
+                    p.meshData.starMarker.position.y = 2.28 + Math.sin(time * 0.006) * 0.09;
+                }
+            });
+
+            const camCfg = CAMERA_MODES[currentCamIdx];
+            const radius = Math.hypot(camCfg.pos.x, camCfg.pos.z);
+            const baseAngle = Math.atan2(camCfg.pos.x, camCfg.pos.z) + camYawOffset;
+
+            const desiredX = Math.sin(baseAngle) * radius;
+            const desiredZ = Math.cos(baseAngle) * radius;
+            const desiredY = Math.max(2.5, camCfg.pos.y + camPitchOffset * 6);
+
+            camera.position.lerp(new THREE.Vector3(desiredX, desiredY, desiredZ), 0.12);
+            camera.lookAt(camCfg.look);
+        }
+
+        function resizeRenderer() {
+            const w = container.clientWidth;
+            const h = container.clientHeight;
+            if (w > 0 && h > 0) {
+                camera.aspect = w / h;
+                camera.updateProjectionMatrix();
+                renderer.setSize(w, h, false);
+            }
+        }
+        window.addEventListener('resize', resizeRenderer);
+
+        function animate(time) {
+            requestAnimationFrame(animate);
+            updateHumanMovement();
+            updateAIPlayers();
+            updateBallPhysics();
+            updateVisualEntities(time || 0);
             renderer.render(scene, camera);
-            requestAnimationFrame(animateLoop);
         }
 
-        window.addEventListener('resize', handleResize);
-
-        window.onload = function () {
-            handleResize();
-            onDuoSelectChange();
-            createPlayers();
-            syncMeshes();
-            animateLoop();
-        };
+        onDuoSelectChange();
+        resizeRenderer();
+        animate(0);
     </script>
 </body>
 </html>
