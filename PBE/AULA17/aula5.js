@@ -25,7 +25,7 @@ function adicionarMaquinaComValidacao(novaMaquina) {
     // some = Todo o array
 
     if (idJaExiste) {
-        console.error(`[Erro] Operacao cancelada: Já existe uma maquina com o ID ${novaMaquina.id}.`);,
+        console.error(`[Erro] Operacao cancelada: Já existe uma maquina com o ID ${novaMaquina.id}.`);
         return false
     }
     maquinas.push(novaMaquina);
