@@ -24,6 +24,7 @@
     "setor": "Corte",
     "status": "Operacional"
   }
-] // cada uma dessas chaves representa um objeto, e cada objeto representa uma máquina.
+] 
+// cada uma dessas chaves representa um objeto, e cada objeto representa uma máquina.
 
 
