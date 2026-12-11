@@ -1,14 +1,29 @@
+// Isso representa uma Lista (Array)
 [
-    {
-        "id": 1,
-        "maquina": "Fresadora",
-        "setor": "Ferramentaria",
-        "status": "Em Manutenção"
-    },
-    {
-        "id": 2,
-        "maquina": "Torno",
-        "setor": "Usinagem",
-        "status": "Produzindo"
-    }
-]
+  {
+    "id": 1, // o id é um identificador unico de cada maquina, onde pode haver varias maquinas com o mesmo nome, mas cada uma tera um id diferente.
+    "nome": "Torno CNC",
+    "setor": "Usinagem",
+    "status": "Operacional"
+  },
+  {
+    "id": 2,
+    "nome": "Fresadora",
+    "setor": "Usinagem",
+    "status": "Operacional"
+  },
+  {
+    "id": 3,
+    "nome": "Prensa 50T",
+    "setor": "Estampagem Pesada",
+    "status": "Em Manutencao"
+  },
+  {
+    "id": 5,
+    "nome": "Guilhotina Hidraulica",
+    "setor": "Corte",
+    "status": "Operacional"
+  }
+] // cada uma dessas chaves representa um objeto, e cada objeto representa uma máquina.
+
+

@@ -1,6 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
+// Define o endereço do arquivo 'maquinas.json' 
 const lista = path.join(__dirname, 'maquinas.json');
 
 function carregarDados() {
@@ -11,6 +12,7 @@ function carregarDados() {
     return JSON.parse(texto);
 }
 
+// Transforma a lista em texto e grava tudo de volta no arquivo
 function salvarMaquinas(maquinas){
     fs.writeFileSync(lista, JSON.stringify(maquinas, null, 2), 'utf-8');
 }
@@ -25,6 +27,7 @@ function atualizarStatus (id, novoStatus) {
         console.warn(`[AVISO] Maquina com ID ${id} nao foi encontrada`);
         return false;
     }
+    // Guarda o status antigo só para mostrar na mensagem final e deixar claro que a alteração foi feita.
     const statusAnterior = maquina.status;
     maquina.status = novoStatus; // Faz a alteração na memória
 

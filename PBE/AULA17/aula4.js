@@ -1,8 +1,13 @@
+// importei os módulos nativos do Node.js
+// 'fs' para conseguir ler arquivos do disco e 'path' para montar o 
+// endereço do arquivo sem correr o risco de errar as barras de pasta.
 const fs = require('node:fs');
 const path = require('node:path');
 
+// Define onde o arquivo 'maquinas.json' será salvo
 const CAMINHO_ARQUIVO = path.join(__dirname, 'maquinas.json');
 
+// Transforma a lista de máquinas em texto e grava dentro do arquivo
 function salvarMaquinas(maquinas) {
     const jsonTexto = JSON.stringify(maquinas, null, 2);
 
@@ -19,6 +24,7 @@ const dadosIniciais = [
 // Chamar a função:
 salvarMaquinas(dadosIniciais);
 
+// Libera a função 'salvarMaquinas' para que outros arquivos possam usar depois
 module.exports = {
     salvarMaquinas
 };

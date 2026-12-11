@@ -18,6 +18,8 @@ function salvarMaquinas(maquinas){
 //Ativar a trava de segurança do ID
 function atualizarMaquina(id, dadosAtualizados) {
     const maquinas = carregarDados();
+
+    // Descobre a posição exata da máquina na lista
     const indice = maquinas.findIndex((m) => m.id === id);
 
     if(indice === -1) {
@@ -39,6 +41,7 @@ function atualizarMaquina(id, dadosAtualizados) {
     return true;
 }
 console.log("Teste de atualizacao seguro")
+// Tenta atualizar a máquina 3 e mudar o ID para 888 ao mesmo tempo (a trava deve barrar o ID)
 atualizarMaquina(3, {
     setor: "Estampagem Pesada",
     status: "Em Manutencao",

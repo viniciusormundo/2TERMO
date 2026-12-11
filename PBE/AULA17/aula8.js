@@ -18,6 +18,8 @@ function salvarMaquinas(maquinas){
 // Script para exclusão de registros
 function removerMaquina(id) {
     const maquinas = carregarDados();
+
+    // Acha a posição exata da máquina na lista
     const indice = maquinas.findIndex((m) => m.id === id);
 
     if (indice === -1){
@@ -27,6 +29,7 @@ function removerMaquina(id) {
     // Remove 1 item a partir do índice encontrado
     const [maquinaRemovida] = maquinas.splice(indice, 1);
 
+    // Salva a lista atualizada (já sem a máquina) de volta no arquivo
     salvarMaquinas(maquinas);
     console.log(`[SUCESSO] Maquina '${maquinaRemovida.nome}' (ID:${maquinaRemovida}) foi removida.`)
     return true

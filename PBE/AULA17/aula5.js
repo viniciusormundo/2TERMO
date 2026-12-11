@@ -1,7 +1,9 @@
+// Puxa a função que salva os dados do arquivo da aula 4
 const {salvarMaquinas} = require('./aula04');
 
 const lista = path.join(__dirname, 'maquinas.json');
 
+// Abre o arquivo e transforma o texto em uma lista
 function carregarDados() {
     if (!fs.existsSync(lista)) {
         return[];
@@ -13,6 +15,7 @@ function carregarDados() {
     return JSON.parse(texto);
 }
 
+// Adiciona uma máquina nova, mas antes checa se o ID já existe para não duplicar
 function adicionarMaquinaComValidacao(novaMaquina) {
     const maquinas = carregarDados();
 
@@ -22,9 +25,9 @@ function adicionarMaquinaComValidacao(novaMaquina) {
 
     if (idJaExiste) {
         console.error(`[Erro] Operacao cancelada: Já existe uma maquina com o ID ${novaMaquina.id}.`)
-        return false
+        return false // Se o ID já existe = erro. Ao contrário, continue
     }
-    maquinas.push(novaMaquina);
+    maquinas.push(novaMaquina); // Push = Adiciona a nova máquina
     salvarMaquinas(maquinas);
     console.log(`[SUCESSO] Maquina '${novaMaquina.nome}' adicionada com sucesso!`);
     return true;
